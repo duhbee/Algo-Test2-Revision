@@ -77,6 +77,21 @@
     }).join('');
   })();
 
+  /* ---------- Gale–Shapley widget ---------- */
+  (function () {
+    const SETS = {
+      t01: { men: [[2, 1, 0], [1, 2, 0], [1, 2, 0]], women: [[2, 0, 1], [0, 2, 1], [2, 0, 1]], m: i => 'm' + (i + 1), w: i => 'w' + (i + 1) },
+      demo: { men: [[0, 1, 2], [0, 1, 2], [0, 1, 2]], women: [[2, 1, 0], [2, 1, 0], [2, 1, 0]], m: i => 'ABC'[i], w: i => String(i + 1) },
+    };
+    function run() {
+      const s = SETS[$('#gsSet').value], menProp = $('#gsSide').value === 'm';
+      const r = menProp ? galeShapley(s.men, s.women, s.m, s.w) : galeShapley(s.women, s.men, s.w, s.m);
+      const prefs = `<p class="note">Men: ${s.men.map((l, i) => `${s.m(i)} ⟨${l.map(s.w).join(', ')}⟩`).join('; ')}. Women: ${s.women.map((l, i) => `${s.w(i)} ⟨${l.map(s.m).join(', ')}⟩`).join('; ')}.</p>`;
+      $('#gsOut').innerHTML = prefs + `<div class="tw"><table class="t"><tr><th>#</th><th>Proposal</th><th>Result</th><th>Engaged</th><th>Free</th></tr>${r.log.map((l, i) => `<tr><td class="num">${i + 1}</td><td>${esc(l.who)} → ${esc(l.to)}</td><td>${esc(l.res)}</td><td>${esc(l.pairs)}</td><td>${esc(l.free)}</td></tr>`).join('')}</table></div><p class="ans-line">Stable matching: ${esc(r.pairs)}</p>`;
+    }
+    $('#gsSet').addEventListener('change', run); $('#gsSide').addEventListener('change', run); run();
+  })();
+
   /* ---------- DP lab ---------- */
   const DP = {
     lcs: { inputs: [['s', 'ABCBDAB'], ['t', 'BDCABA']], rec: 'match: dp[i-1][j-1]+1, else max(up, left)', run: v => dpLCS(v.s, v.t) },
@@ -231,6 +246,16 @@
     { t: 'Foundations', q: 'Given an array of n items sorted by merge sort, each item is compared with O(log n) other items.', o: TF, a: 1, w: 'Revision slide. In the final merge, one item can be compared with O(n) items from the other half.' },
     { t: 'Foundations', q: 'Cost of extract-min on a binary heap with n items?', o: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'], a: 1, w: 'Swap last to root, sift down the height: O(log n).' },
     { t: 'Foundations', q: '3-way partition (Dutch flag). In the branch arr[cur] > pivot, after swap(arr[cur], arr[high]), what are the missing lines? Line 1 = that branch, Line 2 = the arr[cur] == pivot branch.', o: ['Line1: high--; cur++;  Line2: cur++;', 'Line1: high--; cur++;  Line2: cur--;', 'Line1: high--;  Line2: cur++;', 'Line1: high--;  Line2: cur--;'], a: 2, w: 'Revision MCQ. The value swapped in from high is unexamined, so cur stays. Equal elements just advance cur.' },
+    { t: 'Foundations', q: 'Can the master method solve T(n) = 2T(n/2) + n lg n?', o: ['Yes, case 2: Θ(n lg n)', 'Yes, case 3: Θ(n lg n)', 'No: n lg n is larger than n but not polynomially larger', 'Yes, case 1: Θ(n)'], a: 2, w: 'L03 example 4. It falls in the gap between cases 2 and 3.' },
+    { t: 'Foundations', q: 'T(n) = 4T(n/2) + n³ (Tutorial 3). Tight bound?', o: ['Θ(n²)', 'Θ(n² lg n)', 'Θ(n³)', 'Θ(n³ lg n)'], a: 2, w: 'n^(log₂4) = n². f = n³ is polynomially larger and 4(n/2)³ = ½n³ satisfies regularity → case 3.' },
+    { t: 'Foundations', q: 'Algorithm A uses 8n lg n operations, B uses 2n². From which n₀ is A at least as good? (Tutorial 2)', o: ['4', '8', '16', '64'], a: 2, w: '8n lg n = 2n² ⇔ n = 4 lg n, true at n = 16.' },
+    { t: 'Foundations', q: 'Time complexity of: for (i=1;i<n;i*=2) for (j=n;j>0;j/=2) for (k=j;k<n;k+=2) … (Tutorial 3)', o: ['O(n log n)', 'O(n (log n)²)', 'O(n²)', 'O((log n)³)'], a: 1, w: 'Outer two loops log n each, inner loop O(n).' },
+    { t: 'Foundations', q: 'Quicksort using the first element as pivot on an already sorted array runs in', o: ['O(n)', 'O(n log n)', 'O(n²)', 'O(log n)'], a: 2, w: 'Each partition removes only the pivot. Fix with a random, middle or median-of-three pivot.' },
+    { t: 'Foundations', q: 'Coins {1, 7, 10}, make 15. Largest-coin-first greedy uses how many coins, and is it optimal?', o: ['3, optimal', '6, not optimal (7+7+1 = 3 coins)', '2, optimal', '5, not optimal'], a: 1, w: 'L05 greedy failure example. DP coin change gives the optimum.' },
+    { t: 'Foundations', q: 'Greedy by value/weight ratio is optimal for', o: ['0/1 knapsack', 'fractional knapsack', 'both', 'neither'], a: 1, w: 'L05. For 0/1 the lecture example greedy gets 13 but the optimum is 14.' },
+    { t: 'Foundations', q: 'Rod cutting with prices 1, 5, 8, 9, 10 for lengths 1–5: max revenue for length 5? (Tutorial 5)', o: ['10', '11', '13', '15'], a: 2, w: 'Cut 2 + 3 = 5 + 8. r(n) = max p[i] + r(n − i).' },
+    { t: 'Foundations', q: 'Maximum number of non-overlapping meetings: which greedy rule is optimal?', o: ['Earliest start first', 'Shortest meeting first', 'Earliest end time first', 'Fewest conflicts first'], a: 2, w: 'Tutorial 5 Q3. Sort by end time, take each meeting that starts after the last chosen one ends.' },
+    { t: 'Foundations', q: 'Fast exponentiation computes t = power(x, n/2) once and returns t·t (·x if odd). Its time is', o: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'], a: 1, w: 'T(n) = T(n/2) + 1. Calling power(x, n/2) twice would make it O(n).' },
     // D&C
     { t: 'D&C', q: 'A non-inversion is a pair (i, j), i < j, with nums[i] ≤ nums[j]. How many non-inversions in [2,4,3,5,1]?', o: ['4', '5', '7', '6'], a: 1, w: 'Revision MCQ. (2,4), (2,3), (2,5), (4,5), (3,5) = 5. Or 10 pairs − 5 inversions.' },
     { t: 'D&C', q: 'How many inversions does [5,4,3,2,1] have?', o: ['4', '5', '10', '25'], a: 2, w: 'Every pair is inverted: 4+3+2+1 = 10 = n(n−1)/2.' },

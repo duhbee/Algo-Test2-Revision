@@ -248,86 +248,280 @@ table.fw td.ch{background:var(--hi-soft);color:var(--hi);font-weight:700}
 
 <!-- ================= FOUNDATIONS ================= -->
 <section class="view" data-view="foundations" hidden>
-  <div class="eyebrow">Weeks 1–5 · the basics the test assumes</div>
+  <div class="eyebrow">Weeks 1–5 · lectures L01–L05 and tutorials T01–T05</div>
   <h1>Foundations</h1>
-  <p class="lede">Big-O, recurrences, the sorts you build on, and the data structures every later algorithm uses. Read this first if the course is new to you.</p>
+  <p class="lede">The first half of the course, rebuilt from your L01–L05 slides and tutorials. Test 2 includes "some foundational concepts from the first half". This page covers them in the order they were taught.</p>
+  <div class="box key"><span class="tag">What to prioritise</span><p>Test 2 is weeks 8–12 plus "some foundational concepts from the first half". The revision slide names them: <b>time complexity, basic data structures, merge/quick sort</b>. Sections marked <span class="pill star">core</span> are those basics, or things weeks 8–12 build on (master method, greedy vs DP). Sections marked <span class="pill">background</span> are first-half topics not on the revision list; skip them if short on time.</p></div>
   <div class="toc">
-    <button data-jump="f-bigo">Big-O</button><button data-jump="f-rec">Recurrences &amp; Master theorem</button><button data-jump="f-sort">Merge &amp; quick sort</button><button data-jump="f-part">Partitioning</button><button data-jump="f-ds">Data structures</button>
+    <button data-jump="f-sm">Stable matching</button><button data-jump="f-bigo">Big-O, Ω, Θ</button><button data-jump="f-count">Counting operations</button><button data-jump="f-rec">Recursion</button><button data-jump="f-solve">Solving recurrences</button><button data-jump="f-master">Master method</button><button data-jump="f-brute">Brute force</button><button data-jump="f-sort">Sorting</button><button data-jump="f-part">Partitioning</button><button data-jump="f-back">Backtracking</button><button data-jump="f-greedy">Greedy</button><button data-jump="f-rod">Rod cutting (first DP)</button><button data-jump="f-ds">Data structures</button>
   </div>
 
-  <h2 id="f-bigo">Big-O: how cost grows</h2>
-  <p>We count basic steps as a function of the input size <code>n</code> and keep only the fastest-growing term. <code>3n² + 10n + 7</code> becomes <code>O(n²)</code>.</p>
-  <div class="tw"><table class="t">
-    <tr><th>Symbol</th><th>Meaning</th><th>Analogy</th></tr>
-    <tr><td><code>O(g)</code></td><td>Upper bound: grows no faster than g</td><td>≤</td></tr>
-    <tr><td><code>Ω(g)</code></td><td>Lower bound: grows at least as fast as g</td><td>≥</td></tr>
-    <tr><td><code>Θ(g)</code></td><td>Tight: both O and Ω</td><td>=</td></tr>
-  </table></div>
-  <p>Order from slow-growing to fast-growing:</p>
-  <pre>1 &lt; log n &lt; √n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ &lt; n!</pre>
-  <div class="box trap"><span class="tag">T/F trap</span><p>Big-O is only an upper bound. If <code>f = O(n²)</code> then also <code>f = O(n³)</code>: True. Merge sort is <code>O(n²)</code>: also technically True. Questions usually want the tight bound though.</p></div>
-  <p>Graph costs use two sizes: <code>n = |V|</code> vertices, <code>m = |E|</code> edges. A simple undirected graph has <code>m ≤ n(n−1)/2</code>, so a dense or complete graph has <code>m = Θ(n²)</code>. Substitute that when a question says "fully connected". Example: BFS is <code>O(n + m)</code>, which becomes <code>O(n²)</code> on a complete graph.</p>
+  <!-- L01 -->
+  <h2 id="f-sm">Stable matching (L01) <span class="pill">background</span></h2>
+  <p>n men and n women. Each ranks all members of the other side, with no ties. A <b>perfect matching</b> pairs everyone exactly once.</p>
+  <div class="box key"><span class="tag">Definition</span><p>An <b>instability</b> is a pair (m, w') <i>not</i> in the matching where m prefers w' to his partner <b>and</b> w' prefers m to her partner. Both sides must want the swap. A <b>stable matching</b> is a perfect matching with no instability.</p></div>
+  <h3>Gale–Shapley (men propose)</h3>
+<pre><code>all men and women start free
+while some man m is free and hasn't proposed to every woman:
+    w = highest-ranked woman on m's list he hasn't proposed to yet
+    if w is free:                     (m, w) become engaged
+    else if w prefers m to her fiancé m':  (m, w) engaged, m' becomes free
+    else:                             w rejects m (m stays free)
+return the engaged pairs</code></pre>
+  <p>Facts proved in lecture (men proposing):</p>
+  <ul>
+    <li><b>1.1</b> Once a woman is engaged she stays engaged, and her partners only get better.</li>
+    <li><b>1.2</b> The women a man proposes to only get worse.</li>
+    <li><b>1.3</b> It ends after at most <b>n²</b> proposals (each man proposes to each woman at most once). So O(n²).</li>
+    <li><b>1.4–1.5</b> A free man always has someone left to propose to, so the result is a <b>perfect</b> matching.</li>
+    <li><b>1.6</b> The result is <b>stable</b>. Proof by contradiction: if m prefers w' to his wife w, he proposed to w' first. w' rejected him for someone she likes more, and her partners only improve (fact 1.1), so she can't prefer m now.</li>
+  </ul>
+  <p>The proposing side gets its <b>best valid partner</b>. Men proposing and women proposing can give different stable matchings. Several stable matchings can exist.</p>
+  <div class="lab">
+    <div class="controls"><label for="gsSet">Example<select id="gsSet"><option value="t01">Tutorial 1 Q2 (3×3)</option><option value="demo">Lecture demo 1 (A, B, C)</option></select></label>
+      <label for="gsSide">Who proposes<select id="gsSide"><option value="m">Men propose</option><option value="w">Women propose</option></select></label></div>
+    <div id="gsOut"></div>
+  </div>
+  <div class="box trap"><span class="tag">Tutorial 1 Q1 (True)</span><p>If m ranks w first <b>and</b> w ranks m first, (m, w) is in <i>every</i> stable matching. If they weren't paired, they would both prefer each other to their partners: an instability.</p></div>
 
-  <h2 id="f-rec">Recurrences and the Master theorem</h2>
-  <p>A divide &amp; conquer algorithm that makes <code>a</code> recursive calls on pieces of size <code>n/b</code> and does <code>f(n)</code> extra work to divide and combine costs:</p>
-  <pre>T(n) = a·T(n/b) + f(n)</pre>
-  <p>Compare <code>f(n)</code> with <code>n^(log_b a)</code>, the total work at the leaves:</p>
+  <!-- L01/L02 -->
+  <h2 id="f-bigo">Big-O, Big-Ω, Big-Θ (L01, L02) <span class="pill star">core</span></h2>
+  <p>We measure the <b>worst-case running time</b> as a function of input size n, independent of the machine. The lecture's working definition: an algorithm is <b>efficient if it runs in polynomial time</b>. Exponential search spaces (2ⁿ subsets, n! orderings) are what brute force usually hits.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Notation</th><th>Formal definition</th><th>Meaning</th></tr>
+    <tr><td><code>f(n) = O(g(n))</code></td><td>∃ c &gt; 0, n₀ with <code>f(n) ≤ c·g(n)</code> for all n ≥ n₀</td><td>upper bound (worst case)</td></tr>
+    <tr><td><code>f(n) = Ω(g(n))</code></td><td>∃ c &gt; 0, n₀ with <code>f(n) ≥ c·g(n)</code> for all n ≥ n₀</td><td>lower bound</td></tr>
+    <tr><td><code>f(n) = Θ(g(n))</code></td><td>both O and Ω: <code>c₂·g(n) ≤ f(n) ≤ c₁·g(n)</code></td><td>tight ("optimal") bound</td></tr>
+  </table></div>
+  <h3>Proving a bound: find c and n₀</h3>
+  <ul>
+    <li><code>2n + 3 = O(n)</code>: take c₁ = 5, n₀ = 1, since 2n + 3 ≤ 5n for n ≥ 1. Also Ω(n) with c₂ = 1. So Θ(n).</li>
+    <li>1-Sum costs at most <code>4n + 2</code> operations. <code>4n + 2 ≤ 5n</code> when n ≥ 2, so c = 5, n₀ = 2 → O(n).</li>
+    <li>2-Sum costs at most <code>(5/2)n² + 6n... ≤ 7n²</code> for n ≥ 1 → O(n²). Trick: replace each lower term by an n² term, then add the coefficients.</li>
+  </ul>
+  <h3>Rules</h3>
+  <ul>
+    <li>Polynomial of degree d is O(nᵈ). Drop lower-order terms and constant factors: <code>8n⁶ + 7n⁴ + 5n² + 2n + 16 = O(n⁶)</code>.</li>
+    <li><b>Sum:</b> <code>f₁ + f₂ = O(max(g₁, g₂))</code>. <b>Product:</b> <code>f₁ · f₂ = O(g₁ · g₂)</code>. E.g. O(n³) · O(n²) = O(n⁵).</li>
+    <li>Growth order: <code>1 &lt; log n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ &lt; n!</code>.</li>
+    <li><b>Worst case</b> = guarantee for all inputs. <b>Best case</b> = easiest input. <b>Average case</b> = expected cost under a model of random input.</li>
+  </ul>
+  <div class="box idea"><span class="tag">Tutorial 2 skills</span>
+    <p><b>Scaling (Q1):</b> T(n) = c·n·log₁₀n and T(1000) = 1 ms. Then c = 1/(1000·3) = 1/3000, so T(n) = n·log₁₀n / 3000 ms and T(10⁶) = 6·10⁶/3000 = <b>2000 ms</b>.</p>
+    <p><b>Dominant term (Q2):</b> 5 + 0.0001n³ + 0.025n → O(n³). 500n + 100n^1.5 + 50n·log n → O(n^1.5). n²·log n + n(log n)² → O(n² log n).</p>
+    <p><b>Crossover (Q3):</b> A = 8n lg n, B = 2n². Equal when n = 4 lg n → <b>n₀ = 16</b>. For n ≥ 16, A is better.</p></div>
+
+  <!-- L02 counting -->
+  <h2 id="f-count">Counting operations in code (L02, T03 Q1) <span class="pill star">core</span></h2>
+  <p>General plan: (1) pick the input size n, (2) find the basic operation, (3) count how many times it runs as a sum, (4) simplify to Big-O.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Loop shape</th><th>Count</th><th>Big-O</th></tr>
+    <tr><td><code>for i in 0..n</code></td><td>n</td><td>O(n)</td></tr>
+    <tr><td><code>for (i = 1; i &lt; n; i *= 2)</code> or <code>i /= 2</code></td><td>log₂ n</td><td>O(log n)</td></tr>
+    <tr><td>two nested <code>0..n</code> loops</td><td>n·n</td><td>O(n²)</td></tr>
+    <tr><td><code>for i in 0..n, for j in i..n</code></td><td>1 + 2 + … + n = n(n+1)/2</td><td>O(n²)</td></tr>
+    <tr><td>three nested <code>0..n</code> loops</td><td>n³</td><td>O(n³)</td></tr>
+    <tr><td>recursion with two calls on n−1</td><td>~2ⁿ</td><td>O(2ⁿ)</td></tr>
+  </table></div>
+  <p><b>Tutorial 3 Q1:</b></p>
+<pre><code>for (int i = 1; i &lt; n; i *= 2)          <span class="c">// log n times</span>
+  for (int j = n; j &gt; 0; j /= 2)        <span class="c">// log n times</span>
+    for (int k = j; k &lt; n; k += 2)      <span class="c">// between about n/4 and n/2 times: O(n)</span>
+      sum += (i + j * k);</code></pre>
+  <p>Total <b>O(n (log n)²)</b>.</p>
+
+  <!-- L03 -->
+  <h2 id="f-rec">Recursion (L03) <span class="pill star">core</span></h2>
+  <p>A <b>recurrence relation</b> defines the n-th value from earlier ones, plus an <b>initial condition</b>. A recursive function is a direct translation: the initial condition becomes the <b>base case</b>.</p>
+  <ol><li>Find the recurrence relation.</li><li>Translate it into a recursive function.</li><li>Turn the initial condition into the base case so the recursion stops.</li></ol>
+  <div class="grid2">
+    <div class="card"><h4>Factorial</h4><pre><code>int fact(int n) {
+  if (n == 0) return 1;     <span class="c">// base case</span>
+  return n * fact(n - 1);
+}</code></pre><p class="note">Multiplications: M(n) = M(n−1) + 1, M(0) = 0. Backward substitution: M(n) = M(n−k) + k = n. <b>O(n)</b>.</p></div>
+    <div class="card"><h4>Fibonacci (naive)</h4><pre><code>int fib(int n) {
+  if (n &lt;= 1) return n;
+  return fib(n-1) + fib(n-2);
+}</code></pre><p class="note">Each call spawns two more; the same values are recomputed many times. Exponential, about O(φⁿ) ≈ O(1.6ⁿ). The iterative loop is O(n).</p></div>
+    <div class="card"><h4>Binary search</h4><p>Sorted array. Compare the key with the middle: smaller → left half, bigger → right half, equal → found, empty → −1.</p><p class="note">T(n) = T(n/2) + O(1) → <b>O(log n)</b>.</p></div>
+    <div class="card"><h4>Fast exponentiation</h4><pre><code>int power(int x, int n) {
+  if (n == 0) return 1;
+  int t = power(x, n / 2);  <span class="c">// call ONCE</span>
+  return (n % 2 == 0) ? t * t : t * t * x;
+}</code></pre><p class="note">T(n) = T(n/2) + 1 → T(n) = log n + 2 = <b>O(log n)</b>. Calling power(x, n/2) twice instead of reusing t makes it O(n).</p></div>
+  </div>
+  <p><b>GCD (Tutorial 3 Q2):</b> <code>gcd(a, b) = (b == 0) ? a : gcd(b, a % b)</code>. gcd(54, 24) → gcd(24, 6) → gcd(6, 0) = 6.</p>
+  <div class="box trap"><span class="tag">Recursive vs iterative</span><p>Recursion is concise but can hide inefficiency (Fibonacci). Every call keeps its own copy of local variables on the call stack.</p></div>
+
+  <h2 id="f-solve">Solving recurrences: three methods (L03) <span class="pill star">core</span></h2>
+  <p>Divide and conquer: divide into a subproblems of size n/b, conquer recursively, combine. <code>T(n) = aT(n/b) + D(n) + C(n)</code>, where D = divide cost and C = combine cost.</p>
+  <h3>1. Substitution: guess, then prove by induction</h3>
+  <p>Prove <code>T(n) = 2T(n/2) + n</code> is O(n lg n). Assume T(n/2) ≤ c(n/2)lg(n/2). Then</p>
+  <pre>T(n) ≤ 2·c(n/2)lg(n/2) + n = cn lg n − cn + n ≤ cn lg n   for c ≥ 1  ✓</pre>
+  <p>A wrong guess fails visibly. For <code>T(n) = 2T(n/2) + n lg n</code>, guessing O(n lg n) gives (c+1)n lg n − cn, which can't be ≤ cn lg n. Guessing O(n²) works: ≤ ½cn² + n lg n ≤ cn² for c ≥ 2.</p>
+  <h3>2. Recursion tree: sum each level</h3>
+  <ul>
+    <li><code>T(n) = 2T(n/2) + n</code>: each level costs n, lg n levels → <b>Θ(n lg n)</b>.</li>
+    <li><code>T(n) = 4T(n/2) + n</code>: levels cost n, 2n, 4n, … (geometric, growing) → leaves dominate → <b>Θ(n²)</b>.</li>
+    <li><code>T(n) = 4T(n/2) + n²</code>: every level costs n², lg n levels → <b>Θ(n² lg n)</b>.</li>
+    <li><code>T(n) = 4T(n/2) + n³</code>: levels n³, n³/2, n³/4, … (shrinking) → root dominates → <b>Θ(n³)</b>.</li>
+  </ul>
+
+  <h2 id="f-master">3. The master method (L03) <span class="pill star">core</span></h2>
+  <p>For <code>T(n) = aT(n/b) + f(n)</code> with a ≥ 1, b &gt; 1. Compare f(n) with <code>n^(log_b a)</code>:</p>
   <div class="tw"><table class="t">
     <tr><th>Case</th><th>Condition</th><th>Result</th></tr>
-    <tr><td>1. Leaves dominate</td><td><code>f(n)</code> smaller than <code>n^(log_b a)</code></td><td><code>Θ(n^(log_b a))</code></td></tr>
-    <tr><td>2. Balanced</td><td><code>f(n) = Θ(n^(log_b a))</code></td><td><code>Θ(n^(log_b a) · log n)</code></td></tr>
-    <tr><td>3. Root dominates</td><td><code>f(n)</code> bigger than <code>n^(log_b a)</code></td><td><code>Θ(f(n))</code></td></tr>
+    <tr><td>1</td><td><code>f(n) = O(n^(log_b a − ε))</code> for some ε &gt; 0 (f <b>polynomially</b> smaller)</td><td><code>Θ(n^(log_b a))</code></td></tr>
+    <tr><td>2</td><td><code>f(n) = Θ(n^(log_b a))</code></td><td><code>Θ(n^(log_b a) · lg n)</code></td></tr>
+    <tr><td>3</td><td><code>f(n) = Ω(n^(log_b a + ε))</code> (polynomially larger) <b>and</b> regularity: <code>a·f(n/b) ≤ c·f(n)</code> for some c &lt; 1</td><td><code>Θ(f(n))</code></td></tr>
   </table></div>
-  <h3>Every recurrence in this course</h3>
+  <div class="box trap"><span class="tag">When the master method can't be used</span><p>"Bigger" isn't enough; it must be bigger by a factor of n^ε. <code>T(n) = 2T(n/2) + n lg n</code>: f = n lg n is larger than n, but only by lg n, not n^ε. It falls in the gap between cases 2 and 3, so the master method does not apply. Same for <code>4T(n/2) + n²/lg n</code>.</p></div>
+  <h3>Lecture and tutorial examples</h3>
   <div class="tw"><table class="t">
-    <tr><th>Algorithm</th><th>Recurrence</th><th>n^(log_b a)</th><th>Answer</th></tr>
-    <tr><td>Merge sort, counting inversions, closest pair, max subarray (D&amp;C)</td><td><code>2T(n/2)+n</code></td><td>n</td><td><b>n log n</b> (case 2)</td></tr>
-    <tr><td>Binary search</td><td><code>T(n/2)+1</code></td><td>1</td><td><b>log n</b></td></tr>
-    <tr><td>QuickSelect (expected)</td><td><code>T(n/2)+n</code></td><td>1</td><td><b>n</b> (case 3)</td></tr>
-    <tr><td>Simple integer multiply</td><td><code>4T(n/2)+n</code></td><td>n²</td><td><b>n²</b></td></tr>
-    <tr><td>Karatsuba</td><td><code>3T(n/2)+n</code></td><td>n^1.585</td><td><b>n^1.585</b></td></tr>
-    <tr><td>Simple matrix multiply</td><td><code>8T(n/2)+n²</code></td><td>n³</td><td><b>n³</b></td></tr>
-    <tr><td>Strassen</td><td><code>7T(n/2)+n²</code></td><td>n^2.81</td><td><b>n^2.81</b></td></tr>
-    <tr><td>Defective chessboard</td><td><code>4T(n/2)+c</code></td><td>n²</td><td><b>n²</b></td></tr>
+    <tr><th>Recurrence</th><th>n^(log_b a)</th><th>Case</th><th>Answer</th></tr>
+    <tr><td><code>9T(n/3) + n</code></td><td>n²</td><td>1</td><td>Θ(n²)</td></tr>
+    <tr><td><code>T(2n/3) + 1</code></td><td>n⁰ = 1</td><td>2</td><td>Θ(lg n)</td></tr>
+    <tr><td><code>3T(n/4) + n lg n</code></td><td>n^0.793</td><td>3 (3(n/4)lg(n/4) ≤ ¾ n lg n)</td><td>Θ(n lg n)</td></tr>
+    <tr><td><code>2T(n/2) + n lg n</code></td><td>n</td><td>gap</td><td>master can't apply</td></tr>
+    <tr><td><code>4T(n/2) + n</code> (T03)</td><td>n²</td><td>1</td><td>Θ(n²)</td></tr>
+    <tr><td><code>4T(n/2) + n³</code> (T03)</td><td>n²</td><td>3 (4(n/2)³ = ½n³)</td><td>Θ(n³)</td></tr>
+    <tr><td><code>4T(n/2) + 1</code></td><td>n²</td><td>1</td><td>Θ(n²)</td></tr>
+    <tr><td><code>2T(n/2) + n</code> (merge sort)</td><td>n</td><td>2</td><td>Θ(n lg n)</td></tr>
+    <tr><td><code>T(n/2) + 1</code> (binary search, power)</td><td>1</td><td>2</td><td>Θ(lg n)</td></tr>
   </table></div>
-  <div class="box idea"><span class="tag">Why it matters</span><p>Week 8's main lesson: to speed up D&amp;C, <b>reduce a</b> (fewer subproblems: Karatsuba 4→3, Strassen 8→7) or <b>reduce f(n)</b> (presort so combining is linear: closest pair, inversions).</p></div>
+  <p>Week 8 uses the same tool: Karatsuba <code>3T(n/2)+n</code> → n^1.585, Strassen <code>7T(n/2)+n²</code> → n^2.81, defective chessboard <code>4T(n/2)+c</code> → n², QuickSelect expected <code>T(n/2)+n</code> → n.</p>
 
-  <h2 id="f-sort">Merge sort and quicksort</h2>
+  <!-- L04 -->
+  <h2 id="f-brute">Brute force and exhaustive search (L04) <span class="pill">background</span></h2>
+  <p>Try every possibility. Simple, sometimes fast enough, and the <b>benchmark</b> to beat.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Problem</th><th>Brute force</th><th>Cost</th></tr>
+    <tr><td>Max / min of n items</td><td>scan once</td><td>O(n)</td></tr>
+    <tr><td>Linear search</td><td>scan until found</td><td>best O(1), worst/average O(n)</td></tr>
+    <tr><td>String matching (length m pattern in length n text)</td><td>try each start, compare</td><td>O(nm)</td></tr>
+    <tr><td>Closest pair of n points</td><td>all pairs</td><td>O(n²)</td></tr>
+    <tr><td>Convex hull</td><td>each of O(n²) point pairs, check all n points on one side</td><td>O(n³)</td></tr>
+    <tr><td>Job assignment (n people, n jobs)</td><td>try every permutation</td><td>O(n!)</td></tr>
+    <tr><td>Subset sum</td><td>try every subset</td><td>O(2ⁿ)</td></tr>
+  </table></div>
+  <h3>Job assignment example (L04)</h3>
+  <div class="tw"><table class="t"><tr><th></th><th class="num">Job 1</th><th class="num">Job 2</th><th class="num">Job 3</th><th class="num">Job 4</th></tr>
+    <tr><th>Applicant 1</th><td class="num">9</td><td class="num">2</td><td class="num">7</td><td class="num">8</td></tr>
+    <tr><th>Applicant 2</th><td class="num">6</td><td class="num">4</td><td class="num">3</td><td class="num">7</td></tr>
+    <tr><th>Applicant 3</th><td class="num">5</td><td class="num">8</td><td class="num">1</td><td class="num">8</td></tr>
+    <tr><th>Applicant 4</th><td class="num">7</td><td class="num">6</td><td class="num">9</td><td class="num">4</td></tr></table></div>
+  <p>4! = 24 assignments. Best <code>&lt;2, 1, 3, 4&gt;</code> = 2+6+1+4 = <b>13</b>. Worst <code>&lt;1, 4, 2, 3&gt;</code> = 9+7+8+9 = 33. Greedy (each applicant takes their cheapest free job) gives <code>&lt;2, 3, 1, 4&gt;</code> = 14: close, not optimal. Week 12's Hungarian algorithm solves this exactly in O(n³).</p>
+
+  <h2 id="f-sort">Sorting (L04, T04) <span class="pill star">core</span></h2>
+  <div class="tw"><table class="t">
+    <tr><th>Sort</th><th>Idea</th><th>Time</th><th>Notes</th></tr>
+    <tr><td>Selection</td><td>Find the min of the unsorted part, swap it to the front</td><td>Θ(n²) always</td><td>At most n−1 swaps</td></tr>
+    <tr><td>Insertion</td><td>Insert the next item into the sorted prefix, shifting bigger ones right</td><td>O(n²) worst, O(n) if already sorted</td><td>Good for nearly sorted data</td></tr>
+    <tr><td>Bubble</td><td>Swap adjacent out-of-order pairs; large values flow right</td><td>O(n²)</td><td>Stop when a pass makes no swap</td></tr>
+    <tr><td>Merge</td><td>Split in half, sort each, merge</td><td>Θ(n log n) always</td><td>O(n) extra space; ties take from the left (stable)</td></tr>
+    <tr><td>Quick</td><td>Partition around a pivot, sort both sides</td><td>avg O(n log n), worst O(n²)</td><td>In place</td></tr>
+  </table></div>
+  <div class="box trap"><span class="tag">Quicksort pivot (L04)</span><p>The lecture uses the <b>first element</b> as pivot. On an already sorted array each partition removes only one element → O(n²). Fixes: random pivot, middle element, or median of first/middle/last.</p></div>
+  <p><b>Selection sort swaps (T04 Q2):</b> there are at most n−1 swaps, each involving 2 items, so on average an item is involved in about 2 exchanges. One particular item can be involved in up to n−1 of them. An item already in place is involved in 0.</p>
+  <h3>Traces on E A S Y Q U E S T I O N (T04)</h3>
   <div class="grid2">
-    <div class="card"><h4>Merge sort</h4>
-      <p>Split in half, sort each half recursively, merge two sorted lists by repeatedly taking the smaller front item.</p>
-      <p>Always <b>O(n log n)</b>. Extra O(n) space. Stable.</p>
-      <p class="note">log n levels of recursion × O(n) merging per level.</p></div>
-    <div class="card"><h4>Quicksort</h4>
-      <p>Pick a pivot, partition into "≤ pivot" and "&gt; pivot", recurse on both sides. No merge step.</p>
-      <p>Average <b>O(n log n)</b>, worst <b>O(n²)</b> (pivot always the min or max, e.g. sorted input with first-element pivot). In-place.</p></div>
+    <div class="card"><h4>Selection sort (after each step)</h4><pre>0  A E S Y Q U E S T I O N
+1  A E S Y Q U E S T I O N
+2  A E E Y Q U S S T I O N
+3  A E E I Q U S S T Y O N
+4  A E E I N U S S T Y O Q
+5  A E E I N O S S T Y U Q
+6  A E E I N O Q S T Y U S
+7  A E E I N O Q S T Y U S
+8  A E E I N O Q S S Y U T
+9  A E E I N O Q S S T U Y
+10 A E E I N O Q S S T U Y</pre></div>
+    <div class="card"><h4>Insertion sort (after inserting item i)</h4><pre>1  A E S Y Q U E S T I O N
+2  A E S Y Q U E S T I O N
+3  A E S Y Q U E S T I O N
+4  A E Q S Y U E S T I O N
+5  A E Q S U Y E S T I O N
+6  A E E Q S U Y S T I O N
+7  A E E Q S S U Y T I O N
+8  A E E Q S S T U Y I O N
+9  A E E I Q S S T U Y O N
+10 A E E I O Q S S T U Y N
+11 A E E I N O Q S S T U Y</pre></div>
+    <div class="card"><h4>Merge sort (after each merge)</h4><pre>merge 0..1    A E S Y Q U E S T I O N
+merge 0..2    A E S Y Q U E S T I O N
+merge 3..4    A E S Q Y U E S T I O N
+merge 3..5    A E S Q U Y E S T I O N
+merge 0..5    A E Q S U Y E S T I O N
+merge 6..7    A E Q S U Y E S T I O N
+merge 6..8    A E Q S U Y E S T I O N
+merge 9..10   A E Q S U Y E S T I O N
+merge 9..11   A E Q S U Y E S T I N O
+merge 6..11   A E Q S U Y E I N O S T
+merge 0..11   A E E I N O Q S S T U Y</pre></div>
+    <div class="card"><h4>Quicksort, first-element pivot (after each partition)</h4><pre>pivot E → E A E Y Q U S S T I O N
+pivot E → A E E Y Q U S S T I O N
+pivot Y → A E E N Q U S S T I O Y
+pivot N → A E E I N U S S T Q O Y
+pivot U → A E E I N O S S T Q U Y
+pivot O → A E E I N O S S T Q U Y
+pivot S → A E E I N O Q S S T U Y
+pivot Q → A E E I N O Q S S T U Y</pre><p class="note">i scans right for an item &gt; pivot, j scans left for an item ≤ pivot, swap; when they cross, swap the pivot into j.</p></div>
   </div>
-  <div class="box trap"><span class="tag">Revision T/F</span><p>"In merge sort each item is compared with O(log n) other items." <b>False.</b> In the final merge of two halves of size n/2, one item can be compared with up to O(n) items.</p></div>
 
-  <h2 id="f-part">Partitioning (used by quicksort and QuickSelect)</h2>
-  <h3>Lomuto (2-way)</h3>
-  <p>Pivot <code>p</code> = last element. Index <code>a</code> marks the end of the "≤ p" region. Scan <code>i</code> left to right: if <code>A[i] ≤ p</code>, swap it into the region and grow it. Finally swap the pivot into place.</p>
-  <h3>3-way partition (Dutch National Flag)</h3>
-  <p>Handles many equal keys: one pass makes three regions <code>&lt; p | == p | &gt; p</code>. Recurse only on the outer two.</p>
+  <h2 id="f-part">Partitioning variants (week 8 lecture) <span class="pill star">core</span></h2>
+  <p><b>Lomuto (2-way):</b> pivot = last element; index <code>a</code> marks the end of the "≤ p" region; scan i, and when <code>A[i] ≤ p</code> swap it into the region. Finally swap the pivot into place.</p>
+  <p><b>3-way (Dutch National Flag):</b> one pass makes <code>&lt; p | == p | &gt; p</code>, so many equal keys are handled together.</p>
 <pre><code>low = 0; cur = 0; high = n - 1;
-<span class="c">// invariant: A[0..low-1] &lt; p,  A[high+1..] &gt; p</span>
 while (cur &lt;= high) {
     if (A[cur] &lt; p)      { swap(A[cur], A[low]); low++; cur++; }
     else if (A[cur] &gt; p) { swap(A[cur], A[high]); high--; }   <span class="c">// do NOT cur++</span>
     else                 { cur++; }
 }</code></pre>
-  <div class="box trap"><span class="tag">Revision MCQ</span><p>In the <code>&gt; p</code> branch, only <code>high--</code>. The value swapped in from <code>high</code> has not been examined yet, so <code>cur</code> must stay. In the <code>== p</code> branch, <code>cur++</code>. Answer C.</p></div>
+  <div class="box trap"><span class="tag">Revision MCQ</span><p>In the <code>&gt; p</code> branch only <code>high--</code>: the value swapped in from <code>high</code> hasn't been examined yet. In the <code>== p</code> branch, <code>cur++</code>. Answer C.</p></div>
 
-  <h2 id="f-ds">Data structures you need</h2>
+  <!-- L05 -->
+  <h2 id="f-back">Backtracking (L05) <span class="pill">background</span></h2>
+  <p>Make a series of choices without knowing which is right. Try one, recurse; if it leads to a dead end, <b>undo it and try the next</b>. It's depth-first search over a tree of partial solutions.</p>
+<pre><code>BackTrack(K):
+    if K is a solution: output K
+    else for each extension K' of K:
+        if K' is still valid: BackTrack(K')</code></pre>
+  <p>Cost depends on the size of the solution space, usually exponential (O(2ⁿ) or worse), so it suits small problems. Pruning invalid branches early is what makes it practical. Week 11's branch and bound adds a bound to prune more.</p>
+  <h3>n-Queens</h3>
+  <p>Place n queens so that no two share a row, column or diagonal. Go row by row; in each row try columns left to right; place a queen in the first <b>safe</b> column and recurse to the next row. If a row has no safe column, return (backtrack) and try the next column in the previous row. If the last row is filled, you have a solution.</p>
+  <p><b>Tutorial 5 Q1 (n = 6):</b> backtracking finds <code>[1, 3, 5, 0, 2, 4]</code> first (column of the queen in rows 0–5, 0-indexed). There are exactly 4 solutions. Rows 0 with column 0 fail entirely, so the search backtracks all the way to row 0 and moves its queen to column 1.</p>
+  <div class="tw"><table class="t" style="font-family:var(--f-mono)">
+    <tr><td>. Q . . . .</td></tr><tr><td>. . . Q . .</td></tr><tr><td>. . . . . Q</td></tr><tr><td>Q . . . . .</td></tr><tr><td>. . Q . . .</td></tr><tr><td>. . . . Q .</td></tr></table></div>
+  <p><b>Subset sum (L04):</b> {3, 4, 5, 6}, target 12? Build the subset tree in increasing order and stop a branch once its sum exceeds 12. Answer {3, 4, 5}. 2ⁿ subsets in the worst case.</p>
+
+  <h2 id="f-greedy">Greedy algorithms (L05, T05) <span class="pill star">core</span></h2>
+  <p>At each step take the best-looking choice now and never look back. Fast, but <b>not always optimal</b>. Optimal for Dijkstra, Prim, Kruskal, fractional knapsack and interval scheduling.</p>
+  <div class="grid2">
+    <div class="card"><h4>Coins: when greedy fails</h4><p>US money: greedy (largest coin first) is optimal. Coins {1, 7, 10}, make 15: greedy 10+1+1+1+1+1 = 6 coins; optimal 7+7+1 = 3 coins. (Week 10 coin change DP always finds the optimum.)</p></div>
+    <div class="card"><h4>Knapsack</h4><p><b>Fractional:</b> greedy by value/weight is optimal. <b>0/1:</b> greedy can fail. Lecture: items (v4, w5), (v3, w3), (v10, w5), capacity 10. Greedy by ratio takes items 2 and 1 (value 13, 8 kg); optimal is items 2 and 0 (value 14).</p></div>
+    <div class="card"><h4>Scheduling 9 jobs on 3 processors</h4><p>Jobs 3, 5, 6, 10, 11, 14, 15, 18, 20 min. Longest first → 35 min. Shortest first → 40 min. Optimal is 34 or better (e.g. {20, 10, 3}, {18, 15}, {14, 11, 6} → 33). Finding it may need exponential search.</p></div>
+    <div class="card"><h4>Interval (meeting) scheduling, T05 Q3</h4><p>Max number of non-overlapping meetings: <b>sort by end time</b>, take each meeting that starts ≥ the last chosen end. Meetings (1,3) (2,4) (4,6) (3,8) (7,8) (3,4) → output <b>0, 5, 2, 4</b>. O(n log n). Week 10's weighted version needs DP.</p></div>
+  </div>
+
+  <h2 id="f-rod">Rod cutting: the first DP (L05, T05 Q2) <span class="pill star">core</span></h2>
+  <p>Rod of length n; price pᵢ for a piece of length i. Cut to maximize revenue.</p>
+  <div class="tw"><table class="t"><tr><th>length</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td><td class="num">8</td><td class="num">9</td></tr>
+    <tr><th>price</th><td class="num">1</td><td class="num">5</td><td class="num">8</td><td class="num">9</td><td class="num">10</td><td class="num">17</td><td class="num">17</td><td class="num">20</td><td class="num">24</td></tr>
+    <tr><th>best r(n)</th><td class="num">1</td><td class="num">5</td><td class="num">8</td><td class="num">10</td><td class="num">13</td><td class="num">17</td><td class="num">18</td><td class="num">22</td><td class="num">25</td></tr></table></div>
+  <pre>r(n) = max over 1 ≤ i ≤ n of ( p[i] + r(n − i) ),   r(0) = 0</pre>
+  <p>There are 2ⁿ⁻¹ ways to cut. Plain divide and conquer recomputes r(2), r(1), r(0) many times (exponential). Storing each r(k) once (memo array, −1 = not computed) makes it O(n²). That's the DP idea: <b>trade memory for time</b>.</p>
+  <p>r(4) = max(1 + 8, 5 + 5, 8 + 1, 9 + 0) = 10. <b>r(5) = max(1 + 10, 5 + 8, 8 + 5, 9 + 1, 10) = 13</b> (cut 2 + 3).</p>
+  <p class="note">DP hallmarks (L05): optimal substructure and overlapping subproblems. Weeks 9–10 build on this.</p>
+
+  <h2 id="f-ds">Data structures used in weeks 8–12 <span class="pill star">core</span></h2>
   <div class="tw"><table class="t">
     <tr><th>Structure</th><th>Key operations</th><th>Used by</th></tr>
-    <tr><td>Stack (LIFO)</td><td>push/pop O(1)</td><td>DFS (or recursion)</td></tr>
+    <tr><td>Stack (LIFO)</td><td>push/pop O(1)</td><td>DFS, backtracking (or recursion)</td></tr>
     <tr><td>Queue (FIFO)</td><td>enqueue/dequeue O(1)</td><td>BFS, Kahn's algorithm, SPFA, Edmonds–Karp</td></tr>
-    <tr><td>Binary heap / priority queue</td><td>insert, extract-min O(log n); peek O(1); build O(n)</td><td>Dijkstra, Prim, A*, best-first B&amp;B, top-k selection O(n log k)</td></tr>
+    <tr><td>Binary heap / priority queue</td><td>insert, extract-min O(log n)</td><td>Dijkstra, Prim, A*, best-first B&amp;B, top-k O(n log k)</td></tr>
     <tr><td>Hash table</td><td>insert/lookup O(1) average</td><td>visited sets, memoization</td></tr>
-    <tr><td>Disjoint sets (union–find)</td><td>find, union: O(log n) with union by size/rank, nearly O(1) with path compression</td><td>Kruskal</td></tr>
-    <tr><td>Adjacency list</td><td>O(n + m) space, list neighbours fast</td><td>sparse graphs (most algorithms)</td></tr>
-    <tr><td>Adjacency matrix</td><td>O(n²) space, edge test O(1)</td><td>dense/small graphs, Floyd–Warshall, array Prim/Dijkstra O(n²)</td></tr>
+    <tr><td>Disjoint sets (union–find)</td><td>find/union O(log n) with union by size/rank</td><td>Kruskal</td></tr>
+    <tr><td>Adjacency list / matrix</td><td>O(n + m) / O(n²) space</td><td>sparse graphs / dense graphs, Floyd–Warshall</td></tr>
   </table></div>
   <div class="done-row"><button class="btn ghost markdone" type="button">Mark as studied</button></div>
 </section>

@@ -272,6 +272,21 @@ function floydWarshall(n, edges) {
   return snaps;
 }
 
+/* ---------- Gale–Shapley stable matching ---------- */
+function galeShapley(P, Q, pName, qName) {
+  // P proposes. P[i] = preference list (indices into Q), Q[j] = preference list (indices into P).
+  const n = P.length, next = Array(n).fill(0), partner = Array(n).fill(-1), free = [...Array(n).keys()], log = [];
+  while (free.length) {
+    const p = free.shift(), q = P[p][next[p]++], cur = partner[q];
+    let res;
+    if (cur < 0) { partner[q] = p; res = `${qName(q)} was free → engaged`; }
+    else if (Q[q].indexOf(p) < Q[q].indexOf(cur)) { partner[q] = p; free.push(cur); res = `${qName(q)} prefers ${pName(p)} to ${pName(cur)} → swap, ${pName(cur)} is free again`; }
+    else { free.push(p); res = `${qName(q)} prefers ${pName(cur)} → rejects`; }
+    log.push({ who: pName(p), to: qName(q), res, pairs: partner.map((x, j) => (x < 0 ? null : `(${pName(x)}, ${qName(j)})`)).filter(Boolean).join(' '), free: free.map(pName).join(', ') || '—' });
+  }
+  return { log, pairs: partner.map((x, j) => `(${pName(x)}, ${qName(j)})`).join(' ') };
+}
+
 /* ---------- Graph presets ---------- */
 const GRAPHS = {
   bfs: { directed: false, weighted: false, src: '1',
@@ -561,4 +576,4 @@ const GRAPH_ALGOS = {
   ek: { name: 'Edmonds–Karp (max flow)', graph: 'flow', run: runEdmondsKarp },
 };
 
-if (typeof module !== 'undefined') module.exports = { dpLCS, dpLCSubstring, dpEdit, dpKnap, dpCoin, dpTargetSum, dpLIS, dpRob, dpKadane, dpClimbNo11, dpLPS, dpTriangulation, dpStock2, countInversions, bruteInversions, floydWarshall, GRAPHS, GRAPH_ALGOS };
+if (typeof module !== 'undefined') module.exports = { dpLCS, dpLCSubstring, dpEdit, dpKnap, dpCoin, dpTargetSum, dpLIS, dpRob, dpKadane, dpClimbNo11, dpLPS, dpTriangulation, dpStock2, countInversions, bruteInversions, floydWarshall, galeShapley, GRAPHS, GRAPH_ALGOS };
