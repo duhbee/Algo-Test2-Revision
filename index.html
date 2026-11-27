@@ -1,0 +1,2077 @@
+<title>CSD3130 Algorithms Test 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: fixed left "course map" sidebar + reading column; labs widen to full column. Graph-paper motif only in labs. */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --surface-2:#e9edf3; --fg:#18202d; --muted:#596476; --line:#d5dbe5;
+  --accent:#2950c8; --accent-soft:#e2e9fb; --hi:#d98a1c; --hi-soft:#fcefd9; --good:#23845a; --good-soft:#dff2e8; --bad:#c03f36; --bad-soft:#fbe4e2;
+  --grid:rgba(41,80,200,.06);
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10131a; --surface:#171b24; --surface-2:#1f2532; --fg:#e3e7ef; --muted:#9aa3b5; --line:#2b3242;
+  --accent:#86a3ff; --accent-soft:#1f2948; --hi:#f0b04f; --hi-soft:#3b2c12; --good:#5bc48d; --good-soft:#15301f; --bad:#f07c71; --bad-soft:#3a1a18;
+  --grid:rgba(134,163,255,.06); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10131a; --surface:#171b24; --surface-2:#1f2532; --fg:#e3e7ef; --muted:#9aa3b5; --line:#2b3242;
+  --accent:#86a3ff; --accent-soft:#1f2948; --hi:#f0b04f; --hi-soft:#3b2c12; --good:#5bc48d; --good-soft:#15301f; --bad:#f07c71; --bad-soft:#3a1a18;
+  --grid:rgba(134,163,255,.06); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.6}
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+nav.side{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--surface);padding:22px 16px 30px max(16px,env(safe-area-inset-left,0px))}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.25rem;line-height:1.15;margin:0 0 4px}
+.brand small{display:block;font-family:var(--f-mono);font-weight:400;font-size:.72rem;color:var(--muted);letter-spacing:.04em;margin-top:6px}
+.countdown{margin:14px 0 18px;padding:10px 12px;border-radius:8px;background:var(--accent-soft);font-size:.9rem}
+.countdown b{font-family:var(--f-display);font-size:1.5rem;display:block;line-height:1.1;color:var(--accent)}
+.navgroup{margin:18px 0 6px;font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}
+nav.side a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;color:var(--fg);text-decoration:none;font-size:.97rem}
+nav.side a:hover{background:var(--surface-2)}
+nav.side a.on{background:var(--accent);color:var(--surface)}
+nav.side a .wk{font-family:var(--f-mono);font-size:.7rem;opacity:.7}
+nav.side a .tick{font-size:.8rem;color:var(--good)}
+nav.side a.on .tick{color:var(--surface)}
+.theme-btn{margin-top:22px;font:inherit;font-size:.85rem;background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:5px 10px;cursor:pointer}
+main{min-width:0;padding-block:34px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.view{max-width:860px;margin:0 auto}
+.view.wide{max-width:1180px}
+h1,h2,h3,h4{font-family:var(--f-display);text-wrap:balance;line-height:1.2}
+h1{font-size:2.3rem;margin:.1em 0 .25em;font-weight:700}
+h2{font-size:1.6rem;margin:2.2em 0 .5em;padding-top:.6em;border-top:1px solid var(--line);font-weight:700}
+h3{font-size:1.2rem;margin:1.6em 0 .4em;font-weight:700}
+h4{font-size:1rem;margin:1.2em 0 .3em;font-weight:700}
+p,li{max-width:68ch}
+.lede{font-size:1.15rem;color:var(--muted);margin-top:0}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+code,kbd{font-family:var(--f-mono);font-size:.86em;background:var(--surface-2);padding:.08em .35em;border-radius:4px}
+pre{font-family:var(--f-mono);font-size:.82rem;line-height:1.55;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;max-width:100%}
+pre code{background:none;padding:0;font-size:inherit}
+.c{color:var(--muted)}
+a{color:var(--accent)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.toc button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:3px 12px;cursor:pointer}
+.toc button:hover{border-color:var(--accent);color:var(--accent)}
+.box{border-radius:8px;padding:12px 16px;margin:14px 0;background:var(--surface);border:1px solid var(--line)}
+.box > :first-child{margin-top:0}.box > :last-child{margin-bottom:0}
+.box.idea{border-left:4px solid var(--accent)}
+.box.trap{border-left:4px solid var(--bad);background:var(--bad-soft);border-color:transparent}
+.box.key{border-left:4px solid var(--good);background:var(--good-soft);border-color:transparent}
+.box .tag{font-family:var(--f-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600;display:block;margin-bottom:2px}
+.trap .tag{color:var(--bad)}.key .tag{color:var(--good)}.idea .tag{color:var(--accent)}
+.srt{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:10px 0;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.srt dt{font-family:var(--f-mono);font-size:.8rem;color:var(--accent);font-weight:600;padding-top:3px}
+.srt dd{margin:0;min-width:0}
+.tw{overflow-x:auto;max-width:100%;margin:12px 0}
+table.t{border-collapse:collapse;font-size:.92rem;background:var(--surface)}
+table.t th,table.t td{border:1px solid var(--line);padding:5px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--surface-2);font-weight:700}
+table.t td.num,table.t th.num{text-align:center;font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:.85rem}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:.72rem;padding:1px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);vertical-align:middle}
+.pill.star{background:var(--hi-soft);color:var(--hi)}
+.done-row{display:flex;justify-content:flex-end;margin-top:40px}
+.btn{font:inherit;font-size:.92rem;border:1px solid var(--accent);background:var(--accent);color:var(--surface);border-radius:6px;padding:6px 14px;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.toc button:focus-visible,nav.side a:focus-visible,select:focus-visible,input:focus-visible,.opt:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.card h4{margin-top:0}
+details.sol{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:14px 0;padding:0 16px}
+details.sol > summary{cursor:pointer;padding:12px 0;font-weight:700;font-family:var(--f-display)}
+details.sol[open] > summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details.sol .reveal{padding-bottom:14px}
+details.ans{margin:8px 0}
+details.ans summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.95rem}
+/* labs */
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin-bottom:12px}
+.controls label{display:flex;flex-direction:column;font-size:.78rem;color:var(--muted);gap:3px;font-weight:600}
+select,input[type=text],input[type=number]{font:inherit;font-size:.92rem;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);min-width:0}
+input[type=text]{width:min(220px,100%)}
+input[type=number]{width:80px}
+.stepbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.stepbar .count{font-family:var(--f-mono);font-size:.82rem;color:var(--muted)}
+.msg{font-size:.98rem;padding:10px 12px;border-radius:6px;background:var(--hi-soft);min-height:2.6em;margin:8px 0}
+.ans-line{font-weight:700;margin:8px 0}
+.note{font-size:.9rem;color:var(--muted)}
+table.dp{border-collapse:collapse;font-family:var(--f-mono);font-size:.82rem;font-variant-numeric:tabular-nums;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:12px 12px}
+table.dp th{background:var(--surface-2);padding:4px 8px;border:1px solid var(--line);font-weight:600;white-space:nowrap}
+table.dp td{border:1px solid var(--line);min-width:2.6em;height:2.2em;text-align:center;padding:2px 6px;color:transparent;transition:background .15s}
+table.dp td.filled{color:var(--fg)}
+table.dp td.given{color:var(--muted);background:var(--surface-2)}
+table.dp td.blank{background:var(--surface-2)}
+table.dp td.dep{background:var(--accent-soft);color:var(--accent);font-weight:600}
+table.dp td.cur{background:var(--hi);color:#1b1408;font-weight:700}
+table.dp td.path{box-shadow:inset 0 0 0 2px var(--good)}
+.graphwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.graphwrap svg{width:100%;height:auto;background:var(--bg);border-radius:8px;border:1px solid var(--line);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}
+svg .e{stroke:var(--muted);stroke-width:1.6;fill:none;opacity:.7}
+svg .e.tree{stroke:var(--accent);stroke-width:3.4;opacity:1}
+svg .e.cur{stroke:var(--hi);stroke-width:3.4;opacity:1}
+svg .e.cand{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:5 4;opacity:.9}
+svg .e.reject{stroke:var(--bad);stroke-dasharray:4 4;opacity:.6}
+svg .ah{fill:var(--muted)} svg .ah.tree{fill:var(--accent)} svg .ah.cur{fill:var(--hi)} svg .ah.reject{fill:var(--bad)} svg .ah.cand{fill:var(--accent)}
+svg .wl{font-family:var(--f-mono);font-size:12px;fill:var(--fg);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .n circle{fill:var(--surface);stroke:var(--fg);stroke-width:1.6}
+svg .n.front circle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.4}
+svg .n.cur circle{fill:var(--hi);stroke:var(--hi)}
+svg .n.done circle{fill:var(--surface-2);stroke:var(--accent)}
+svg .n text{font-family:var(--f-display);font-weight:700;font-size:14px;fill:var(--fg);text-anchor:middle;dominant-baseline:central}
+svg .n.cur text{fill:#1b1408}
+svg .nl{font-family:var(--f-mono);font-size:11px;fill:var(--accent);text-anchor:middle;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.ds{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);margin:6px 0;word-break:break-word}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--muted);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid var(--line)}
+.legend .lc::before{background:var(--hi);border-color:var(--hi)}
+.legend .lf::before{background:var(--accent-soft);border-color:var(--accent)}
+.legend .ld::before{background:var(--surface-2);border-color:var(--accent)}
+.legend .lt::before{border-radius:0;height:4px;width:16px;background:var(--accent);border:0;vertical-align:3px}
+.legend .lr::before{border-radius:0;height:0;width:16px;border:0;border-top:2px dashed var(--bad);vertical-align:3px}
+.fwrow{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+.fwrow .card{flex:0 0 auto}
+table.fw td.ch{background:var(--hi-soft);color:var(--hi);font-weight:700}
+.trace{font-family:var(--f-mono);font-size:.8rem;line-height:1.7;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow-x:auto}
+/* quiz */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chip{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:3px 12px;cursor:pointer}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.score{font-family:var(--f-mono);font-size:.9rem;margin:6px 0 14px;color:var(--muted)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0}
+.q .qh{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.q .qt{font-weight:600;margin:0 0 10px}
+.q pre{margin:6px 0 10px}
+.opts{display:grid;gap:6px}
+.opt{font:inherit;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:7px 12px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--good-soft);border-color:var(--good);font-weight:600}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.why{margin-top:10px;font-size:.95rem;padding:8px 12px;border-radius:6px;background:var(--surface-2)}
+/* cheat sheet */
+.cheat{columns:2 340px;column-gap:18px}
+.cheat .card{break-inside:avoid;margin:0 0 14px;font-size:.88rem;line-height:1.45}
+.cheat .card h4{font-size:.95rem;margin-bottom:6px}
+.cheat table.t{font-size:.8rem}
+.cheat table.t th,.cheat table.t td{padding:3px 6px}
+.cheat ul{padding-left:18px;margin:4px 0}
+.cheat pre{font-size:.72rem;padding:8px 10px;margin:6px 0}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  nav.side{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;height:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:flex;gap:6px;overflow-x:auto;align-items:center}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+  .brand small,.countdown,.navgroup,.theme-btn{display:none}
+  .brand{font-size:1rem;white-space:nowrap;margin:0 8px 0 0}
+  nav.side a{white-space:nowrap;flex:0 0 auto}
+  nav.side a .wk{display:none}
+  .graphwrap{grid-template-columns:minmax(0,1fr)}
+  h1{font-size:1.8rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+<nav class="side" aria-label="Course map">
+  <p class="brand">Algorithms Test 2<small>CSD3130 · WEEKS 8–12</small></p>
+  <div class="countdown"><b id="cd">—</b>Tue 1 Dec 2026 · E2-08-14</div>
+  <div class="navgroup">Start</div>
+  <a href="#start" data-v="start">Start here</a>
+  <div class="navgroup">Learn</div>
+  <a href="#foundations" data-v="foundations">Foundations <span class="wk">wk1–5</span></a>
+  <a href="#dnc" data-v="dnc">Divide &amp; conquer 2 <span class="wk">wk8</span></a>
+  <a href="#dp1" data-v="dp1">Dynamic programming 1 <span class="wk">wk9</span></a>
+  <a href="#dp2" data-v="dp2">Dynamic programming 2 <span class="wk">wk10</span></a>
+  <a href="#graphs1" data-v="graphs1">Graphs 1: search &amp; paths <span class="wk">wk11</span></a>
+  <a href="#graphs2" data-v="graphs2">Graphs 2: MST, flow, matching <span class="wk">wk12</span></a>
+  <div class="navgroup">Try it</div>
+  <a href="#dp-lab" data-v="dp-lab">DP table lab</a>
+  <a href="#graph-lab" data-v="graph-lab">Graph algorithm lab</a>
+  <div class="navgroup">Test yourself</div>
+  <a href="#quiz" data-v="quiz">MCQ &amp; T/F quiz</a>
+  <a href="#worked" data-v="worked">Short-answer practice</a>
+  <a href="#cheatsheet" data-v="cheatsheet">Cheat sheet draft</a>
+  <button class="theme-btn" id="themeBtn" type="button">Toggle light/dark</button>
+</nav>
+
+<main>
+<!-- ================= START ================= -->
+<section class="view" data-view="start">
+  <div class="eyebrow">CSD3130 Algorithm Analysis · Test 2</div>
+  <h1>Learn weeks 8–12 from zero</h1>
+  <p class="lede">Every topic on the revision slide, explained from the ground up, with step-through labs, a question bank in the test's MCQ / T/F / short-answer format, and a cheat-sheet draft.</p>
+
+  <div class="grid2">
+    <div class="card"><h4>The test</h4>
+      <ul>
+        <li>Tue 1 Dec 2026, E2-08-14. Sessions 10:00–11:50 or 12:00–13:50.</li>
+        <li>Closed book, written. MCQ, True/False, short answer.</li>
+        <li>One A4 cheat sheet, both sides. You hand it in.</li>
+        <li>Calculator allowed. Bring your SIT card. More than 15 min late = absent.</li>
+      </ul></div>
+    <div class="card"><h4>What the slides say is examined</h4>
+      <ul>
+        <li>Weeks 8–12 plus basics: Big-O, data structures, merge/quick sort.</li>
+        <li>Short-answer <b>programming</b> is mainly DP. C/C++ or pseudocode. No <code>std::sort</code> for the thing you are asked to implement.</li>
+        <li>Expect hand traces: DP tables, DAG shortest path, max flow, Hungarian.</li>
+        <li>Starred (*) algorithms on the revision slide (Dijkstra, Bellman–Ford, Prim, Kruskal) are flagged as important.</li>
+      </ul></div>
+  </div>
+
+  <h2>A 4-day plan</h2>
+  <p>Today is Friday 27 Nov. Four study days before the test. Each page has a "Mark as studied" button. Ticks show in the sidebar.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Day</th><th>Study</th><th>Then do</th></tr>
+    <tr><td>Fri 27</td><td>Foundations, then Divide &amp; conquer 2</td><td>Quiz: Foundations + D&amp;C filters</td></tr>
+    <tr><td>Sat 28</td><td>DP 1, then DP 2. Use the DP lab on every problem.</td><td>Short-answer DP problems 1–6. Write the code by hand.</td></tr>
+    <tr><td>Sun 29</td><td>Graphs 1, then Graphs 2. Step every algorithm in the graph lab.</td><td>Short-answer graph traces (Dijkstra, DAG, max flow, Hungarian)</td></tr>
+    <tr><td>Mon 30</td><td>Write your A4 cheat sheet from the draft page.</td><td>Full quiz, all topics. Redo every question you missed.</td></tr>
+  </table></div>
+
+  <h2>How the three big ideas fit together</h2>
+  <div class="grid2">
+    <div class="card"><h4>Divide &amp; conquer</h4><p>Split into <b>independent</b> subproblems, solve each recursively, combine. Cost from a recurrence like <code>T(n) = aT(n/b) + f(n)</code>.</p></div>
+    <div class="card"><h4>Dynamic programming</h4><p>Subproblems <b>overlap</b>, so store each answer once in a table and reuse it. Define a state, write a recurrence, fill in the right order.</p></div>
+    <div class="card"><h4>Graph algorithms</h4><p>Search (DFS/BFS), shortest paths, spanning trees, flows, matchings. Many are DP or greedy in disguise: Bellman–Ford and Floyd–Warshall are DP; Dijkstra, Prim and Kruskal are greedy.</p></div>
+  </div>
+
+  <h2>How to answer T/F on this test</h2>
+  <div class="box key"><span class="tag">From the revision slides</span>
+    <p><b>True</b> means true for <i>every</i> possible input or case. <b>False</b> means at least one counterexample exists. Read every quantifier ("always", "must", "could", "each") before answering. "Could produce the same path" needs only one example to be True.</p></div>
+  <div class="box trap"><span class="tag">Slide typo</span>
+    <p>The revision slide's answer to "QuickSelect has the same average complexity as QuickSort" swaps the two numbers. Correct: QuickSelect average <b>O(n)</b>, QuickSort average <b>O(n log n)</b>. The answer False is still right.</p></div>
+  <div class="done-row"><button class="btn ghost markdone" type="button">Mark as studied</button></div>
+</section>
+
+<!-- ================= FOUNDATIONS ================= -->
+<section class="view" data-view="foundations" hidden>
+  <div class="eyebrow">Weeks 1–5 · the basics the test assumes</div>
+  <h1>Foundations</h1>
+  <p class="lede">Big-O, recurrences, the sorts you build on, and the data structures every later algorithm uses. Read this first if the course is new to you.</p>
+  <div class="toc">
+    <button data-jump="f-bigo">Big-O</button><button data-jump="f-rec">Recurrences &amp; Master theorem</button><button data-jump="f-sort">Merge &amp; quick sort</button><button data-jump="f-part">Partitioning</button><button data-jump="f-ds">Data structures</button>
+  </div>
+
+  <h2 id="f-bigo">Big-O: how cost grows</h2>
+  <p>We count basic steps as a function of the input size <code>n</code> and keep only the fastest-growing term. <code>3n² + 10n + 7</code> becomes <code>O(n²)</code>.</p>
+  <div class="tw"><table class="t">
+    <tr><th>Symbol</th><th>Meaning</th><th>Analogy</th></tr>
+    <tr><td><code>O(g)</code></td><td>Upper bound: grows no faster than g</td><td>≤</td></tr>
+    <tr><td><code>Ω(g)</code></td><td>Lower bound: grows at least as fast as g</td><td>≥</td></tr>
+    <tr><td><code>Θ(g)</code></td><td>Tight: both O and Ω</td><td>=</td></tr>
+  </table></div>
+  <p>Order from slow-growing to fast-growing:</p>
+  <pre>1 &lt; log n &lt; √n &lt; n &lt; n log n &lt; n² &lt; n³ &lt; 2ⁿ &lt; n!</pre>
+  <div class="box trap"><span class="tag">T/F trap</span><p>Big-O is only an upper bound. If <code>f = O(n²)</code> then also <code>f = O(n³)</code>: True. Merge sort is <code>O(n²)</code>: also technically True. Questions usually want the tight bound though.</p></div>
+  <p>Graph costs use two sizes: <code>n = |V|</code> vertices, <code>m = |E|</code> edges. A simple undirected graph has <code>m ≤ n(n−1)/2</code>, so a dense or complete graph has <code>m = Θ(n²)</code>. Substitute that when a question says "fully connected". Example: BFS is <code>O(n + m)</code>, which becomes <code>O(n²)</code> on a complete graph.</p>
+
+  <h2 id="f-rec">Recurrences and the Master theorem</h2>
+  <p>A divide &amp; conquer algorithm that makes <code>a</code> recursive calls on pieces of size <code>n/b</code> and does <code>f(n)</code> extra work to divide and combine costs:</p>
+  <pre>T(n) = a·T(n/b) + f(n)</pre>
+  <p>Compare <code>f(n)</code> with <code>n^(log_b a)</code>, the total work at the leaves:</p>
+  <div class="tw"><table class="t">
+    <tr><th>Case</th><th>Condition</th><th>Result</th></tr>
+    <tr><td>1. Leaves dominate</td><td><code>f(n)</code> smaller than <code>n^(log_b a)</code></td><td><code>Θ(n^(log_b a))</code></td></tr>
+    <tr><td>2. Balanced</td><td><code>f(n) = Θ(n^(log_b a))</code></td><td><code>Θ(n^(log_b a) · log n)</code></td></tr>
+    <tr><td>3. Root dominates</td><td><code>f(n)</code> bigger than <code>n^(log_b a)</code></td><td><code>Θ(f(n))</code></td></tr>
+  </table></div>
+  <h3>Every recurrence in this course</h3>
+  <div class="tw"><table class="t">
+    <tr><th>Algorithm</th><th>Recurrence</th><th>n^(log_b a)</th><th>Answer</th></tr>
+    <tr><td>Merge sort, counting inversions, closest pair, max subarray (D&amp;C)</td><td><code>2T(n/2)+n</code></td><td>n</td><td><b>n log n</b> (case 2)</td></tr>
+    <tr><td>Binary search</td><td><code>T(n/2)+1</code></td><td>1</td><td><b>log n</b></td></tr>
+    <tr><td>QuickSelect (expected)</td><td><code>T(n/2)+n</code></td><td>1</td><td><b>n</b> (case 3)</td></tr>
+    <tr><td>Simple integer multiply</td><td><code>4T(n/2)+n</code></td><td>n²</td><td><b>n²</b></td></tr>
+    <tr><td>Karatsuba</td><td><code>3T(n/2)+n</code></td><td>n^1.585</td><td><b>n^1.585</b></td></tr>
+    <tr><td>Simple matrix multiply</td><td><code>8T(n/2)+n²</code></td><td>n³</td><td><b>n³</b></td></tr>
+    <tr><td>Strassen</td><td><code>7T(n/2)+n²</code></td><td>n^2.81</td><td><b>n^2.81</b></td></tr>
+    <tr><td>Defective chessboard</td><td><code>4T(n/2)+c</code></td><td>n²</td><td><b>n²</b></td></tr>
+  </table></div>
+  <div class="box idea"><span class="tag">Why it matters</span><p>Week 8's main lesson: to speed up D&amp;C, <b>reduce a</b> (fewer subproblems: Karatsuba 4→3, Strassen 8→7) or <b>reduce f(n)</b> (presort so combining is linear: closest pair, inversions).</p></div>
+
+  <h2 id="f-sort">Merge sort and quicksort</h2>
+  <div class="grid2">
+    <div class="card"><h4>Merge sort</h4>
+      <p>Split in half, sort each half recursively, merge two sorted lists by repeatedly taking the smaller front item.</p>
+      <p>Always <b>O(n log n)</b>. Extra O(n) space. Stable.</p>
+      <p class="note">log n levels of recursion × O(n) merging per level.</p></div>
+    <div class="card"><h4>Quicksort</h4>
+      <p>Pick a pivot, partition into "≤ pivot" and "&gt; pivot", recurse on both sides. No merge step.</p>
+      <p>Average <b>O(n log n)</b>, worst <b>O(n²)</b> (pivot always the min or max, e.g. sorted input with first-element pivot). In-place.</p></div>
+  </div>
+  <div class="box trap"><span class="tag">Revision T/F</span><p>"In merge sort each item is compared with O(log n) other items." <b>False.</b> In the final merge of two halves of size n/2, one item can be compared with up to O(n) items.</p></div>
+
+  <h2 id="f-part">Partitioning (used by quicksort and QuickSelect)</h2>
+  <h3>Lomuto (2-way)</h3>
+  <p>Pivot <code>p</code> = last element. Index <code>a</code> marks the end of the "≤ p" region. Scan <code>i</code> left to right: if <code>A[i] ≤ p</code>, swap it into the region and grow it. Finally swap the pivot into place.</p>
+  <h3>3-way partition (Dutch National Flag)</h3>
+  <p>Handles many equal keys: one pass makes three regions <code>&lt; p | == p | &gt; p</code>. Recurse only on the outer two.</p>
+<pre><code>low = 0; cur = 0; high = n - 1;
+<span class="c">// invariant: A[0..low-1] &lt; p,  A[high+1..] &gt; p</span>
+while (cur &lt;= high) {
+    if (A[cur] &lt; p)      { swap(A[cur], A[low]); low++; cur++; }
+    else if (A[cur] &gt; p) { swap(A[cur], A[high]); high--; }   <span class="c">// do NOT cur++</span>
+    else                 { cur++; }
+}</code></pre>
+  <div class="box trap"><span class="tag">Revision MCQ</span><p>In the <code>&gt; p</code> branch, only <code>high--</code>. The value swapped in from <code>high</code> has not been examined yet, so <code>cur</code> must stay. In the <code>== p</code> branch, <code>cur++</code>. Answer C.</p></div>
+
+  <h2 id="f-ds">Data structures you need</h2>
+  <div class="tw"><table class="t">
+    <tr><th>Structure</th><th>Key operations</th><th>Used by</th></tr>
+    <tr><td>Stack (LIFO)</td><td>push/pop O(1)</td><td>DFS (or recursion)</td></tr>
+    <tr><td>Queue (FIFO)</td><td>enqueue/dequeue O(1)</td><td>BFS, Kahn's algorithm, SPFA, Edmonds–Karp</td></tr>
+    <tr><td>Binary heap / priority queue</td><td>insert, extract-min O(log n); peek O(1); build O(n)</td><td>Dijkstra, Prim, A*, best-first B&amp;B, top-k selection O(n log k)</td></tr>
+    <tr><td>Hash table</td><td>insert/lookup O(1) average</td><td>visited sets, memoization</td></tr>
+    <tr><td>Disjoint sets (union–find)</td><td>find, union: O(log n) with union by size/rank, nearly O(1) with path compression</td><td>Kruskal</td></tr>
+    <tr><td>Adjacency list</td><td>O(n + m) space, list neighbours fast</td><td>sparse graphs (most algorithms)</td></tr>
+    <tr><td>Adjacency matrix</td><td>O(n²) space, edge test O(1)</td><td>dense/small graphs, Floyd–Warshall, array Prim/Dijkstra O(n²)</td></tr>
+  </table></div>
+  <div class="done-row"><button class="btn ghost markdone" type="button">Mark as studied</button></div>
+</section>
+
+<!-- ================= DIVIDE & CONQUER ================= -->
+<section class="view" data-view="dnc" hidden>
+  <div class="eyebrow">Week 8 · lecture "More D&amp;C"</div>
+  <h1>Divide &amp; conquer 2</h1>
+  <p class="lede">Two ways to make divide &amp; conquer faster: presort so the combine step is cheap, and reduce the number of subproblems with algebra.</p>
+  <div class="toc">
+    <button data-jump="d-recipe">The recipe</button><button data-jump="d-inv">Counting inversions</button><button data-jump="d-cp">Closest pair</button><button data-jump="d-kara">Karatsuba</button><button data-jump="d-strassen">Strassen</button><button data-jump="d-qh">QuickHull*</button><button data-jump="d-sel">Selection</button><button data-jump="d-chess">Defective chessboard</button><button data-jump="d-msa">Max subarray</button>
+  </div>
+
+  <h2 id="d-recipe">The recipe</h2>
+  <ol><li><b>Divide</b> into smaller subproblems.</li><li><b>Conquer</b> each recursively.</li><li><b>Combine</b> their answers.</li></ol>
+  <p>For "count / find the best pair" problems the answer splits three ways:</p>
+  <pre>answer = (both in left half) + (both in right half) + (one in each: CROSSING)</pre>
+  <p>The crossing part is the only hard part. If sorting makes it linear, hide the sorting inside merge sort and the whole thing stays <code>O(n log n)</code>.</p>
+  <div class="box key"><span class="tag">Ways to improve D&amp;C</span><p>Presorting / preprocessing, reducing the number of subproblems, pruning. Debugging is <i>not</i> a complexity improvement (revision MCQ).</p></div>
+
+  <h2 id="d-inv">Counting inversions</h2>
+  <p>An <b>inversion</b> is a pair <code>i &lt; j</code> with <code>nums[i] &gt; nums[j]</code>. It measures how far from sorted an array is, e.g. how different two people's song rankings are. Brute force checks all <code>n(n−1)/2</code> pairs: <code>O(n²)</code>.</p>
+  <h3>Merge-and-count</h3>
+  <p>Sort and count each half recursively. While merging the two <i>sorted</i> halves with pointers <code>i</code> (left) and <code>j</code> (right):</p>
+  <ul>
+    <li>If <code>L[i] ≤ R[j]</code>: output <code>L[i]</code>, <code>i++</code>. No inversion.</li>
+    <li>If <code>L[i] &gt; R[j]</code>: <code>R[j]</code> is smaller than <code>L[i]</code> <b>and everything after it</b> in L (L is sorted). Add <code>(number of items left in L)</code> to the count. Output <code>R[j]</code>, <code>j++</code>.</li>
+  </ul>
+  <p>Slide example: merging <code>[6 8 10 13 15 18]</code> and <code>[9 12 14 17 19 20]</code>. 9 jumps 4 (10,13,15,18), 12 jumps 3, 14 jumps 2, 17 jumps 1, 19 and 20 jump 0. Crossing inversions = 4+3+2+1 = <b>10</b>.</p>
+  <div class="lab">
+    <div class="controls"><label for="invIn">Array (comma separated)<input type="text" id="invIn" value="2,4,3,5,1"></label><button class="btn" id="invGo" type="button">Count</button></div>
+    <div id="invOut"></div>
+  </div>
+  <p>Time: <code>T(n) = 2T(n/2) + O(n) = O(n log n)</code>. Non-inversions (<code>nums[i] ≤ nums[j]</code>) = <code>n(n−1)/2 − inversions</code>. For <code>[2,4,3,5,1]</code>: 10 − 5 = <b>5</b> (revision MCQ).</p>
+
+  <h2 id="d-cp">Closest pair of points (2D)</h2>
+  <p>Brute force: all pairs, <code>O(n²)</code>. D&amp;C gets <code>O(n log n)</code>:</p>
+  <ol>
+    <li>Presort points by x. Draw a vertical line L with n/2 points on each side.</li>
+    <li>Recursively find the closest distance on the left (δ₁) and right (δ₂). Let <code>δ = min(δ₁, δ₂)</code>.</li>
+    <li>A closer crossing pair must lie within δ of L. Take that <b>2δ-wide strip</b>, sorted by y.</li>
+    <li>Compare each strip point only with the next <b>7</b> points in y order.</li>
+    <li>Return the best of the three.</li>
+  </ol>
+  <div class="box idea"><span class="tag">Why only 7?</span><p>Above a point, take the 2δ × δ rectangle and cut it into 8 squares of side δ/2. Each square's diagonal is δ/√2 &lt; δ, so a square holds at most one point (two points on one side would be closer than δ). So at most 7 other points can be within δ vertically.</p></div>
+  <p>Time: presort O(n log n), then <code>T(n) = 2T(n/2) + O(n)</code> → <b>O(n log n)</b>. If you re-sort the strip by y at every level instead of presorting, it becomes O(n log² n).</p>
+
+  <h2 id="d-kara">Karatsuba integer multiplication</h2>
+  <p>Split two n-digit numbers: <code>x = A·10^(n/2) + B</code>, <code>y = C·10^(n/2) + D</code>. Then</p>
+  <pre>x·y = AC·10ⁿ + (AD + BC)·10^(n/2) + BD</pre>
+  <p>Naively that is 4 multiplications: <code>T(n) = 4T(n/2) + O(n) = O(n²)</code>, no gain. Karatsuba's trick gets the middle term from products you already need:</p>
+  <pre>AD + BC = (A + B)(C + D) − AC − BD      <span class="c">// slide form: (A−B)(D−C) + AC + BD</span></pre>
+  <p>Only 3 multiplications: AC, BD, (A+B)(C+D). <code>T(n) = 3T(n/2) + O(n) = O(n^log₂3) ≈ O(n^1.585)</code>.</p>
+
+  <h2 id="d-strassen">Strassen matrix multiplication</h2>
+  <p>Split each n×n matrix into four n/2 blocks. The block formula needs 8 block products: <code>T(n) = 8T(n/2) + O(n²) = O(n³)</code>. Strassen defines 7 clever products (P1…P7) using additions/subtractions, then builds the 4 result blocks from them.</p>
+  <pre>T(n) = 7T(n/2) + O(n²) = O(n^log₂7) ≈ O(n^2.81)</pre>
+  <p class="note">You do not need the 7 formulas; know "7 instead of 8" and the complexity. Later research: Coppersmith–Winograd ≈ O(n^2.376).</p>
+
+  <h2 id="d-qh">QuickHull <span class="pill star">* optional</span></h2>
+  <p>Convex hull = smallest convex polygon containing all points. Brute force O(n³). QuickHull works like quicksort:</p>
+  <ol><li>Leftmost point P and rightmost point Q are on the hull. Line PQ splits points into above and below.</li>
+  <li>For one side, find the point farthest from the line. It is on the hull. Points inside the triangle it forms are discarded.</li>
+  <li>Recurse on the two new outer edges of the triangle.</li></ol>
+  <p>Expected O(n log n), worst O(n²) (all points on a circle). Graham scan / Andrew: O(n log n) worst case. Gift wrapping: O(nh).</p>
+
+  <h2 id="d-sel">Selection: k-th smallest (QuickSelect)</h2>
+  <p>Ways to find the k-th smallest: sort O(n log n); max-heap of size k O(n log k); <b>QuickSelect</b> expected O(n).</p>
+<pre><code>QuickSelect(A, k):
+    p = random pivot
+    (L, M, R) = 3-way partition of A around p     <span class="c">// O(n)</span>
+    if k &lt;= |L|:          return QuickSelect(L, k)
+    if k &gt; |L| + |M|:     return QuickSelect(R, k - |L| - |M|)
+    return p                                   <span class="c">// k-th smallest is inside M</span></code></pre>
+  <p>Like quicksort, but recurse into <b>one</b> side only, like binary search. Expected <code>T(n) = T(n/2)+O(n) = O(n)</code>. Worst case O(n²). Median-of-medians (BFPRT) gives worst-case O(n).</p>
+
+  <h2 id="d-chess">Defective chessboard</h2>
+  <p>An n×n board (n = 2ᵏ) with one missing square. Tile it with L-shaped trominoes (3 squares).</p>
+  <ol><li>Base: 2×2 board minus one square = one tromino.</li>
+  <li>Split into four n/2 quadrants. One quadrant has the missing square.</li>
+  <li>Place one tromino at the centre covering one corner of each of the other three quadrants. Treat those as their "missing" squares.</li>
+  <li>Now all four quadrants are defective boards of size n/2. Recurse.</li></ol>
+  <p><code>T(n) = 4T(n/2) + c = O(n²)</code>. Number of trominoes = <code>(n² − 1)/3</code>, e.g. 21 for an 8×8 board.</p>
+
+  <h2 id="d-msa">Maximum subarray (D&amp;C version)</h2>
+  <p>Find the contiguous subarray with the largest sum. <code>[-2,1,-3,4,-1,2,1,-5,4]</code> → <code>[4,-1,2,1]</code> = 6.</p>
+  <p>Answer = max(best in left half, best in right half, best crossing the middle). Crossing: from mid, extend left keeping the best running sum, extend right likewise, add. O(n) per level → <b>O(n log n)</b>. DP (Kadane) does it in <b>O(n)</b> (see DP 1).</p>
+  <div class="done-row"><button class="btn ghost markdone" type="button">Mark as studied</button></div>
+</section>
+
+<!-- ================= DP 1 ================= -->
+<section class="view" data-view="dp1" hidden>
+  <div class="eyebrow">Week 9 · lecture "DP1"</div>
+  <h1>Dynamic programming 1</h1>
+  <p class="lede">Remember answers to subproblems so you never solve the same one twice. This week: the method (SRTBOT) and the classic 1D and 2D problems.</p>
+  <div class="toc">
+    <button data-jump="p-why">Why DP</button><button data-jump="p-hall">Hallmarks</button><button data-jump="p-srtbot">SRTBOT</button><button data-jump="p-stairs">Climbing stairs</button><button data-jump="p-paths">Unique paths</button><button data-jump="p-rob">House robber</button><button data-jump="p-kadane">Max subarray</button><button data-jump="p-lcs">LCS</button><button data-jump="p-substr">Common substring</button><button data-jump="p-edit">Edit distance</button><button data-jump="p-lis">LIS</button>
+  </div>
+
+  <h2 id="p-why">Why DP? Fibonacci</h2>
+  <p><code>F(0)=0, F(1)=1, F(n)=F(n−1)+F(n−2)</code>. Plain recursion recomputes the same values again and again. The call tree is exponential, about O(2ⁿ).</p>
+  <div class="grid2">
+    <div class="card"><h4>Top-down (memoization)</h4>
+<pre><code>int fib(int n) {
+  if (n &lt;= 1) return n;
+  if (memo[n] != -1) return memo[n];
+  return memo[n] = fib(n-1) + fib(n-2);
+}</code></pre>
+      <p class="note">Recursion + cache. Last to first.</p></div>
+    <div class="card"><h4>Bottom-up (tabulation)</h4>
+<pre><code>int fib(int n) {
+  if (n == 0) return 0;
+  vector&lt;int&gt; dp(n+1);
+  dp[0] = 0; dp[1] = 1;
+  for (int i = 2; i &lt;= n; i++)
+    dp[i] = dp[i-1] + dp[i-2];
+  return dp[n];
+}</code></pre>
+      <p class="note">Loop, first to last. Both O(n).</p></div>
+  </div>
+  <p>Only the last two values are needed, so O(1) space works too. Optional: <code>[F(n), F(n−1)]ᵀ = [[1,1],[1,0]]^(n−1) · [1, 0]ᵀ</code> with fast matrix power gives O(log n).</p>
+
+  <h2 id="p-hall">When does DP apply?</h2>
+  <div class="box key"><span class="tag">Two hallmarks</span>
+    <p><b>1. Optimal substructure:</b> an optimal solution contains optimal solutions to its subproblems.</p>
+    <p><b>2. Overlapping subproblems:</b> a recursive solution hits a small number of distinct subproblems many times.</p>
+    <p><b>Also: Markov property.</b> The future depends only on the current state, not on how you got there. If it fails, add more to the state.</p></div>
+  <div class="box trap"><span class="tag">Counterexample to know</span><p><b>Longest simple path</b> has no optimal substructure. The longest path A→C may go A→E→D→C, yet A→E→D is not the longest A→D path (A→B→C→D is). Sub-paths interfere because vertices cannot repeat. Shortest paths (no negative cycles) do have optimal substructure.</p></div>
+  <p>D&amp;C vs DP: D&amp;C subproblems are independent (merge sort halves never overlap). DP subproblems overlap, so caching pays.</p>
+
+  <h2 id="p-srtbot">SRTBOT: the 6-step answer template</h2>
+  <p>Use this structure for every DP short answer. It is how the lecturer writes every solution, and it earns partial credit.</p>
+  <dl class="srt">
+    <dt>S ubproblem</dt><dd>Define <code>dp[...]</code> in words. Usually a prefix (<code>dp[i]</code> = answer for the first i items), a pair of prefixes (<code>dp[i][j]</code>), or an interval (<code>dp[i][j]</code> for range i..j). Add extra state if needed (last move, holding stock, used set).</dd>
+    <dt>R elate</dt><dd>The recurrence. Usually "choose or don't choose" the current item, or "which one to choose".</dd>
+    <dt>T opological order</dt><dd>Fill order so every value you read is already computed (increasing i; for intervals, shorter first).</dd>
+    <dt>B ase cases</dt><dd>Smallest subproblems and boundaries.</dd>
+    <dt>O riginal</dt><dd>Which entry is the final answer (<code>dp[n]</code>, <code>dp[n][m]</code>, <code>max(dp)</code>, <code>dp[0][n−1]</code>).</dd>
+    <dt>T ime</dt><dd><code>(number of subproblems) × (work per subproblem)</code>.</dd>
+  </dl>
+
+  <h2 id="p-stairs">Climbing stairs</h2>
+  <p>n steps; each move is 1 or 2 steps. How many distinct ways to reach the top?</p>
+  <dl class="srt"><dt>S</dt><dd><code>dp[i]</code> = ways to reach step i.</dd><dt>R</dt><dd>Last move was 1 or 2: <code>dp[i] = dp[i−1] + dp[i−2]</code>.</dd><dt>T</dt><dd>increasing i</dd><dt>B</dt><dd><code>dp[0] = dp[1] = 1</code></dd><dt>O</dt><dd><code>dp[n]</code></dd><dt>T</dt><dd>O(n)</dd></dl>
+  <h3>Variant from the revision slides: no two 1-steps in a row</h3>
+  <p>Now the next move depends on the previous move, so <code>dp[i]</code> alone breaks the Markov property. Add the last jump to the state.</p>
+  <dl class="srt"><dt>S</dt><dd><code>dp[i][j]</code> = ways to reach step i where the last jump was j (1 or 2).</dd>
+  <dt>R</dt><dd><code>dp[i][1] = dp[i−1][2]</code> (a 1-jump must follow a 2-jump)<br><code>dp[i][2] = dp[i−2][1] + dp[i−2][2]</code></dd>
+  <dt>B</dt><dd><code>dp[1][1]=1, dp[1][2]=0, dp[2][1]=0, dp[2][2]=1</code></dd><dt>O</dt><dd><code>dp[n][1] + dp[n][2]</code></dd><dt>T</dt><dd>O(n)</dd></dl>
+<pre><code>int climbStairs(int n) {
+    if (n == 1) return 1;
+    vector&lt;vector&lt;long long&gt;&gt; dp(n + 1, vector&lt;long long&gt;(3, 0));
+    dp[1][1] = 1; dp[1][2] = 0;
+    dp[2][1] = 0; dp[2][2] = 1;
+    for (int i = 3; i &lt;= n; i++) {
+        dp[i][1] = dp[i-1][2];
+        dp[i][2] = dp[i-2][1] + dp[i-2][2];
+    }
+    return dp[n][1] + dp[n][2];
+}</code></pre>
+  <p>Step it in the <a href="#dp-lab" data-lab="climb">DP lab</a>.</p>
+
+  <h2 id="p-paths">Unique paths (grid)</h2>
+  <p>Robot on an m×n grid moves only right or down from the top-left to the bottom-right. Count paths. (m=3, n=7 → 28.)</p>
+  <dl class="srt"><dt>S</dt><dd><code>dp[i][j]</code> = paths to cell (i,j).</dd><dt>R</dt><dd>Arrive from above or from the left: <code>dp[i][j] = dp[i−1][j] + dp[i][j−1]</code>.</dd><dt>B</dt><dd>First row and first column all 1.</dd><dt>O</dt><dd><code>dp[m−1][n−1]</code></dd><dt>T</dt><dd>O(mn)</dd></dl>
+  <p class="note">If the robot could move in all 4 directions the subproblem graph has cycles, so this DP no longer works.</p>
+
+  <h2 id="p-rob">House robber</h2>
+  <p>Can't rob two adjacent houses. Maximize money. <code>[2,7,9,3,1]</code> → 2+9+1 = 12.</p>
+  <dl class="srt"><dt>S</dt><dd><code>dp[i]</code> = max money from the first i houses.</dd><dt>R</dt><dd><code>dp[i] = max(dp[i−1], dp[i−2] + nums[i])</code>: skip house i, or rob it and skip i−1.</dd><dt>B</dt><dd><code>dp[0] = 0</code></dd><dt>O</dt><dd><code>dp[n]</code></dd><dt>T</dt><dd>O(n)</dd></dl>
+
+  <h2 id="p-kadane">Maximum subarray (DP / Kadane)</h2>
+  <dl class="srt"><dt>S</dt><dd><code>dp[i]</code> = largest sum of a subarray that <b>ends at</b> i (must include nums[i]).</dd><dt>R</dt><dd><code>dp[i] = max(nums[i], dp[i−1] + nums[i])</code>: start fresh or extend.</dd><dt>B</dt><dd><code>dp[0] = nums[0]</code></dd><dt>O</dt><dd><code>max(dp[0..n−1])</code>, not dp[n−1]</dd><dt>T</dt><dd>O(n), beating the D&amp;C O(n log n)</dd></dl>
+  <div class="box idea"><span class="tag">Pattern</span><p>For anything contiguous (subarray, substring), define the state as "ends exactly here". The answer is then the max over all i.</p></div>
+
+  <h2 id="p-lcs">Longest common subsequence (LCS)</h2>
+  <p>A <b>subsequence</b> keeps order but may skip characters ("ace" is a subsequence of "abcde"). A <b>substring</b> must be contiguous.</p>
+  <dl class="srt"><dt>S</dt><dd><code>dp[i][j]</code> = LCS length of the first i chars of s and the first j chars of t.</dd>
+  <dt>R</dt><dd>If <code>s[i] == t[j]</code>: <code>dp[i][j] = dp[i−1][j−1] + 1</code><br>else: <code>dp[i][j] = max(dp[i−1][j], dp[i][j−1])</code></dd>
+  <dt>T</dt><dd>increasing i, then j (row by row)</dd><dt>B</dt><dd><code>dp[0][j] = dp[i][0] = 0</code></dd><dt>O</dt><dd><code>dp[n][m]</code>. Trace back from there to recover the string.</dd><dt>T</dt><dd>O(nm)</dd></dl>
+  <p>Why only these cases? If the last chars match, using both is never worse than dropping one. If they differ, at least one of them is not in the LCS, and <code>dp[i−1][j−1]</code> is already covered by the other two.</p>
+<pre><code>int lcs(string s, string t) {
+    int n = s.size(), m = t.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(n + 1, vector&lt;int&gt;(m + 1, 0));
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 1; j &lt;= m; j++)
+            dp[i][j] = (s[i-1] == t[j-1]) ? dp[i-1][j-1] + 1
+                                          : max(dp[i-1][j], dp[i][j-1]);
+    return dp[n][m];
+}</code></pre>
+
+  <h2 id="p-substr">Longest common substring</h2>
+  <dl class="srt"><dt>S</dt><dd><code>dp[i][j]</code> = length of the common substring <b>ending at</b> s[i] and t[j].</dd><dt>R</dt><dd>match: <code>dp[i−1][j−1] + 1</code>; no match: <b>0</b> (the run breaks).</dd><dt>O</dt><dd>max over the whole table</dd><dt>T</dt><dd>O(nm)</dd></dl>
+
+  <h2 id="p-edit">Edit distance</h2>
+  <p>Minimum inserts, deletes, and replacements to turn s into t. "horse" → "ros" = 3 (replace h→r, delete r, delete e).</p>
+  <dl class="srt"><dt>S</dt><dd><code>dp[i][j]</code> = edit distance from the first i chars of s to the first j chars of t.</dd>
+  <dt>R</dt><dd>If <code>s[i] == t[j]</code>: <code>dp[i−1][j−1]</code><br>else <code>1 + min(dp[i][j−1] <span class="c">insert</span>, dp[i−1][j] <span class="c">delete</span>, dp[i−1][j−1] <span class="c">replace</span>)</code></dd>
+  <dt>B</dt><dd><code>dp[i][0] = i</code> (delete everything), <code>dp[0][j] = j</code> (insert everything)</dd><dt>O</dt><dd><code>dp[n][m]</code></dd><dt>T</dt><dd>O(nm)</dd></dl>
+
+  <h2 id="p-lis">Longest increasing subsequence (LIS)</h2>
+  <p><code>[10,9,2,5,3,7,101,18]</code> → <code>[2,3,7,101]</code>, length 4.</p>
+  <dl class="srt"><dt>S</dt><dd><code>dp[i]</code> = length of the longest strictly increasing subsequence <b>ending at</b> i.</dd><dt>R</dt><dd><code>dp[i] = 1 + max{ dp[j] : j &lt; i and nums[j] &lt; nums[i] }</code> (or 1 if none)</dd><dt>B</dt><dd><code>dp[i] = 1</code></dd><dt>O</dt><dd><code>max(dp)</code></dd><dt>T</dt><dd>n subproblems × O(n) scan = O(n²)</dd></dl>
+  <p>Try LCS, edit distance and LIS on your own inputs in the <a href="#dp-lab" data-lab="lcs">DP lab</a>.</p>
+  <div class="done-row"><button class="btn ghost markdone" type="button">Mark as studied</button></div>
+</section>
+
+<!-- ================= DP 2 ================= -->
+<section class="view" data-view="dp2" hidden>
+  <div class="eyebrow">Week 10 · lecture "DP2"</div>
+  <h1>Dynamic programming 2</h1>
+  <p class="lede">Knapsack family, DP that needs a search step, interval DP, and DP with extra state (holding stock, bitmask of visited cities).</p>
+  <div class="toc">
+    <button data-jump="q-knap">0/1 knapsack</button><button data-jump="q-target">Target sum</button><button data-jump="q-coin">Coin change</button><button data-jump="q-types">Knapsack types</button><button data-jump="q-wis">Weighted interval scheduling</button><button data-jump="q-interval">Interval DP</button><button data-jump="q-lps">Palindromic subsequence</button><button data-jump="q-tri">Polygon triangulation</button><button data-jump="q-stock">Buy &amp; sell stock</button><button data-jump="q-bit">Bitmasks &amp; TSP</button><button data-jump="q-star">Starred extras</button>
+  </div>
+
+  <h2 id="q-knap">0/1 knapsack</h2>
+  <p>n items, item i has weight <code>w[i]</code> and value <code>v[i]</code>. Capacity W. Take each item at most once. Maximize value.</p>
+  <div class="box trap"><span class="tag">Revision MCQ</span><p>Greedy by value, by lightest weight, or by best value/weight ratio all fail for 0/1 knapsack. Answer: <b>none of the above</b>. (Ratio-greedy is optimal only for the <i>fractional</i> knapsack.)</p></div>
+  <dl class="srt"><dt>S</dt><dd><code>dp[i][j]</code> = max value using the first i items with capacity j.</dd>
+  <dt>R</dt><dd>If <code>w[i] &gt; j</code>: <code>dp[i][j] = dp[i−1][j]</code> (cannot take)<br>else <code>dp[i][j] = max(dp[i−1][j], dp[i−1][j−w[i]] + v[i])</code></dd>
+  <dt>T</dt><dd>increasing i, any j order (row i reads only row i−1)</dd><dt>B</dt><dd><code>dp[0][j] = 0</code></dd><dt>O</dt><dd><code>dp[n][W]</code>; trace back to find which items</dd><dt>T</dt><dd>O(nW) (pseudo-polynomial: depends on the number W, not its length)</dd></dl>
+<pre><code>int knapsack(vector&lt;int&gt;&amp; w, vector&lt;int&gt;&amp; v, int W) {
+    int n = w.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(n + 1, vector&lt;int&gt;(W + 1, 0));
+    for (int i = 1; i &lt;= n; i++)
+        for (int j = 0; j &lt;= W; j++) {
+            dp[i][j] = dp[i-1][j];                                  <span class="c">// skip</span>
+            if (w[i-1] &lt;= j)
+                dp[i][j] = max(dp[i][j], dp[i-1][j - w[i-1]] + v[i-1]); <span class="c">// take</span>
+        }
+    return dp[n][W];
+}</code></pre>
+  <h3>1D space trick: fill from the back</h3>
+<pre><code>vector&lt;int&gt; dp(W + 1, 0);
+for (int i = 0; i &lt; n; i++)
+    for (int j = W; j &gt;= w[i]; j--)          <span class="c">// DECREASING j</span>
+        dp[j] = max(dp[j], dp[j - w[i]] + v[i]);</code></pre>
+  <div class="box idea"><span class="tag">Why backwards?</span><p>When computing <code>dp[j]</code> we need the old (row i−1) value of <code>dp[j − w[i]]</code>. Going right to left, the smaller index hasn't been overwritten yet. Going left to right would let item i be used again: that is the <b>unbounded</b> knapsack.</p></div>
+
+  <h2 id="q-target">Target sum</h2>
+  <p>Put + or − before each number so the total equals target. Count the ways. <code>[1,1,1,1,1]</code>, target 3 → 5.</p>
+  <p><b>Reformulate:</b> let p = sum of the "+" numbers. Then <code>p − (sum − p) = target</code>, so <code>p = (sum + target)/2</code>. Now count subsets with sum p: a counting 0/1 knapsack. If <code>sum + target</code> is odd or negative, answer 0.</p>
+  <dl class="srt"><dt>S</dt><dd><code>dp[i][j]</code> = number of ways to pick from the first i numbers with sum exactly j.</dd><dt>R</dt><dd><code>dp[i][j] = dp[i−1][j] + dp[i−1][j−nums[i]]</code> (second term only if j ≥ nums[i])</dd><dt>B</dt><dd><code>dp[0][0] = 1</code>, rest 0</dd><dt>O</dt><dd><code>dp[n][p]</code></dd><dt>T</dt><dd>O(n·p)</dd></dl>
+
+  <h2 id="q-coin">Coin change (unbounded knapsack)</h2>
+  <p>Unlimited coins of each denomination. Fewest coins to make the amount, or −1. <code>[1,2,5]</code>, 11 → 3 (5+5+1).</p>
+  <dl class="srt"><dt>S</dt><dd><code>dp[i][j]</code> = min coins using the first i coin types to make exactly j.</dd>
+  <dt>R</dt><dd><code>dp[i][j] = min(dp[i−1][j], dp[<b>i</b>][j−c] + 1)</code>. The "take" term stays in row <b>i</b> because the coin can be used again.</dd>
+  <dt>B</dt><dd><code>dp[0][0] = 0</code>, everything else ∞ (use INT_MAX/2 so +1 doesn't overflow)</dd><dt>O</dt><dd><code>dp[n][amount]</code>, or −1 if still ∞</dd><dt>T</dt><dd>O(n·amount)</dd></dl>
+  <div class="box key"><span class="tag">0/1 vs unbounded in one line</span><p>0/1: take reads <code>dp[i−1][j−w]</code> (previous row; 1D loop goes backward). Unbounded: take reads <code>dp[i][j−w]</code> (same row; 1D loop goes forward).</p></div>
+
+  <h2 id="q-types">Typical knapsack question types</h2>
+  <div class="tw"><table class="t"><tr><th>Capacity rule</th><th>Asks for</th><th>Base case / combine</th></tr>
+  <tr><td>At most W</td><td>max value / number of ways</td><td>all <code>dp[0][j] = 0</code> (or 1 for counting)</td></tr>
+  <tr><td>Exactly W</td><td>number of ways / min or max</td><td><code>dp[0][0]</code> = 0 or 1, others ∞ / −∞ / 0</td></tr>
+  <tr><td>At least W</td><td>number of ways / min value</td><td>clamp index: <code>max(j − w, 0)</code></td></tr></table></div>
+  <p class="note">Counting uses +, optimizing uses max/min.</p>
+
+  <h2 id="q-wis">Weighted interval scheduling (max profit job scheduling)</h2>
+  <p>Jobs with start <code>s[j]</code>, finish <code>f[j]</code>, value <code>v[j]</code>. Pick non-overlapping jobs with max total value.</p>
+  <ol><li>Sort jobs by finish time.</li><li><code>p[j]</code> = the last job (in sorted order) that finishes before job j starts. Find it with binary search.</li></ol>
+  <dl class="srt"><dt>S</dt><dd><code>dp[j]</code> = best value using the first j jobs.</dd><dt>R</dt><dd><code>dp[j] = max(v[j] + dp[p[j]], dp[j−1])</code>: take job j (jump back to its last compatible job) or skip it.</dd><dt>B</dt><dd><code>dp[0] = 0</code></dd><dt>O</dt><dd><code>dp[n]</code></dd><dt>T</dt><dd>sort O(n log n) + n binary searches O(n log n) = <b>O(n log n)</b></dd></dl>
+  <p>Slide example:</p>
+  <div class="tw"><table class="t"><tr><th>j</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td><td class="num">8</td></tr>
+  <tr><th>v[j]</th><td class="num">3</td><td class="num">1</td><td class="num">6</td><td class="num">5</td><td class="num">1</td><td class="num">2</td><td class="num">4</td><td class="num">2</td></tr>
+  <tr><th>p[j]</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1</td><td class="num">0</td><td class="num">2</td><td class="num">3</td><td class="num">5</td></tr>
+  <tr><th>dp[j]</th><td class="num">3</td><td class="num">3</td><td class="num">6</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">10</td><td class="num">10</td></tr></table></div>
+  <p class="note">e.g. dp[4] = max(5 + dp[1], dp[3]) = max(8, 6) = 8; dp[7] = max(4 + dp[3], dp[6]) = max(10, 8) = 10.</p>
+
+  <h2 id="q-interval">Interval DP</h2>
+  <p>State is a range: <code>dp[i][j]</code> = answer for indices i..j. Two flavours:</p>
+  <ul><li><b>Shrink from both ends</b> (choose / don't choose the endpoints): palindromic subsequence.</li>
+  <li><b>Try every split point k</b> between i and j: polygon triangulation, matrix-chain style problems.</li></ul>
+  <div class="box idea"><span class="tag">Fill order</span><p>Shorter intervals first. In loops: <b>i decreasing</b> (from n−1 down) and <b>j increasing</b> (from i+1 up), because <code>dp[i][j]</code> reads <code>dp[i+1][..]</code> (a later row) and <code>dp[..][j−1]</code>.</p></div>
+
+  <h2 id="q-lps">Longest palindromic subsequence</h2>
+  <p>"bbbab" → 4 ("bbbb"). Equivalent to LCS(s, reverse(s)).</p>
+  <dl class="srt"><dt>S</dt><dd><code>dp[i][j]</code> = LPS length within s[i..j].</dd>
+  <dt>R</dt><dd>If <code>s[i] == s[j]</code>: <code>dp[i+1][j−1] + 2</code><br>else <code>max(dp[i+1][j], dp[i][j−1])</code></dd>
+  <dt>T</dt><dd>i from n−1 down to 0; j from i+1 up to n−1</dd><dt>B</dt><dd><code>dp[i][i] = 1</code>; <code>dp[i][j] = 0</code> when i &gt; j (empty)</dd><dt>O</dt><dd><code>dp[0][n−1]</code></dd><dt>T</dt><dd>O(n²)</dd></dl>
+<pre><code>int longestPalindromeSubseq(string s) {
+    int n = s.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(n, vector&lt;int&gt;(n, 0));
+    for (int i = n - 1; i &gt;= 0; i--) {
+        dp[i][i] = 1;
+        for (int j = i + 1; j &lt; n; j++)
+            dp[i][j] = (s[i] == s[j]) ? dp[i+1][j-1] + 2
+                                      : max(dp[i+1][j], dp[i][j-1]);
+    }
+    return dp[0][n-1];
+}</code></pre>
+
+  <h2 id="q-tri">Minimum score triangulation of a polygon</h2>
+  <p>Convex polygon, vertex values in clockwise order. A triangulation makes n−2 triangles; each scores the product of its three vertex values. Minimize the total. <code>[3,7,4,5]</code> → 144; <code>[3,1,4,1,5,1]</code> → 13.</p>
+  <p>Key fact: edge i–j belongs to exactly one triangle, with some apex k between i and j. That triangle splits the polygon into two smaller polygons.</p>
+  <dl class="srt"><dt>S</dt><dd><code>dp[i][j]</code> = min score of the sub-polygon with vertices i, i+1, …, j.</dd>
+  <dt>R</dt><dd><code>dp[i][j] = min over i&lt;k&lt;j of dp[i][k] + dp[k][j] + val[i]·val[k]·val[j]</code></dd>
+  <dt>T</dt><dd>i decreasing, j increasing</dd><dt>B</dt><dd><code>dp[i][i+1] = 0</code> (an edge has no triangle)</dd><dt>O</dt><dd><code>dp[0][n−1]</code></dd><dt>T</dt><dd>O(n²) states × O(n) splits = <b>O(n³)</b></dd></dl>
+
+  <h2 id="q-stock">Best time to buy and sell stock II (state machine)</h2>
+  <p>Hold at most one share, trade any number of times. <code>[7,1,5,3,6,4]</code> → 7 (buy 1 sell 5, buy 3 sell 6).</p>
+  <dl class="srt"><dt>S</dt><dd><code>dp[i][0]</code> = max profit after day i, <b>not holding</b>. <code>dp[i][1]</code> = <b>holding</b>.</dd>
+  <dt>R</dt><dd><code>dp[i][0] = max(dp[i−1][0], dp[i−1][1] + price[i])</code> (rest, or sell)<br><code>dp[i][1] = max(dp[i−1][1], dp[i−1][0] − price[i])</code> (keep, or buy)</dd>
+  <dt>B</dt><dd>before day 0: <code>dp[−1][0] = 0</code>, <code>dp[−1][1] = −∞</code> (can't hold yet)</dd><dt>O</dt><dd><code>dp[n−1][0]</code> (ending without the share is always at least as good)</dd><dt>T</dt><dd>O(n)</dd></dl>
+
+  <h2 id="q-bit">Bitmasks and the travelling salesman problem</h2>
+  <p>When the state must include a <i>set</i> (which cities are visited), store it as an n-bit integer.</p>
+  <div class="tw"><table class="t"><tr><th>Operation</th><th>Code</th></tr>
+  <tr><td>Add j</td><td><code>S | (1&lt;&lt;j)</code></td></tr><tr><td>Remove j</td><td><code>S &amp; ~(1&lt;&lt;j)</code></td></tr><tr><td>Toggle j</td><td><code>S ^ (1&lt;&lt;j)</code></td></tr>
+  <tr><td>Is j in S?</td><td><code>(S &gt;&gt; j) &amp; 1</code> or <code>S &amp; (1&lt;&lt;j)</code></td></tr><tr><td>Empty / full set</td><td><code>0</code> / <code>(1&lt;&lt;n) − 1</code></td></tr>
+  <tr><td>Union / intersection</td><td><code>S | T</code> / <code>S &amp; T</code></td></tr><tr><td>All subsets of n items</td><td><code>for (s = 0; s &lt; (1&lt;&lt;n); s++)</code></td></tr>
+  <tr><td>All subsets of X</td><td><code>for (s = X; ; s = (s−1) &amp; X) { …; if (s == 0) break; }</code></td></tr></table></div>
+  <h3>TSP</h3>
+  <p>Start at city 0, visit every city once, return to 0, minimize distance. Brute force tries all orders: O(n!).</p>
+  <dl class="srt"><dt>S</dt><dd><code>d(i, mask)</code> = min cost to start at city i, visit every city in <code>mask</code> (the unvisited set), then return to 0.</dd>
+  <dt>R</dt><dd><code>d(i, mask) = min over j in mask of dist[i][j] + d(j, mask without j)</code></dd>
+  <dt>B</dt><dd><code>d(i, ∅) = dist[i][0]</code></dd><dt>O</dt><dd><code>d(0, all cities except 0)</code></dd><dt>T</dt><dd>O(n·2ⁿ) states × O(n) = <b>O(n²·2ⁿ)</b>. Much better than n!.</dd></dl>
+
+  <h2 id="q-star">Starred extras <span class="pill star">*</span></h2>
+  <p><b>Minimum XOR sum of two arrays:</b> <code>dp[i][mask]</code> = min XOR sum pairing the first i elements of nums1 with the nums2 elements marked used in mask (popcount(mask) = i). Transition: try each used j as nums1[i]'s partner. O(n²·2ⁿ).</p>
+  <p><b>Numbers with repeated digits (digit DP):</b> count numbers ≤ n with <i>no</i> repeated digit, subtract from n. State: position i, mask of used digits, <code>isLimit</code> (still bounded by n's digits), <code>isNum</code> (have we placed a non-leading-zero digit). O(10·m·2¹⁰) for m digits.</p>
+  <div class="done-row"><button class="btn ghost markdone" type="button">Mark as studied</button></div>
+</section>
+
+<!-- ================= GRAPHS 1 ================= -->
+<section class="view" data-view="graphs1" hidden>
+  <div class="eyebrow">Week 11 · lecture "Graph 1"</div>
+  <h1>Graphs 1: search and shortest paths</h1>
+  <p class="lede">Traverse graphs with DFS and BFS, prune searches with branch and bound, find shortest paths with Dijkstra, Bellman–Ford, Floyd–Warshall and Johnson, and handle DAGs with topological sort.</p>
+  <div class="toc">
+    <button data-jump="g-terms">Terms</button><button data-jump="g-dfs">DFS</button><button data-jump="g-bfs">BFS</button><button data-jump="g-better">Bidirectional / IDDFS</button><button data-jump="g-bb">Branch &amp; bound</button><button data-jump="g-relax">Relaxation</button><button data-jump="g-dij">Dijkstra</button><button data-jump="g-bf">Bellman–Ford &amp; SPFA</button><button data-jump="g-fw">Floyd–Warshall</button><button data-jump="g-john">Johnson</button><button data-jump="g-dag">DAG &amp; topological sort</button><button data-jump="g-sum">Comparison</button>
+  </div>
+
+  <h2 id="g-terms">Graph vocabulary</h2>
+  <ul>
+    <li><code>G = (V, E)</code>, <code>n = |V|</code>, <code>m = |E|</code>. Directed edges u→v; undirected u–v.</li>
+    <li><b>Degree</b> = number of neighbours. Directed: in-degree (predecessors), out-degree (successors).</li>
+    <li>Undirected simple graph: <code>m ≤ n(n−1)/2</code>. Directed: <code>m ≤ n(n−1)</code>. <b>Dense</b>: m ≈ n². <b>Sparse</b>: m ≪ n².</li>
+    <li><b>Simple path</b>: no repeated vertex. <b>Connected</b>: a path between every pair.</li>
+    <li>Representations: adjacency list O(n + m) space; adjacency matrix O(n²).</li>
+  </ul>
+
+  <h2 id="g-dfs">Depth-first search (DFS)</h2>
+  <p>Like walking a maze: go as deep as possible along one branch, back up at a dead end, try the next branch. Uses a stack (or recursion) and a visited set.</p>
+<pre><code>void dfs(int u) {
+    visited[u] = true;
+    for (int v : adj[u])
+        if (!visited[v]) dfs(v);
+}</code></pre>
+  <ul><li>Time <b>O(n + m)</b> with an adjacency list (each vertex and edge handled once). Space O(h), h = recursion depth.</li>
+  <li>Uses: reachability, connected components, flood fill (number of islands), permutations/backtracking, cycle detection, topological sort.</li>
+  <li>For permutations, mark an option used before recursing and <b>unmark it after</b> (backtrack). Don't unmark the visited set in graph search.</li></ul>
+  <p>Number of islands: scan the grid; on each unvisited '1', run DFS that marks the whole island, count +1.</p>
+
+  <h2 id="g-bfs">Breadth-first search (BFS)</h2>
+  <p>Explore layer by layer with a FIFO queue. The first time you reach a vertex is by the fewest edges.</p>
+<pre><code>queue&lt;int&gt; q; q.push(s); visited[s] = true; dist[s] = 0;
+while (!q.empty()) {
+    int u = q.front(); q.pop();
+    for (int v : adj[u])
+        if (!visited[v]) { visited[v] = true; dist[v] = dist[u] + 1; q.push(v); }
+}</code></pre>
+  <ul><li>Time <b>O(n + m)</b>. Space can be large (a whole layer: O(kʰ) for branching k).</li>
+  <li>Gives <b>shortest paths in unweighted graphs</b> (minimum steps). Not for weighted graphs.</li>
+  <li>Also: level-order traversal of a tree, connected components, bipartite check, 0-1 BFS.</li></ul>
+  <p>Step both on the slide graph in the <a href="#graph-lab" data-glab="bfs">graph lab</a>.</p>
+
+  <h2 id="g-better">Improvements: bidirectional BFS and IDDFS</h2>
+  <div class="grid2">
+    <div class="card"><h4>Bidirectional BFS</h4><p>Run BFS from the source and from the target at the same time (two queues, two visited sets). Stop when a frontier touches a vertex the other side has visited. Searches two half-depth trees instead of one full one. Needs edges you can walk backwards.</p></div>
+    <div class="card"><h4>Iterative deepening DFS</h4><p>Run depth-limited DFS with limit 0, 1, 2, … until the target is found. DFS memory with BFS's "shallowest first" guarantee. Re-exploring upper levels costs only a constant factor.</p></div>
+  </div>
+
+  <h2 id="g-bb">Branch and bound</h2>
+  <p>Search the tree of choices (e.g. take/skip each item) but cut off branches that cannot beat the best solution found so far.</p>
+  <ul><li><b>Branch</b>: split into choices.</li><li><b>Bound</b>: an optimistic estimate of the best result anywhere below a node.</li><li><b>Best so far</b>: value of an actual feasible solution.</li></ul>
+  <div class="box key"><span class="tag">Safe pruning rule</span>
+    <p><b>Maximize:</b> upper bound ≥ any completion. Prune when <code>upper ≤ best</code>.<br><b>Minimize:</b> lower bound ≤ any completion. Prune when <code>lower ≥ best</code>.</p>
+    <p>A bad current value alone never justifies pruning. Only the bound does.</p></div>
+  <h3>Example: knapsack W = 6, A(w2,v6), B(w3,v5), C(w4,v4)</h3>
+  <p>Bound = current value + sum of all remaining values (safe: values are positive, and ignoring weight can only overestimate). Suffix sums of v: [15, 9, 4, 0].</p>
+  <ol><li>Root UB 15. Take A → (w2, v6) UB 15. Take B → (w5, v11). C doesn't fit (w9 &gt; 6). Feasible: <b>best = 11</b>.</li>
+  <li>Take A, skip B: UB = 6 + 4 = 10 ≤ 11 → <b>prune</b>.</li>
+  <li>Skip A: UB = 0 + 5 + 4 = 9 ≤ 11 → <b>prune</b>.</li></ol>
+  <p>Answer 11. DFS (stack), BFS (FIFO queue) and best-first (priority queue on largest bound) all use the same pruning rule; only the order changes. Best-first can stop as soon as the largest remaining bound ≤ best. Worst case is still O(2ⁿ). A tighter bound (fractional knapsack: A + B + ¼C = 12 at the root) prunes more.</p>
+  <div class="box trap"><span class="tag">Slide quick check</span><p>Maximizing, best = 11. Node P: value 6, UB 10. Node Q: value 2, UB 14. Prune <b>P only</b>. Q's low current value doesn't matter; its bound 14 &gt; 11 means it might still win.</p></div>
+
+  <h2 id="g-relax">Edge relaxation: the core of every shortest-path algorithm</h2>
+  <p><code>dist[v]</code> = shortest distance found so far from s to v. <code>edgeTo[v]</code> (or prev) = the vertex before v on that path.</p>
+<pre><code>relax(u → v, weight w):
+    if (dist[u] + w &lt; dist[v]) {
+        dist[v] = dist[u] + w;
+        prev[v] = u;
+    }</code></pre>
+  <p>Algorithms differ only in <b>which edge to relax next</b>.</p>
+
+  <h2 id="g-dij">Dijkstra's algorithm <span class="pill star">* starred</span></h2>
+  <p>Single source, <b>non-negative weights</b>. Greedy: repeatedly take the unfinished vertex with the smallest dist, mark it final, relax its outgoing edges.</p>
+<pre><code>dist[all] = INF; dist[s] = 0; pq.push({0, s});
+while (!pq.empty()) {
+    auto [d, u] = pq.top(); pq.pop();          <span class="c">// min-heap</span>
+    if (visited[u]) continue;                   <span class="c">// stale entry</span>
+    visited[u] = true;
+    for (auto [v, w] : adj[u])
+        if (dist[u] + w &lt; dist[v]) {
+            dist[v] = dist[u] + w; prev[v] = u;
+            pq.push({dist[v], v});
+        }
+}</code></pre>
+  <p><b>Why it works:</b> when u has the smallest tentative dist, any other path to u must leave the finished set through some vertex w with <code>dist[w] ≥ dist[u]</code>, and extra edges can't be negative, so it can't be shorter.</p>
+  <div class="tw"><table class="t"><tr><th>Priority queue</th><th>Time</th><th>Best for</th></tr>
+  <tr><td>Plain array (scan for min)</td><td>O(n²)</td><td>dense graphs</td></tr>
+  <tr><td>Binary heap</td><td>O(m log n)</td><td>sparse graphs</td></tr>
+  <tr><td>Fibonacci heap</td><td>O(m + n log n)</td><td>theory</td></tr></table></div>
+  <div class="box trap"><span class="tag">Traps</span><p>Negative edges break Dijkstra: a vertex marked final may later be improved. Adding a constant to every edge to make weights positive does <b>not</b> fix it, because paths with more edges get penalized more.</p></div>
+  <p>Step through a full trace in the <a href="#graph-lab" data-glab="dijkstra">graph lab</a>.</p>
+
+  <h2 id="g-bf">Bellman–Ford <span class="pill star">* starred</span> and SPFA</h2>
+  <p>Single source, <b>negative weights allowed</b>, detects negative cycles. A shortest path uses at most n−1 edges, so relax every edge n−1 times.</p>
+<pre><code>dist[all] = INF; dist[s] = 0;
+for (int i = 1; i &lt;= n - 1; i++)
+    for (auto [u, v, w] : edges)
+        if (dist[u] != INF &amp;&amp; dist[u] + w &lt; dist[v]) { dist[v] = dist[u] + w; prev[v] = u; }
+for (auto [u, v, w] : edges)                         <span class="c">// one extra pass</span>
+    if (dist[u] != INF &amp;&amp; dist[u] + w &lt; dist[v]) → negative cycle!</code></pre>
+  <ul><li>After pass k, every shortest path that uses ≤ k edges is correct. So n−1 passes suffice.</li>
+  <li>If a pass changes nothing, stop early.</li>
+  <li>Time <b>O(nm)</b>. On a complete graph that's O(n³).</li>
+  <li>A <b>negative cycle</b> (total weight &lt; 0) makes "shortest" undefined: you could loop forever. Shortest paths exist iff no negative cycle is reachable.</li></ul>
+  <p><b>SPFA</b> (queue-optimized Bellman–Ford): only re-examine vertices whose dist just dropped. Same answers, usually fewer edge checks (slide example: 8 vs 18), but worst case is still O(nm).</p>
+  <p>Compare both on the slide's 4-node graph in the <a href="#graph-lab" data-glab="bellman">graph lab</a>.</p>
+
+  <h2 id="g-fw">Floyd–Warshall: all pairs</h2>
+  <p>Shortest paths between every pair, negative edges allowed (no negative cycles). DP over the set of allowed intermediate vertices.</p>
+<pre><code>dist[i][j] = w(i,j) if edge, 0 if i == j, else INF
+for (k = 0; k &lt; n; k++)          <span class="c">// k MUST be the outer loop</span>
+  for (i = 0; i &lt; n; i++)
+    for (j = 0; j &lt; n; j++)
+      if (dist[i][k] + dist[k][j] &lt; dist[i][j])
+          dist[i][j] = dist[i][k] + dist[k][j];</code></pre>
+  <p>After round k, <code>dist[i][j]</code> is the shortest path using only vertices 0..k in between. Time <b>O(n³)</b>, space O(n²). A negative value on the diagonal means a negative cycle.</p>
+  <p>Slide example: edges 1→3 (−2), 2→1 (4), 2→3 (3), 3→4 (2), 4→2 (−1). Highlighted cells changed in that round:</p>
+  <div class="fwrow" id="fwOut"></div>
+
+  <h2 id="g-john">Johnson's algorithm</h2>
+  <p>All pairs on a <b>sparse</b> graph with negative edges (no negative cycles). Make all weights non-negative, then run Dijkstra from every vertex.</p>
+  <ol><li>Add a new vertex q with a 0-weight edge to every vertex.</li>
+  <li>Run Bellman–Ford from q to get <code>h(v)</code>. (Negative cycle → stop.)</li>
+  <li>Reweight: <code>w'(u,v) = w(u,v) + h(u) − h(v)</code>. Always ≥ 0, and every path from a to b changes by the same <code>h(a) − h(b)</code>, so shortest paths stay shortest.</li>
+  <li>Remove q, run Dijkstra from each vertex, then undo: <code>d(a,b) = d'(a,b) − h(a) + h(b)</code>.</li></ol>
+  <p>Time: one Bellman–Ford O(nm) + n Dijkstras. With Fibonacci heaps <b>O(n² log n + nm)</b>; beats Floyd–Warshall's O(n³) when m ≪ n².</p>
+
+  <h2 id="g-dag">DAGs and topological sort</h2>
+  <p>A <b>DAG</b> is a directed graph with no directed cycle. A <b>topological order</b> lists vertices so every edge u→v has u before v (e.g. take prerequisite courses first). It exists iff the graph is a DAG, and is usually not unique.</p>
+  <h3>Kahn's algorithm (take whatever is ready)</h3>
+<pre><code>count indeg[v] for all v
+queue ← ALL vertices with indeg 0
+while queue not empty:
+    u = pop; append u to order
+    for each u → v:
+        if (--indeg[v] == 0) push v
+if order has n vertices → DAG; fewer → there is a cycle</code></pre>
+  <p>O(n + m). A vertex becomes ready only when <b>all</b> its prerequisites are done, not just one.</p>
+  <p><b>DFS alternative:</b> run DFS, record finish order, reverse it. A back edge to a GRAY vertex (still on the DFS path) means a cycle.</p>
+  <h3>Shortest / longest path in a DAG</h3>
+  <p>Process vertices in topological order and relax each outgoing edge <b>once</b>. When you reach u, all its predecessors are done, so <code>dist[u]</code> is final.</p>
+  <ul><li>Shortest: <code>dist[v] = min(dist[v], dist[u] + w)</code>. Works with <b>negative weights</b> (no cycles to exploit).</li>
+  <li>Longest: <code>dp[v] = max(dp[v], dp[u] + w)</code>. Longest path is hard in general graphs but easy in DAGs.</li>
+  <li>Time <b>O(n + m)</b>.</li></ul>
+  <p>Slide example (weights 0→1: 2, 0→2: 5, 1→3: 4, 2→3: −2): order 0,1,2,3 gives dist = [0, 2, 5, 3]; route 0→2→3 costs 5 + (−2) = 3. Full trace in the <a href="#graph-lab" data-glab="kahn">graph lab</a>.</p>
+  <div class="box trap"><span class="tag">Common mistakes</span><p>Forgetting isolated vertices (in-degree 0) at the start. Thinking the order must be numerically sorted or unique. Thinking a DAG must be connected or a tree.</p></div>
+
+  <h2 id="g-sum">Shortest-path comparison</h2>
+  <div class="tw"><table class="t">
+    <tr><th>Algorithm</th><th>Problem</th><th>Weights</th><th>Neg. cycle detect?</th><th>Time</th></tr>
+    <tr><td>BFS</td><td>single source</td><td>unweighted</td><td>—</td><td>O(n + m)</td></tr>
+    <tr><td>Dijkstra</td><td>single source</td><td>non-negative only</td><td>no</td><td>O(m log n) heap / O(n²) array</td></tr>
+    <tr><td>Bellman–Ford / SPFA</td><td>single source</td><td>any</td><td>yes</td><td>O(nm)</td></tr>
+    <tr><td>DAG + topo sort</td><td>single source</td><td>any (DAG only)</td><td>n/a (no cycles)</td><td>O(n + m)</td></tr>
+    <tr><td>Floyd–Warshall</td><td>all pairs</td><td>any</td><td>yes (diagonal &lt; 0)</td><td>O(n³)</td></tr>
+    <tr><td>Johnson</td><td>all pairs</td><td>any</td><td>yes (via Bellman–Ford)</td><td>O(n² log n + nm)</td></tr>
+  </table></div>
+  <div class="done-row"><button class="btn ghost markdone" type="button">Mark as studied</button></div>
+</section>
+
+<!-- ================= GRAPHS 2 ================= -->
+<section class="view" data-view="graphs2" hidden>
+  <div class="eyebrow">Week 12 · lecture "Graph 2"</div>
+  <h1>Graphs 2: MST, max flow, matching</h1>
+  <p class="lede">Connect everything cheaply (Prim, Kruskal), push as much as possible through a network (Ford–Fulkerson family), and pair things up (bipartite matching, Hungarian algorithm).</p>
+  <div class="toc">
+    <button data-jump="h-tree">Trees &amp; MST</button><button data-jump="h-prim">Prim</button><button data-jump="h-kruskal">Kruskal</button><button data-jump="h-uf">Union–find</button><button data-jump="h-astar">A*</button><button data-jump="h-flow">Max flow</button><button data-jump="h-ff">Ford–Fulkerson</button><button data-jump="h-ek">Edmonds–Karp &amp; Dinic</button><button data-jump="h-bip">Bipartite graphs</button><button data-jump="h-match">Matching</button><button data-jump="h-hung">Hungarian</button>
+  </div>
+
+  <h2 id="h-tree">Trees and minimum spanning trees</h2>
+  <ul><li>A <b>tree</b> = connected, acyclic, undirected graph. n vertices ⇒ exactly <b>n−1 edges</b>. Fewer → disconnected. More → has a cycle.</li>
+  <li>A <b>spanning tree</b> of a connected graph keeps all n vertices and n−1 edges and stays connected. Not unique.</li>
+  <li><b>MST</b> = spanning tree with minimum total weight. Equal weights are fine for greedy algorithms. A disconnected graph has a minimum spanning <i>forest</i> instead.</li></ul>
+  <div class="box key"><span class="tag">Revision T/F</span><p>Connected undirected graph with n nodes and n edges must contain a cycle: <b>True</b> (one more edge than a tree). And its MST can be found in <b>O(n)</b>: True. Find the single cycle with DFS and remove its heaviest edge.</p></div>
+
+  <h2 id="h-prim">Prim's algorithm <span class="pill star">* starred</span></h2>
+  <p>Vertex by vertex. Grow one tree from a start vertex. Each round, add the <b>cheapest edge leaving the tree</b> (one end in the tree, one outside) and its new vertex. n−1 rounds.</p>
+<pre><code>key[all] = INF; key[start] = 0; parent[all] = -1;
+repeat n times:
+    u = vertex not in tree with smallest key      <span class="c">// array scan O(n) or heap</span>
+    inTree[u] = true
+    for each neighbour v of u not in tree:
+        if (w(u,v) &lt; key[v]) { key[v] = w(u,v); parent[v] = u; }</code></pre>
+  <div class="tw"><table class="t"><tr><th>Implementation</th><th>Time</th></tr><tr><td>Adjacency matrix + array</td><td>O(n²) (good for dense)</td></tr><tr><td>Binary heap</td><td>O(m log n) (good for sparse)</td></tr></table></div>
+  <p>Looks just like Dijkstra, but the key is the <b>single edge weight</b> to the tree, not the total distance from the start.</p>
+
+  <h2 id="h-kruskal">Kruskal's algorithm <span class="pill star">* starred</span></h2>
+  <p>Edge by edge. Sort all edges by weight. Start with n one-vertex trees. For each edge in order: if its ends are in <b>different trees</b>, accept it and merge the trees; otherwise reject (it would make a cycle). Stop at n−1 edges.</p>
+  <p>Time <b>O(m log m) = O(m log n)</b>, dominated by sorting. Union–find makes each check near O(1).</p>
+  <p>Slide graph (7 vertices): accept 1-4(1), 6-7(1), 1-2(2), 3-4(2); reject 2-4(3), 1-3(4); accept 4-7(4); reject 3-6(5); accept 5-7(6). Total <b>16</b>. Prim from 1 adds 4, 2, 3, 7, 6, 5 and also gets 16. Step both in the <a href="#graph-lab" data-glab="kruskal">graph lab</a>.</p>
+
+  <h2 id="h-uf">Disjoint sets (union–find) <span class="pill star">*</span></h2>
+  <p>Each set is a tree; the root is the set's ID. Each item stores its parent; a root is its own parent.</p>
+  <ul><li><code>find(x)</code>: follow parents to the root.</li><li><code>union(a, b)</code>: point one root at the other.</li>
+  <li>Naive trees can become a long chain: find O(n). <b>Union by size or rank</b> (attach the smaller/shorter tree under the bigger) keeps height O(log n). Path compression makes it nearly O(1).</li>
+  <li>Alternative "quick find" (store root ID in every item): find O(1) but union O(n).</li></ul>
+
+  <h2 id="h-astar">A* search <span class="pill star">*</span></h2>
+  <p>Dijkstra/BFS expand blindly in all directions. A* adds a sense of direction with a heuristic.</p>
+  <pre>f(x) = g(x) + h(x)     g = actual cost from start,  h = estimated cost to goal</pre>
+  <p>Priority queue ordered by f. With an <b>admissible</b> heuristic (never overestimates) that is <b>consistent</b> (triangle inequality), A* finds the true shortest path, same as Dijkstra, while exploring fewer nodes. h = 0 makes A* exactly Dijkstra. Grid heuristic: Manhattan distance <code>|x₁−x₂| + |y₁−y₂|</code>. Greedy best-first uses h only (fast, not optimal). IDA* = iterative deepening on an f-limit to save memory.</p>
+
+  <h2 id="h-flow">Max flow problem</h2>
+  <p>Directed graph, each edge has a capacity (pipe size). Send as much as possible from source s to sink t. Flow on an edge ≤ capacity; flow in = flow out at every middle vertex.</p>
+  <ul><li><b>Residual capacity</b> = capacity − flow (how much more fits).</li><li><b>Augmenting path</b> = an s→t path in the residual graph with positive residuals. <b>Bottleneck</b> = smallest residual on it.</li></ul>
+  <h3>Why the simple greedy fails</h3>
+  <p>Repeatedly push along any path and subtract. Example: s→a, s→b, a→b, a→t, b→t, all capacity 1. Choosing s→a→b→t first blocks everything: flow 1. Max is 2 (s→a→t, s→b→t). The greedy gets stuck in a <b>blocking flow</b> and can't undo its bad choice.</p>
+
+  <h2 id="h-ff">Ford–Fulkerson</h2>
+  <div class="box idea"><span class="tag">Key idea</span><p>When you push x along u→v, also add a <b>backward residual edge v→u with capacity x</b>. Later paths can use it to cancel (reroute) that flow.</p></div>
+<pre><code>residual = capacities; flow = 0
+while there is an augmenting path P in the residual graph:
+    b = bottleneck(P)
+    for each edge u→v on P:  residual[u][v] -= b;  residual[v][u] += b;
+    flow += b
+max flow = flow     (edge flow = capacity − residual)</code></pre>
+  <p>In the bad example above, the second path is s→b→a→t: it uses the backward edge b→a to cancel the earlier a→b flow. Total 2.</p>
+  <p><b>Time O(m·F)</b>, F = max-flow value: each iteration adds ≥ 1 (integer capacities) and finding a path is O(m). Bad case: capacities 100 with a middle edge of 1 can take 200 iterations of +1.</p>
+
+  <h2 id="h-ek">Edmonds–Karp and Dinic</h2>
+  <div class="grid2">
+    <div class="card"><h4>Edmonds–Karp</h4><p>Ford–Fulkerson where the augmenting path is always the <b>shortest</b> (fewest edges), found by <b>BFS</b> on the residual graph. Time <b>O(n·m²)</b>, independent of capacities.</p></div>
+    <div class="card"><h4>Dinic</h4><p>BFS assigns levels (distance from s). Keep only edges going to the next level (<b>level graph</b>). Find a blocking flow in it, update residuals, rebuild levels. At most n−1 phases. Time <b>O(n²·m)</b>.</p></div>
+  </div>
+  <p>Watch Edmonds–Karp reach max flow 19 on a 6-node network in the <a href="#graph-lab" data-glab="ek">graph lab</a>. When no path remains, the vertices still reachable from s form the source side of a minimum cut.</p>
+
+  <h2 id="h-bip">Bipartite graphs</h2>
+  <p><code>G = (U, V, E)</code>: every edge goes between U and V, never inside one side. <b>Test:</b> BFS 2-colouring. Colour the start red, its neighbours blue, theirs red, … If an edge joins two same-coloured vertices → not bipartite. A graph is bipartite iff it has no odd-length cycle (a triangle is not bipartite).</p>
+
+  <h2 id="h-match">Maximum-cardinality bipartite matching</h2>
+  <p>Pair people with pets they like; maximize the number of pairs. Greedy can fail.</p>
+  <ul><li><b>As max flow:</b> add s→every u (cap 1), every v→t (cap 1), each preference u→v (cap 1). Max flow = max matching size.</li>
+  <li><b>Augmenting path algorithm:</b> an alternating path starts at an unmatched vertex and alternates unmatched / matched edges. An <b>augmenting path</b> ends at another unmatched vertex. It has odd length with one more unmatched edge than matched; flipping every edge on it grows the matching by 1.</li></ul>
+<pre><code>bool tryMatch(int u) {                 <span class="c">// u in U</span>
+    for (int v : adj[u]) if (!visited[v]) {
+        visited[v] = true;
+        if (match[v] == -1 || tryMatch(match[v])) {   <span class="c">// v free, or its partner can move</span>
+            match[v] = u; return true;
+        }
+    }
+    return false;
+}
+<span class="c">// for each u: clear visited; if (tryMatch(u)) count++;</span></code></pre>
+
+  <h2 id="h-hung">Hungarian algorithm (minimum-weight assignment)</h2>
+  <p>n workers, n jobs, cost matrix. Assign one job per worker to minimize the total. Needs a square matrix (|U| = |V|). Time <b>O(n³)</b>.</p>
+  <ol>
+    <li><b>Subtract row minima</b> from each row.</li>
+    <li><b>Subtract column minima</b> from each column.</li>
+    <li><b>Cover all zeros with the minimum number of lines</b> (rows/columns).</li>
+    <li>If lines = n → stop, go to step 6.</li>
+    <li>Else let k = smallest <b>uncovered</b> value. Subtract k from every uncovered cell, <b>add k to cells covered twice</b>, leave once-covered cells alone. Back to step 3.</li>
+    <li><b>Pick n zeros</b>, one per row and column. Start with rows/columns that have a single zero. Add up the <b>original</b> costs.</li>
+  </ol>
+  <p>For a <b>maximum</b>-weight assignment, negate all weights (or use max − w) and run the same algorithm.</p>
+  <h3>Worked example</h3>
+  <div class="grid2">
+    <div class="card"><h4>Original costs</h4><div class="tw"><table class="t"><tr><th></th><th class="num">J1</th><th class="num">J2</th><th class="num">J3</th></tr><tr><th>W1</th><td class="num">4</td><td class="num">1</td><td class="num">3</td></tr><tr><th>W2</th><td class="num">2</td><td class="num">0</td><td class="num">5</td></tr><tr><th>W3</th><td class="num">3</td><td class="num">2</td><td class="num">2</td></tr></table></div></div>
+    <div class="card"><h4>1. Row minima (1, 0, 2)</h4><div class="tw"><table class="t"><tr><th></th><th class="num">J1</th><th class="num">J2</th><th class="num">J3</th></tr><tr><th>W1</th><td class="num">3</td><td class="num">0</td><td class="num">2</td></tr><tr><th>W2</th><td class="num">2</td><td class="num">0</td><td class="num">5</td></tr><tr><th>W3</th><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr></table></div></div>
+    <div class="card"><h4>2. Column minima (1, 0, 0)</h4><div class="tw"><table class="t"><tr><th></th><th class="num">J1</th><th class="num">J2</th><th class="num">J3</th></tr><tr><th>W1</th><td class="num">2</td><td class="num">0</td><td class="num">2</td></tr><tr><th>W2</th><td class="num">1</td><td class="num">0</td><td class="num">5</td></tr><tr><th>W3</th><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr></table></div>
+      <p class="note">Cover zeros: column J2 + row W3 = 2 lines &lt; 3. Continue.</p></div>
+    <div class="card"><h4>3. Adjust with k = 1</h4><div class="tw"><table class="t"><tr><th></th><th class="num">J1</th><th class="num">J2</th><th class="num">J3</th></tr><tr><th>W1</th><td class="num">1</td><td class="num"><b>0</b></td><td class="num">1</td></tr><tr><th>W2</th><td class="num"><b>0</b></td><td class="num">0</td><td class="num">4</td></tr><tr><th>W3</th><td class="num">0</td><td class="num">1</td><td class="num"><b>0</b></td></tr></table></div>
+      <p class="note">Uncovered cells (W1/W2 × J1/J3) −1. W3–J2 was covered twice: +1. Now 3 lines are needed → stop.</p></div>
+  </div>
+  <p><b>Pick zeros:</b> W1 has a single zero → W1–J2. Then W2 → J1 (J2 taken). W3 → J3. Total original cost = 1 + 2 + 2 = <b>5</b>. (Checking all 6 assignments confirms 5 is the minimum.)</p>
+  <div class="done-row"><button class="btn ghost markdone" type="button">Mark as studied</button></div>
+</section>
+
+<!-- ================= DP LAB ================= -->
+<section class="view wide" data-view="dp-lab" hidden>
+  <div class="eyebrow">Try it</div>
+  <h1>DP table lab</h1>
+  <p class="lede">Pick a problem, type your own input, and fill the table one cell at a time. The orange cell is being computed; blue cells are the ones its recurrence reads. Green outline = the trace-back.</p>
+  <div class="lab">
+    <div class="controls">
+      <label for="dpProb">Problem<select id="dpProb">
+        <option value="lcs">Longest common subsequence</option>
+        <option value="substr">Longest common substring</option>
+        <option value="edit">Edit distance</option>
+        <option value="lis">Longest increasing subsequence</option>
+        <option value="climb">Climbing stairs, no two 1-steps in a row</option>
+        <option value="rob">House robber</option>
+        <option value="kadane">Maximum subarray (Kadane)</option>
+        <option value="knap">0/1 knapsack</option>
+        <option value="target">Target sum</option>
+        <option value="coin">Coin change (unbounded)</option>
+        <option value="lps">Longest palindromic subsequence</option>
+        <option value="tri">Polygon triangulation</option>
+        <option value="stock">Buy &amp; sell stock II</option>
+      </select></label>
+      <span id="dpInputs" class="controls" style="margin:0"></span>
+      <button class="btn" id="dpBuild" type="button">Build table</button>
+    </div>
+    <p class="note" id="dpRec"></p>
+    <div class="stepbar">
+      <button class="btn ghost" id="dpFirst" type="button">⏮ Reset</button>
+      <button class="btn ghost" id="dpPrev" type="button">◀ Prev</button>
+      <button class="btn" id="dpNext" type="button">Next ▶</button>
+      <button class="btn ghost" id="dpAll" type="button">Fill all ⏭</button>
+      <span class="count" id="dpCount"></span>
+    </div>
+    <div class="msg" id="dpMsg"></div>
+    <div class="tw" id="dpTable"></div>
+    <p class="ans-line" id="dpAns"></p>
+    <p class="note">Tip: with the lab focused, ← and → step through cells.</p>
+  </div>
+</section>
+
+<!-- ================= GRAPH LAB ================= -->
+<section class="view wide" data-view="graph-lab" hidden>
+  <div class="eyebrow">Try it</div>
+  <h1>Graph algorithm lab</h1>
+  <p class="lede">Step through each algorithm on the slide-style example graphs. Watch the queue, the distance table and which edges join the tree.</p>
+  <div class="lab">
+    <div class="controls">
+      <label for="gAlgo">Algorithm<select id="gAlgo"></select></label>
+      <div class="stepbar" style="margin:0">
+        <button class="btn ghost" id="gFirst" type="button">⏮ Reset</button>
+        <button class="btn ghost" id="gPrev" type="button">◀ Prev</button>
+        <button class="btn" id="gNext" type="button">Next ▶</button>
+        <button class="btn ghost" id="gAll" type="button">Last ⏭</button>
+        <span class="count" id="gCount"></span>
+      </div>
+    </div>
+    <p class="note" id="gAbout"></p>
+    <div class="msg" id="gMsg"></div>
+    <div class="graphwrap">
+      <div><svg id="gSvg" viewBox="0 0 460 300" role="img" aria-label="Graph being traced"></svg>
+        <div class="legend"><span class="lc">current</span><span class="lf">in queue / updated</span><span class="ld">finished</span><span class="lt">tree / chosen edge</span><span class="lr">rejected / saturated</span></div>
+        <div class="ds" id="gDs"></div></div>
+      <div class="tw" id="gTable"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="view" data-view="quiz" hidden>
+  <div class="eyebrow">Test yourself</div>
+  <h1>MCQ &amp; True/False</h1>
+  <p class="lede">Includes every MCQ and T/F from the revision slides, plus more in the same style. Click an answer to see why.</p>
+  <div class="chips" id="qChips"></div>
+  <div class="stepbar"><button class="btn ghost" id="qShuffle" type="button">Shuffle</button><button class="btn ghost" id="qReset" type="button">Clear answers</button></div>
+  <div class="score" id="qScore"></div>
+  <div id="qList"></div>
+</section>
+
+<!-- ================= WORKED ================= -->
+<section class="view" data-view="worked" hidden>
+  <div class="eyebrow">Test yourself</div>
+  <h1>Short-answer practice</h1>
+  <p class="lede">Exam-style problems. Try each on paper first, writing every intermediate step (that's where partial credit comes from), then open the solution.</p>
+
+  <h2>DP programming (the main short-answer topic)</h2>
+  <details class="sol"><summary>1. Climbing stairs, no two consecutive 1-steps (revision slide question)</summary><div class="reveal">
+    <p><b>Q.</b> n steps, climb 1 or 2 at a time, never two 1-steps in a row. (a) Write the code. (b) Say what dp means. (c) Give the time complexity. (d) Fill the table for i = 1…5.</p>
+    <p><b>(b)</b> <code>dp[i][j]</code> = number of ways to reach step i where the last jump was j steps (j = 1 or 2).</p>
+    <p><b>Recurrence:</b> <code>dp[i][1] = dp[i−1][2]</code>, <code>dp[i][2] = dp[i−2][1] + dp[i−2][2]</code>. Answer <code>dp[n][1] + dp[n][2]</code>. <b>(c)</b> O(n). Code: see DP 1.</p>
+    <div class="tw"><table class="t"><tr><th></th><th class="num">i=1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th></tr>
+    <tr><th>dp[i][1]</th><td class="num">1</td><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+    <tr><th>dp[i][2]</th><td class="num">0</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">2</td></tr>
+    <tr><th>total</th><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">3</td></tr></table></div>
+    <p class="note">Check n=5 by listing: 1+2+2, 2+1+2, 2+2+1. Three ways. The slide's table also has an i=0 column with dp[0][1]=1, dp[0][2]=0 as a convention.</p></div></details>
+
+  <details class="sol"><summary>2. 0/1 knapsack table: W = 6, A(w2, v6), B(w3, v5), C(w4, v4)</summary><div class="reveal">
+    <div class="tw"><table class="t"><tr><th>items \ j</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th></tr>
+    <tr><th>none</th><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+    <tr><th>+A</th><td class="num">0</td><td class="num">0</td><td class="num">6</td><td class="num">6</td><td class="num">6</td><td class="num">6</td><td class="num">6</td></tr>
+    <tr><th>+B</th><td class="num">0</td><td class="num">0</td><td class="num">6</td><td class="num">6</td><td class="num">6</td><td class="num">11</td><td class="num">11</td></tr>
+    <tr><th>+C</th><td class="num">0</td><td class="num">0</td><td class="num">6</td><td class="num">6</td><td class="num">6</td><td class="num">11</td><td class="num">11</td></tr></table></div>
+    <p>dp[2][5] = max(6, dp[1][2] + 5) = 11. dp[3][6] = max(11, dp[2][2] + 4 = 10) = 11. Answer <b>11</b> (A + B). Trace back: dp[3][6] = dp[2][6] → C not taken; dp[2][6] ≠ dp[1][6] → B taken, j = 3; dp[1][3] ≠ dp[0][3] → A taken.</p></div></details>
+
+  <details class="sol"><summary>3. Edit distance "horse" → "ros"</summary><div class="reveal">
+    <div class="tw"><table class="t"><tr><th></th><th class="num">∅</th><th class="num">r</th><th class="num">o</th><th class="num">s</th></tr>
+    <tr><th>∅</th><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">3</td></tr>
+    <tr><th>h</th><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">3</td></tr>
+    <tr><th>o</th><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">2</td></tr>
+    <tr><th>r</th><td class="num">3</td><td class="num">2</td><td class="num">2</td><td class="num">2</td></tr>
+    <tr><th>s</th><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">2</td></tr>
+    <tr><th>e</th><td class="num">5</td><td class="num">4</td><td class="num">4</td><td class="num">3</td></tr></table></div>
+    <p>Answer <b>3</b>. Replace h→r, delete r, delete e.</p></div></details>
+
+  <details class="sol"><summary>4. Coin change, coins [1, 2, 5], amount 11. Write code and give complexity.</summary><div class="reveal">
+<pre><code>int coinChange(vector&lt;int&gt;&amp; coins, int amount) {
+    vector&lt;int&gt; dp(amount + 1, INT_MAX / 2);   <span class="c">// dp[j] = fewest coins for j</span>
+    dp[0] = 0;
+    for (int c : coins)
+        for (int j = c; j &lt;= amount; j++)       <span class="c">// FORWARD: coin reusable</span>
+            dp[j] = min(dp[j], dp[j - c] + 1);
+    return dp[amount] &gt;= INT_MAX / 2 ? -1 : dp[amount];
+}</code></pre>
+    <p>dp after all coins: j = 0…11 → 0 1 1 2 2 1 2 2 3 3 2 <b>3</b>. Answer 3 (5+5+1). Time O(n·amount), space O(amount).</p></div></details>
+
+  <details class="sol"><summary>5. LIS of [10, 9, 2, 5, 3, 7, 101, 18]</summary><div class="reveal">
+    <div class="tw"><table class="t"><tr><th>i</th><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td></tr>
+    <tr><th>nums</th><td class="num">10</td><td class="num">9</td><td class="num">2</td><td class="num">5</td><td class="num">3</td><td class="num">7</td><td class="num">101</td><td class="num">18</td></tr>
+    <tr><th>dp</th><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">4</td></tr></table></div>
+    <p>Answer max(dp) = <b>4</b>, e.g. 2, 3, 7, 101. O(n²).</p></div></details>
+
+  <details class="sol"><summary>6. Longest palindromic subsequence of "bbbab": fill order and answer</summary><div class="reveal">
+    <div class="tw"><table class="t"><tr><th>i \ j</th><th class="num">0 b</th><th class="num">1 b</th><th class="num">2 b</th><th class="num">3 a</th><th class="num">4 b</th></tr>
+    <tr><th>0 b</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">3</td><td class="num"><b>4</b></td></tr>
+    <tr><th>1 b</th><td></td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">3</td></tr>
+    <tr><th>2 b</th><td></td><td></td><td class="num">1</td><td class="num">1</td><td class="num">3</td></tr>
+    <tr><th>3 a</th><td></td><td></td><td></td><td class="num">1</td><td class="num">1</td></tr>
+    <tr><th>4 b</th><td></td><td></td><td></td><td></td><td class="num">1</td></tr></table></div>
+    <p>Fill i from 4 down to 0, j from i+1 up. dp[0][4]: s[0] = s[4] = 'b' → dp[1][3] + 2 = 4. Answer <b>4</b>.</p></div></details>
+
+  <details class="sol"><summary>7. Weighted interval scheduling: define dp, give recurrence and complexity</summary><div class="reveal">
+    <p>Sort by finish time. <code>p[j]</code> = largest i &lt; j with f[i] ≤ s[j] (binary search). <code>dp[j] = max(v[j] + dp[p[j]], dp[j−1])</code>, <code>dp[0] = 0</code>. Answer dp[n]. O(n log n). Slide values: dp = 0, 3, 3, 6, 8, 8, 8, 10, 10 → <b>10</b>.</p></div></details>
+
+  <h2>Graph traces</h2>
+  <details class="sol"><summary>8. Dijkstra from A (graph lab "Dijkstra" example)</summary><div class="reveal">
+    <p>Edges: A→B 4, A→C 2, C→B 1, B→D 5, C→D 8, C→E 10, D→E 2, D→F 6, E→F 3.</p>
+    <div class="tw"><table class="t"><tr><th>Pop (final)</th><th class="num">A</th><th class="num">B</th><th class="num">C</th><th class="num">D</th><th class="num">E</th><th class="num">F</th></tr>
+    <tr><td>start</td><td class="num">0</td><td class="num">∞</td><td class="num">∞</td><td class="num">∞</td><td class="num">∞</td><td class="num">∞</td></tr>
+    <tr><td>A</td><td class="num">0</td><td class="num">4</td><td class="num">2</td><td class="num">∞</td><td class="num">∞</td><td class="num">∞</td></tr>
+    <tr><td>C</td><td class="num">0</td><td class="num">3</td><td class="num">2</td><td class="num">10</td><td class="num">12</td><td class="num">∞</td></tr>
+    <tr><td>B</td><td class="num">0</td><td class="num">3</td><td class="num">2</td><td class="num">8</td><td class="num">12</td><td class="num">∞</td></tr>
+    <tr><td>D</td><td class="num">0</td><td class="num">3</td><td class="num">2</td><td class="num">8</td><td class="num">10</td><td class="num">14</td></tr>
+    <tr><td>E</td><td class="num">0</td><td class="num">3</td><td class="num">2</td><td class="num">8</td><td class="num">10</td><td class="num">13</td></tr>
+    <tr><td>F</td><td class="num">0</td><td class="num">3</td><td class="num">2</td><td class="num">8</td><td class="num">10</td><td class="num">13</td></tr></table></div>
+    <p>Path to F: A→C→B→D→E→F = 2+1+5+2+3 = <b>13</b>. Finalize order A, C, B, D, E, F.</p></div></details>
+
+  <details class="sol"><summary>9. Kahn's topological order + DAG shortest paths from 0 (revision-slide style)</summary><div class="reveal">
+    <p>Edges: 0→1 4, 0→2 2, 2→1 1, 1→3 5, 2→3 8, 2→4 10, 3→4 2, 3→5 6, 4→5 −3. FIFO queue, neighbours in ascending order.</p>
+    <p><b>(a)</b> In-degrees: 0:0, 1:2, 2:1, 3:2, 4:2, 5:2. Queue [0] → pop 0 (2 ready) → pop 2 (1 ready) → pop 1 (3 ready) → pop 3 (4 ready) → pop 4 (5 ready) → pop 5. Order: <b>0, 2, 1, 3, 4, 5</b>.</p>
+    <div class="tw"><table class="t"><tr><th>Vertex</th><th>dist (cross out old)</th><th>edgeTo</th></tr>
+    <tr><td>0</td><td>0</td><td>—</td></tr><tr><td>1</td><td><s>4</s> 3</td><td><s>0</s> 2</td></tr><tr><td>2</td><td>2</td><td>0</td></tr>
+    <tr><td>3</td><td><s>10</s> 8</td><td><s>2</s> 1</td></tr><tr><td>4</td><td><s>12</s> 10</td><td><s>2</s> 3</td></tr><tr><td>5</td><td><s>14</s> 7</td><td><s>3</s> 4</td></tr></table></div>
+    <p><b>(c)</b> 0→2→1→3→4→5, cost 2+1+5+2−3 = <b>7</b>. <b>(d)</b> One pass suffices: in topological order every predecessor of v is processed before v, so dist[v] is final when v is processed, even with negative edges. O(n + m).</p></div></details>
+
+  <details class="sol"><summary>10. Bellman–Ford with edge order B→A, B→T, T→B, A→T, S→A, S→B</summary><div class="reveal">
+    <p>Edges: S→A 4, S→B 1, B→A −2, A→T 2, B→T 5, T→B 4. Source S.</p>
+    <div class="tw"><table class="t"><tr><th>After</th><th class="num">S</th><th class="num">A</th><th class="num">B</th><th class="num">T</th></tr>
+    <tr><td>start</td><td class="num">0</td><td class="num">∞</td><td class="num">∞</td><td class="num">∞</td></tr>
+    <tr><td>pass 1</td><td class="num">0</td><td class="num">4</td><td class="num">1</td><td class="num">∞</td></tr>
+    <tr><td>pass 2</td><td class="num">0</td><td class="num">−1</td><td class="num">1</td><td class="num">1</td></tr>
+    <tr><td>pass 3</td><td class="num">0</td><td class="num">−1</td><td class="num">1</td><td class="num">1</td></tr></table></div>
+    <p>Pass 3 changes nothing → done, no negative cycle. Route to T: S→B→A→T = 1 − 2 + 2 = 1. 18 edge checks. SPFA reaches the same answer in 8.</p></div></details>
+
+  <details class="sol"><summary>11. Max flow with Edmonds–Karp (show residuals, paths, final value)</summary><div class="reveal">
+    <p>Capacities: s→1 10, s→2 10, 1→2 2, 1→3 4, 1→4 8, 2→4 9, 4→3 6, 3→t 10, 4→t 10.</p>
+    <div class="tw"><table class="t"><tr><th>Iter</th><th>Augmenting path (BFS, shortest)</th><th>Bottleneck</th><th>Total</th></tr>
+    <tr><td>1</td><td>s→1→3→t</td><td class="num">4</td><td class="num">4</td></tr>
+    <tr><td>2</td><td>s→1→4→t</td><td class="num">6</td><td class="num">10</td></tr>
+    <tr><td>3</td><td>s→2→4→t</td><td class="num">4</td><td class="num">14</td></tr>
+    <tr><td>4</td><td>s→2→4→3→t</td><td class="num">5</td><td class="num">19</td></tr></table></div>
+    <p>After each push, subtract the bottleneck from forward residuals and add it to the backward edges. Then BFS from s reaches only {s, 2} (s→1 and 2→4 are saturated) → no path, stop. <b>Max flow = 19</b>. Check with the cut {s, 2}: edges leaving it are s→1 (10) and 2→4 (9), total 19. (1→2 points into the set, so it doesn't count.) Max flow = min cut = 19.</p>
+    <p class="note">Step it in the graph lab to see the residual numbers after each iteration.</p></div></details>
+
+  <details class="sol"><summary>12. Hungarian algorithm on a 3×3 cost matrix</summary><div class="reveal">
+    <p>Costs (rows W1–W3, columns J1–J3): [4 1 3], [2 0 5], [3 2 2].</p>
+    <p><b>Row reduction</b> (−1, −0, −2): [3 0 2], [2 0 5], [1 0 0]. <b>Column reduction</b> (−1, −0, −0): [2 0 2], [1 0 5], [0 0 0].</p>
+    <p><b>Iteration 1:</b> zeros covered by column J2 + row W3 = 2 lines &lt; 3. Smallest uncovered = 1. Subtract from uncovered, add to the double-covered cell (W3, J2): [1 0 1], [0 0 4], [0 1 0].</p>
+    <p><b>Iteration 2:</b> minimum lines now 3 = n → stop.</p>
+    <p><b>Matching:</b> W1–J2 (only zero in row 1), W2–J1, W3–J3. Cost 1 + 2 + 2 = <b>5</b>.</p></div></details>
+
+  <details class="sol"><summary>13. Counting inversions by merge sort on [2, 4, 1, 3, 5]</summary><div class="reveal">
+    <p>Split [2,4] | [1,3,5]. Left: 0 inversions → [2,4]. Right: [1] | [3,5] → 0 → [1,3,5]. Merge [2,4] with [1,3,5]: 1 &lt; 2 → jumps 2 items (2,4): +2. 2 out. 3 &lt; 4 → jumps 1: +1. 4 out, 5 out. Total <b>3</b>: pairs (2,1), (4,1), (4,3). O(n log n).</p></div></details>
+
+  <details class="sol"><summary>14. Master theorem drill</summary><div class="reveal">
+    <ul><li><code>T(n) = 2T(n/2) + n</code> → n log n</li><li><code>T(n) = 3T(n/2) + n</code> → n^1.585</li><li><code>T(n) = 7T(n/2) + n²</code> → n^2.81</li><li><code>T(n) = 4T(n/2) + n²</code> → n² log n (case 2)</li><li><code>T(n) = T(n/2) + n</code> → n</li><li><code>T(n) = 2T(n/2) + 1</code> → n</li><li><code>T(n) = 8T(n/2) + n²</code> → n³</li></ul></div></details>
+</section>
+
+<!-- ================= CHEATSHEET ================= -->
+<section class="view wide" data-view="cheatsheet" hidden>
+  <div class="eyebrow">For your A4 sheet</div>
+  <h1>Cheat sheet draft</h1>
+  <p class="lede">Copy what you need onto your own double-sided A4. Writing it by hand is good revision in itself.</p>
+  <div class="cheat">
+    <div class="card"><h4>Complexity: sorting &amp; D&amp;C</h4><table class="t">
+      <tr><th>Algorithm</th><th>Time</th></tr><tr><td>Merge sort</td><td>n log n always</td></tr><tr><td>Quicksort</td><td>avg n log n, worst n²</td></tr>
+      <tr><td>QuickSelect</td><td>avg n, worst n²; BFPRT n</td></tr><tr><td>Top-k by heap</td><td>n log k</td></tr><tr><td>Count inversions</td><td>n log n</td></tr>
+      <tr><td>Closest pair</td><td>n log n (strip: 7 neighbours)</td></tr><tr><td>Karatsuba</td><td>3T(n/2)+n → n^1.585</td></tr><tr><td>Strassen</td><td>7T(n/2)+n² → n^2.81</td></tr>
+      <tr><td>Max subarray</td><td>D&amp;C n log n, DP n</td></tr><tr><td>Chessboard</td><td>4T(n/2)+c → n²; (n²−1)/3 tiles</td></tr><tr><td>QuickHull</td><td>avg n log n, worst n²</td></tr></table></div>
+    <div class="card"><h4>Master theorem: T = aT(n/b) + f</h4><ul><li>f &lt; n^(log_b a) → n^(log_b a)</li><li>f = n^(log_b a) → n^(log_b a)·log n</li><li>f &gt; n^(log_b a) → f</li></ul>
+      <p>Speed up D&amp;C: presort, fewer subproblems (smaller a), pruning.</p></div>
+    <div class="card"><h4>DP method (SRTBOT)</h4><ul><li><b>S</b>ubproblem in words (prefix / pair of prefixes / interval / + state)</li><li><b>R</b>elate: choose or not, which to choose</li><li><b>T</b>opo order (intervals: i↓ j↑)</li><li><b>B</b>ase cases</li><li><b>O</b>riginal: dp[n], dp[n][m], max(dp), dp[0][n−1]</li><li><b>T</b>ime = #states × transition</li></ul>
+      <p>Hallmarks: optimal substructure + overlapping subproblems (+ Markov). Longest simple path: no optimal substructure.</p></div>
+    <div class="card"><h4>DP recurrences</h4>
+<pre>Stairs      dp[i]=dp[i-1]+dp[i-2]
+ no 1,1     dp[i][1]=dp[i-1][2]
+            dp[i][2]=dp[i-2][1]+dp[i-2][2]
+Paths       dp[i][j]=dp[i-1][j]+dp[i][j-1]
+Robber      dp[i]=max(dp[i-1],dp[i-2]+a[i])
+Kadane      dp[i]=max(a[i],dp[i-1]+a[i]); ans max
+LCS   eq:   dp[i-1][j-1]+1
+      ne:   max(dp[i-1][j],dp[i][j-1])
+Substring   eq: diag+1, ne: 0; ans max
+Edit  eq:   diag; ne: 1+min(L,U,D)
+      base  dp[i][0]=i, dp[0][j]=j
+LIS         dp[i]=1+max dp[j] (j&lt;i,a[j]&lt;a[i]) n²
+0/1 knap    max(dp[i-1][j],dp[i-1][j-w]+v) nW
+  1D        j from W DOWN to w
+Target sum  p=(sum+t)/2; dp[i-1][j]+dp[i-1][j-x]
+Coin change min(dp[i-1][j],dp[i][j-c]+1)
+  1D        j from c UP; init INF, dp[0]=0
+WIS         max(v[j]+dp[p[j]],dp[j-1]) nlogn
+LPS   eq:   dp[i+1][j-1]+2
+      ne:   max(dp[i+1][j],dp[i][j-1]) n²
+Triang.     min_k dp[i][k]+dp[k][j]+vi*vk*vj n³
+Stock II    d0=max(d0,d1+p) d1=max(d1,d0-p)
+            start d1=-INF; ans d0
+TSP         d(i,S)=min_j dist[i][j]+d(j,S\j)
+            n²·2ⁿ ; base d(i,∅)=dist[i][0]</pre></div>
+    <div class="card"><h4>Bitmask</h4><ul><li>add <code>S|1&lt;&lt;j</code>, remove <code>S&amp;~(1&lt;&lt;j)</code>, toggle <code>S^1&lt;&lt;j</code></li><li>test <code>(S&gt;&gt;j)&amp;1</code>, full <code>(1&lt;&lt;n)−1</code></li><li>subsets of X: <code>s=(s−1)&amp;X</code></li></ul></div>
+    <div class="card"><h4>Graph search</h4><ul><li>DFS: stack/recursion, O(n+m), space O(depth)</li><li>BFS: queue, O(n+m), unweighted shortest path</li><li>Complete graph: m = n(n−1)/2 = Θ(n²)</li><li>Bidirectional BFS, IDDFS (depth limit 0,1,2…)</li><li>B&amp;B max: prune if UB ≤ best; min: prune if LB ≥ best. Worst O(2ⁿ)</li></ul></div>
+    <div class="card"><h4>Shortest paths</h4><table class="t">
+      <tr><th>Alg</th><th>Use</th><th>Time</th></tr><tr><td>BFS</td><td>unweighted</td><td>n+m</td></tr><tr><td>Dijkstra</td><td>w ≥ 0</td><td>m log n / n²</td></tr>
+      <tr><td>Bellman–Ford</td><td>neg ok, detects neg cycle (n-th pass)</td><td>nm</td></tr><tr><td>SPFA</td><td>queue BF</td><td>avg ~m, worst nm</td></tr>
+      <tr><td>DAG + topo</td><td>neg ok, 1 pass</td><td>n+m</td></tr><tr><td>Floyd–Warshall</td><td>all pairs, k outer</td><td>n³</td></tr><tr><td>Johnson</td><td>all pairs sparse</td><td>n² log n + nm</td></tr></table>
+      <p>Relax: if d[u]+w&lt;d[v]: d[v]=d[u]+w, prev[v]=u. Johnson: w' = w + h(u) − h(v). Adding a constant to all edges does NOT preserve shortest paths.</p></div>
+    <div class="card"><h4>Topological sort (Kahn)</h4><ul><li>queue all indeg 0; pop u, append; for u→v: --indeg[v]==0 → push</li><li>&lt; n processed ⇒ cycle</li><li>DFS: reverse finish order; GRAY back edge ⇒ cycle</li><li>Not unique; DAG need not be connected</li></ul></div>
+    <div class="card"><h4>MST</h4><ul><li>Tree: n−1 edges; n edges ⇒ exactly one cycle</li><li>Prim: grow tree, cheapest edge leaving it. Array n², heap m log n</li><li>Kruskal: sort edges, accept if different sets (union–find). m log m</li><li>Union by size/rank: find O(log n); + path compression ≈ O(1)</li><li>A*: f = g + h, admissible + consistent ⇒ optimal; h=0 ⇒ Dijkstra</li></ul></div>
+    <div class="card"><h4>Flow &amp; matching</h4><ul><li>Residual = cap − flow; add backward edge with the pushed amount</li><li>Ford–Fulkerson O(m·F); Edmonds–Karp (BFS shortest path) O(nm²); Dinic (level graph + blocking flow) O(n²m)</li><li>Stop when no s→t path in residual; max flow = min cut</li><li>Bipartite: BFS 2-colour; odd cycle ⇒ not bipartite</li><li>Matching = max flow with unit caps. Augmenting path: odd length, flip edges</li><li>Hungarian O(n³), square matrix: row min, col min, cover zeros with min lines; if &lt; n: k = min uncovered, −k uncovered, +k double-covered; pick zeros. Max: negate.</li></ul></div>
+  </div>
+</section>
+</main>
+</div>
+<script>
+/* ===== Algorithm engines: pure functions, no DOM. Used by the labs and tested in Node. ===== */
+const INF = Infinity;
+const fmt = v => v === Infinity ? '∞' : v === -Infinity ? '−∞' : (v === undefined || v === null ? '' : String(v));
+const K = (i, j) => i + ',' + j;
+
+/* ---------- DP solvers: each returns a table description ----------
+   { rows, cols, T, order:[[i,j]], ex:{key:text}, deps:{key:[[i,j]]}, given:Set(keys), blank:Set(keys), path:[[i,j]], answer } */
+
+function dpLCS(s, t) {
+  const n = s.length, m = t.length;
+  const T = [...Array(n + 1)].map(() => Array(m + 1).fill(0));
+  const ex = {}, deps = {}, order = [];
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) {
+    const k = K(i, j); order.push([i, j]);
+    if (i === 0 || j === 0) { T[i][j] = 0; ex[k] = 'Base case: one string is empty, so LCS = 0.'; continue; }
+    if (s[i - 1] === t[j - 1]) {
+      T[i][j] = T[i - 1][j - 1] + 1; deps[k] = [[i - 1, j - 1]];
+      ex[k] = `'${s[i - 1]}' = '${t[j - 1]}': take both. dp = diagonal ${T[i - 1][j - 1]} + 1 = ${T[i][j]}.`;
+    } else {
+      const up = T[i - 1][j], left = T[i][j - 1];
+      T[i][j] = Math.max(up, left); deps[k] = [[i - 1, j], [i, j - 1]];
+      ex[k] = `'${s[i - 1]}' ≠ '${t[j - 1]}': drop one char. dp = max(up ${up}, left ${left}) = ${T[i][j]}.`;
+    }
+  }
+  let i = n, j = m, str = ''; const path = [];
+  while (i > 0 && j > 0) {
+    if (s[i - 1] === t[j - 1]) { path.push([i, j]); str = s[i - 1] + str; i--; j--; }
+    else if (T[i - 1][j] >= T[i][j - 1]) i--; else j--;
+  }
+  return { rows: ['∅', ...s], cols: ['∅', ...t], T, order, ex, deps, path,
+    answer: `LCS length = ${T[n][m]}. One LCS (traced back from the bottom-right): "${str}".` };
+}
+
+function dpLCSubstring(s, t) {
+  const n = s.length, m = t.length;
+  const T = [...Array(n + 1)].map(() => Array(m + 1).fill(0));
+  const ex = {}, deps = {}, order = []; let best = 0, bi = 0, bj = 0;
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) {
+    const k = K(i, j); order.push([i, j]);
+    if (i === 0 || j === 0) { ex[k] = 'Base case: empty prefix → 0.'; continue; }
+    if (s[i - 1] === t[j - 1]) { T[i][j] = T[i - 1][j - 1] + 1; deps[k] = [[i - 1, j - 1]]; ex[k] = `'${s[i - 1]}' = '${t[j - 1]}': extend the run ending on the diagonal. ${T[i - 1][j - 1]} + 1 = ${T[i][j]}.`; }
+    else { T[i][j] = 0; ex[k] = `'${s[i - 1]}' ≠ '${t[j - 1]}': a substring must be contiguous, so the run breaks → 0.`; }
+    if (T[i][j] > best) { best = T[i][j]; bi = i; bj = j; }
+  }
+  const path = []; for (let d = 0; d < best; d++) path.push([bi - d, bj - d]);
+  return { rows: ['∅', ...s], cols: ['∅', ...t], T, order, ex, deps, path,
+    answer: `Longest common substring length = ${best} ("${s.slice(bi - best, bi)}"). Answer = max over the whole table, not the corner.` };
+}
+
+function dpEdit(s, t) {
+  const n = s.length, m = t.length;
+  const T = [...Array(n + 1)].map(() => Array(m + 1).fill(0));
+  const ex = {}, deps = {}, order = [];
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) {
+    const k = K(i, j); order.push([i, j]);
+    if (i === 0) { T[i][j] = j; ex[k] = `Base: turn "" into the first ${j} chars of t → ${j} inserts.`; continue; }
+    if (j === 0) { T[i][j] = i; ex[k] = `Base: turn the first ${i} chars of s into "" → ${i} deletes.`; continue; }
+    if (s[i - 1] === t[j - 1]) { T[i][j] = T[i - 1][j - 1]; deps[k] = [[i - 1, j - 1]]; ex[k] = `'${s[i - 1]}' = '${t[j - 1]}': no operation needed. Copy diagonal = ${T[i][j]}.`; }
+    else {
+      const ins = T[i][j - 1], del = T[i - 1][j], rep = T[i - 1][j - 1];
+      T[i][j] = 1 + Math.min(ins, del, rep); deps[k] = [[i, j - 1], [i - 1, j], [i - 1, j - 1]];
+      ex[k] = `'${s[i - 1]}' ≠ '${t[j - 1]}': 1 + min(insert←${ins}, delete↑${del}, replace↖${rep}) = ${T[i][j]}.`;
+    }
+  }
+  return { rows: ['∅', ...s], cols: ['∅', ...t], T, order, ex, deps, path: [], answer: `Edit distance = ${T[n][m]}.` };
+}
+
+function dpKnap(w, v, W) {
+  const n = w.length;
+  const T = [...Array(n + 1)].map(() => Array(W + 1).fill(0));
+  const ex = {}, deps = {}, order = [];
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= W; j++) {
+    const k = K(i, j); order.push([i, j]);
+    if (i === 0) { ex[k] = 'Base: no items → value 0.'; continue; }
+    const wi = w[i - 1], vi = v[i - 1];
+    if (wi > j) { T[i][j] = T[i - 1][j]; deps[k] = [[i - 1, j]]; ex[k] = `Item ${i} (w=${wi}) does not fit in capacity ${j}. Copy above = ${T[i][j]}.`; }
+    else {
+      const skip = T[i - 1][j], take = T[i - 1][j - wi] + vi;
+      T[i][j] = Math.max(skip, take); deps[k] = [[i - 1, j], [i - 1, j - wi]];
+      ex[k] = `max(skip ${skip}, take dp[${i - 1}][${j - wi}] + ${vi} = ${take}) = ${T[i][j]}.`;
+    }
+  }
+  const path = []; let j = W; const chosen = [];
+  for (let i = n; i > 0; i--) { path.push([i, j]); if (T[i][j] !== T[i - 1][j]) { chosen.push(i); j -= w[i - 1]; } }
+  return { rows: ['0 items', ...w.map((x, i) => `item ${i + 1} (w${x},v${v[i]})`)], cols: [...Array(W + 1).keys()], T, order, ex, deps, path,
+    answer: `Best value = ${T[n][W]}. Items taken: ${chosen.reverse().join(', ') || 'none'}.` };
+}
+
+function dpCoin(coins, amount) {
+  const n = coins.length;
+  const T = [...Array(n + 1)].map(() => Array(amount + 1).fill(INF));
+  const ex = {}, deps = {}, order = [];
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= amount; j++) {
+    const k = K(i, j); order.push([i, j]);
+    if (i === 0) { T[i][j] = j === 0 ? 0 : INF; ex[k] = j === 0 ? 'Base: amount 0 needs 0 coins.' : 'Base: no coins, amount > 0 is impossible → ∞.'; continue; }
+    const c = coins[i - 1];
+    if (c > j) { T[i][j] = T[i - 1][j]; deps[k] = [[i - 1, j]]; ex[k] = `Coin ${c} > amount ${j}. Copy above = ${fmt(T[i][j])}.`; }
+    else {
+      const skip = T[i - 1][j], take = T[i][j - c] + 1;
+      T[i][j] = Math.min(skip, take); deps[k] = [[i - 1, j], [i, j - c]];
+      ex[k] = `min(skip ${fmt(skip)}, take: SAME row dp[${i}][${j - c}] + 1 = ${fmt(take)}) = ${fmt(T[i][j])}. Same row because coins are unlimited.`;
+    }
+  }
+  const a = T[n][amount];
+  return { rows: ['no coins', ...coins.map(c => `coin ${c}`)], cols: [...Array(amount + 1).keys()], T, order, ex, deps, path: [],
+    answer: a === INF ? 'Amount cannot be made → return -1.' : `Fewest coins = ${a}.` };
+}
+
+function dpTargetSum(nums, target) {
+  const sum = nums.reduce((a, b) => a + b, 0);
+  if ((sum + target) % 2 !== 0 || Math.abs(target) > sum) return { error: `(sum + target) = ${sum + target} must be even and |target| ≤ sum. Answer = 0.` };
+  const p = (sum + target) / 2, n = nums.length;
+  const T = [...Array(n + 1)].map(() => Array(p + 1).fill(0));
+  const ex = {}, deps = {}, order = [];
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= p; j++) {
+    const k = K(i, j); order.push([i, j]);
+    if (i === 0) { T[i][j] = j === 0 ? 1 : 0; ex[k] = j === 0 ? 'Base: one way to make 0 with no items (pick nothing).' : 'Base: no items cannot make a positive sum.'; continue; }
+    const x = nums[i - 1];
+    if (x > j) { T[i][j] = T[i - 1][j]; deps[k] = [[i - 1, j]]; ex[k] = `${x} > ${j}: only "not choose". Copy above = ${T[i][j]}.`; }
+    else { T[i][j] = T[i - 1][j] + T[i - 1][j - x]; deps[k] = [[i - 1, j], [i - 1, j - x]]; ex[k] = `Count ways: not choose ${T[i - 1][j]} + choose dp[${i - 1}][${j - x}] ${T[i - 1][j - x]} = ${T[i][j]}.`; }
+  }
+  return { rows: ['0 items', ...nums.map((x, i) => `#${i + 1} = ${x}`)], cols: [...Array(p + 1).keys()], T, order, ex, deps, path: [],
+    note: `sum = ${sum}, so the "+" group must sum to p = (sum + target)/2 = ${p}. Count subsets with sum ${p}.`,
+    answer: `Number of expressions = ${T[n][p]}.` };
+}
+
+function dpLIS(nums) {
+  const n = nums.length; const T = [nums.slice(), Array(n).fill(0)];
+  const ex = {}, deps = {}, order = [], given = new Set();
+  nums.forEach((_, j) => given.add(K(0, j)));
+  for (let i = 0; i < n; i++) {
+    let best = 0; const cand = [], d = [];
+    for (let j = 0; j < i; j++) if (nums[j] < nums[i]) { cand.push(`dp[${j}]=${T[1][j]}`); d.push([1, j]); best = Math.max(best, T[1][j]); }
+    T[1][i] = best + 1; deps[K(1, i)] = d; order.push([1, i]);
+    ex[K(1, i)] = cand.length ? `Earlier smaller values: ${cand.join(', ')}. dp[${i}] = ${best} + 1 = ${T[1][i]}.` : `No earlier value < ${nums[i]}. dp[${i}] = 1 (just itself).`;
+  }
+  return { rows: ['nums', 'dp (LIS ending here)'], cols: [...Array(n).keys()], T, order, ex, deps, given, path: [],
+    answer: `LIS length = max(dp) = ${Math.max(...T[1])}. O(n²).` };
+}
+
+function dpRob(nums) {
+  const n = nums.length; const T = [nums.slice(), Array(n).fill(0)];
+  const ex = {}, deps = {}, order = [], given = new Set(); nums.forEach((_, j) => given.add(K(0, j)));
+  for (let i = 0; i < n; i++) {
+    const a = i >= 1 ? T[1][i - 1] : 0, b = (i >= 2 ? T[1][i - 2] : 0) + nums[i];
+    T[1][i] = Math.max(a, b); order.push([1, i]); const d = []; if (i >= 1) d.push([1, i - 1]); if (i >= 2) d.push([1, i - 2]); deps[K(1, i)] = d;
+    ex[K(1, i)] = `max(skip house ${i}: ${a}, rob it: ${i >= 2 ? T[1][i - 2] : 0} + ${nums[i]} = ${b}) = ${T[1][i]}.`;
+  }
+  return { rows: ['money', 'dp (best up to here)'], cols: [...Array(n).keys()], T, order, ex, deps, given, path: [], answer: `Max money = ${T[1][n - 1]}.` };
+}
+
+function dpKadane(nums) {
+  const n = nums.length; const T = [nums.slice(), Array(n).fill(0)];
+  const ex = {}, deps = {}, order = [], given = new Set(); nums.forEach((_, j) => given.add(K(0, j)));
+  for (let i = 0; i < n; i++) {
+    order.push([1, i]);
+    if (i === 0) { T[1][0] = nums[0]; ex[K(1, 0)] = 'Base: dp[0] = nums[0].'; continue; }
+    const ext = T[1][i - 1] + nums[i]; T[1][i] = Math.max(nums[i], ext); deps[K(1, i)] = [[1, i - 1]];
+    ex[K(1, i)] = `max(start fresh ${nums[i]}, extend ${T[1][i - 1]} + ${nums[i]} = ${ext}) = ${T[1][i]}.`;
+  }
+  return { rows: ['nums', 'dp (best sum ending here)'], cols: [...Array(n).keys()], T, order, ex, deps, given, path: [], answer: `Max subarray sum = max(dp) = ${Math.max(...T[1])}.` };
+}
+
+function dpClimbNo11(n) {
+  // dp[i][1]: ways to reach step i whose last jump was 1; dp[i][2]: last jump was 2. Row 2 = total.
+  const T = [Array(n).fill(0), Array(n).fill(0), Array(n).fill(0)];
+  const ex = {}, deps = {}, order = [];
+  const c = i => i - 1; // column index for step i
+  for (let i = 1; i <= n; i++) {
+    let a, b;
+    if (i === 1) { a = 1; b = 0; ex[K(0, c(i))] = 'Base: [1] only.'; ex[K(1, c(i))] = 'Base: cannot reach step 1 with a 2-jump.'; }
+    else if (i === 2) { a = 0; b = 1; ex[K(0, c(i))] = 'Base: "1+1" is banned → 0.'; ex[K(1, c(i))] = 'Base: [2] → 1.'; }
+    else {
+      a = T[1][c(i - 1)]; b = T[0][c(i - 2)] + T[1][c(i - 2)];
+      deps[K(0, c(i))] = [[1, c(i - 1)]]; deps[K(1, c(i))] = [[0, c(i - 2)], [1, c(i - 2)]];
+      ex[K(0, c(i))] = `Last jump 1 → the jump before must be 2: dp[${i - 1}][2] = ${a}.`;
+      ex[K(1, c(i))] = `Last jump 2 → came from step ${i - 2} with any last jump: ${T[0][c(i - 2)]} + ${T[1][c(i - 2)]} = ${b}.`;
+    }
+    T[0][c(i)] = a; T[1][c(i)] = b; T[2][c(i)] = a + b;
+    deps[K(2, c(i))] = [[0, c(i)], [1, c(i)]]; ex[K(2, c(i))] = `Total ways to step ${i} = ${a} + ${b} = ${a + b}.`;
+    order.push([0, c(i)], [1, c(i)], [2, c(i)]);
+  }
+  return { rows: ['dp[i][1] (last=1)', 'dp[i][2] (last=2)', 'total'], cols: [...Array(n).keys()].map(x => 'i=' + (x + 1)), T, order, ex, deps, path: [],
+    answer: `Ways to reach step ${n} = ${T[2][n - 1]}. O(n).` };
+}
+
+function dpLPS(s) {
+  const n = s.length; const T = [...Array(n)].map(() => Array(n).fill(''));
+  const ex = {}, deps = {}, order = [], blank = new Set();
+  for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) blank.add(K(i, j));
+  const get = (i, j) => (i > j ? 0 : T[i][j]);
+  for (let i = n - 1; i >= 0; i--) {
+    T[i][i] = 1; order.push([i, i]); ex[K(i, i)] = `Base: single char '${s[i]}' is a palindrome → 1.`;
+    for (let j = i + 1; j < n; j++) {
+      order.push([i, j]); const k = K(i, j);
+      if (s[i] === s[j]) { T[i][j] = get(i + 1, j - 1) + 2; deps[k] = i + 1 <= j - 1 ? [[i + 1, j - 1]] : []; ex[k] = `s[${i}] = s[${j}] = '${s[i]}': wrap both ends around dp[${i + 1}][${j - 1}] = ${get(i + 1, j - 1)}. +2 = ${T[i][j]}.`; }
+      else { T[i][j] = Math.max(T[i + 1][j], T[i][j - 1]); deps[k] = [[i + 1, j], [i, j - 1]]; ex[k] = `'${s[i]}' ≠ '${s[j]}': drop one end. max(dp[${i + 1}][${j}] = ${T[i + 1][j]}, dp[${i}][${j - 1}] = ${T[i][j - 1]}) = ${T[i][j]}.`; }
+    }
+  }
+  return { rows: [...s].map((c, i) => `${i} '${c}'`), cols: [...s].map((c, i) => `${i} '${c}'`), T, order, ex, deps, blank, path: [[0, n - 1]],
+    answer: `Longest palindromic subsequence = dp[0][${n - 1}] = ${T[0][n - 1]}. Fill order: i from n−1 down to 0, j from i+1 up.` };
+}
+
+function dpTriangulation(vals) {
+  const n = vals.length; const T = [...Array(n)].map(() => Array(n).fill(''));
+  const ex = {}, deps = {}, order = [], blank = new Set();
+  for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) blank.add(K(i, j));
+  for (let i = 0; i + 1 < n; i++) { T[i][i + 1] = 0; ex[K(i, i + 1)] = 'Base: two vertices = an edge, no triangle → 0.'; order.push([i, i + 1]); }
+  for (let i = n - 3; i >= 0; i--) for (let j = i + 2; j < n; j++) {
+    let best = INF; const parts = [], d = [];
+    for (let k = i + 1; k < j; k++) {
+      const c = T[i][k] + T[k][j] + vals[i] * vals[j] * vals[k];
+      parts.push(`k=${k}: ${T[i][k]}+${T[k][j]}+${vals[i]}·${vals[k]}·${vals[j]}=${c}`); d.push([i, k], [k, j]);
+      best = Math.min(best, c);
+    }
+    T[i][j] = best; order.push([i, j]); deps[K(i, j)] = d; ex[K(i, j)] = `Try every apex k: ${parts.join('; ')}. Min = ${best}.`;
+  }
+  return { rows: vals.map((v, i) => `${i} (${v})`), cols: vals.map((v, i) => `${i} (${v})`), T, order, ex, deps, blank, path: [[0, n - 1]],
+    answer: `Minimum triangulation score = dp[0][${n - 1}] = ${T[0][n - 1]}. O(n³).` };
+}
+
+function dpStock2(prices) {
+  const n = prices.length; const T = [Array(n + 1).fill(0), Array(n + 1).fill(0), [''].concat(prices)];
+  const ex = {}, deps = {}, order = [], given = new Set();
+  for (let j = 0; j <= n; j++) given.add(K(2, j));
+  T[0][0] = 0; T[1][0] = -INF; ex[K(0, 0)] = 'Start: holding nothing, profit 0.'; ex[K(1, 0)] = 'Start: holding a share is impossible → −∞.'; order.push([0, 0], [1, 0]);
+  for (let d = 1; d <= n; d++) {
+    const p = prices[d - 1];
+    T[0][d] = Math.max(T[0][d - 1], T[1][d - 1] + p); T[1][d] = Math.max(T[1][d - 1], T[0][d - 1] - p);
+    deps[K(0, d)] = [[0, d - 1], [1, d - 1]]; deps[K(1, d)] = [[1, d - 1], [0, d - 1]];
+    ex[K(0, d)] = `Not holding after day ${d - 1}: max(rest ${fmt(T[0][d - 1])}, sell ${fmt(T[1][d - 1])} + ${p} = ${fmt(T[1][d - 1] + p)}) = ${fmt(T[0][d])}.`;
+    ex[K(1, d)] = `Holding after day ${d - 1}: max(keep ${fmt(T[1][d - 1])}, buy ${fmt(T[0][d - 1])} − ${p} = ${fmt(T[0][d - 1] - p)}) = ${fmt(T[1][d])}.`;
+    order.push([0, d], [1, d]);
+  }
+  return { rows: ['dp[·][0] not holding', 'dp[·][1] holding', 'price'], cols: ['start', ...prices.map((_, i) => 'day ' + i)], T, order, ex, deps, given, path: [],
+    answer: `Max profit = not holding at the end = ${T[0][n]}.` };
+}
+
+/* ---------- Divide & conquer: counting inversions with a merge trace ---------- */
+function countInversions(arr) {
+  const log = [];
+  function rec(a, depth) {
+    if (a.length <= 1) return { arr: a.slice(), inv: 0 };
+    const mid = Math.floor(a.length / 2);
+    const L = rec(a.slice(0, mid), depth + 1), R = rec(a.slice(mid), depth + 1);
+    let i = 0, j = 0, cross = 0; const out = [], notes = [];
+    while (i < L.arr.length && j < R.arr.length) {
+      if (L.arr[i] <= R.arr[j]) out.push(L.arr[i++]);
+      else { const c = L.arr.length - i; cross += c; notes.push(`${R.arr[j]} jumps ${c}`); out.push(R.arr[j++]); }
+    }
+    while (i < L.arr.length) out.push(L.arr[i++]);
+    while (j < R.arr.length) out.push(R.arr[j++]);
+    log.push({ depth, left: L.arr, right: R.arr, merged: out, cross, notes });
+    return { arr: out, inv: L.inv + R.inv + cross };
+  }
+  const r = rec(arr, 0);
+  return { total: r.inv, sorted: r.arr, log };
+}
+function bruteInversions(a) { let c = 0; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) if (a[i] > a[j]) c++; return c; }
+
+/* ---------- Floyd–Warshall: matrices after each k ---------- */
+function floydWarshall(n, edges) {
+  const D = [...Array(n)].map((_, i) => [...Array(n)].map((_, j) => (i === j ? 0 : INF)));
+  edges.forEach(([u, v, w]) => { D[u][v] = w; });
+  const snaps = [{ k: null, D: D.map(r => r.slice()), changed: new Set() }];
+  for (let k = 0; k < n; k++) {
+    const changed = new Set();
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++)
+      if (D[i][k] + D[k][j] < D[i][j]) { D[i][j] = D[i][k] + D[k][j]; changed.add(K(i, j)); }
+    snaps.push({ k, D: D.map(r => r.slice()), changed });
+  }
+  return snaps;
+}
+
+/* ---------- Graph presets ---------- */
+const GRAPHS = {
+  bfs: { directed: false, weighted: false, src: '1',
+    nodes: [['1', 50, 150], ['2', 150, 70], ['3', 150, 230], ['4', 270, 40], ['5', 270, 150], ['6', 390, 150], ['7', 270, 262], ['8', 390, 262]],
+    edges: [['1', '2'], ['1', '3'], ['2', '3'], ['2', '4'], ['2', '5'], ['3', '5'], ['3', '7'], ['3', '8'], ['4', '5'], ['5', '6'], ['7', '8']] },
+  dijkstra: { directed: true, weighted: true, src: 'A',
+    nodes: [['A', 45, 150], ['B', 165, 55], ['C', 165, 245], ['D', 305, 55], ['E', 305, 245], ['F', 420, 150]],
+    edges: [['A', 'B', 4], ['A', 'C', 2], ['C', 'B', 1], ['B', 'D', 5], ['C', 'D', 8], ['C', 'E', 10], ['D', 'E', 2], ['D', 'F', 6], ['E', 'F', 3]] },
+  neg: { directed: true, weighted: true, src: 'S',
+    nodes: [['S', 50, 150], ['A', 220, 50], ['B', 220, 250], ['T', 390, 150]],
+    edges: [['B', 'A', -2], ['B', 'T', 5], ['T', 'B', 4], ['A', 'T', 2], ['S', 'A', 4], ['S', 'B', 1]] },
+  dag: { directed: true, weighted: true, src: '0',
+    nodes: [['0', 45, 150], ['1', 160, 55], ['2', 160, 245], ['3', 295, 55], ['4', 295, 245], ['5', 415, 150]],
+    edges: [['0', '1', 4], ['0', '2', 2], ['2', '1', 1], ['1', '3', 5], ['2', '3', 8], ['2', '4', 10], ['3', '4', 2], ['3', '5', 6], ['4', '5', -3]] },
+  mst: { directed: false, weighted: true, src: '1',
+    nodes: [['1', 140, 45], ['2', 300, 45], ['3', 60, 150], ['4', 220, 150], ['5', 380, 150], ['6', 140, 258], ['7', 300, 258]],
+    edges: [['1', '4', 1], ['6', '7', 1], ['1', '2', 2], ['3', '4', 2], ['2', '4', 3], ['1', '3', 4], ['4', '7', 4], ['3', '6', 5], ['5', '7', 6], ['4', '5', 7], ['4', '6', 8], ['2', '5', 10]] },
+  flow: { directed: true, weighted: true, src: 's', sink: 't',
+    nodes: [['s', 45, 150], ['1', 165, 55], ['2', 165, 245], ['3', 305, 55], ['4', 305, 245], ['t', 420, 150]],
+    edges: [['s', '1', 10], ['s', '2', 10], ['1', '2', 2], ['1', '3', 4], ['1', '4', 8], ['2', '4', 9], ['4', '3', 6], ['3', 't', 10], ['4', 't', 10]] },
+};
+function idCmp(a, b) { const x = Number(a), y = Number(b); if (!isNaN(x) && !isNaN(y)) return x - y; return a < b ? -1 : a > b ? 1 : 0; }
+function nodeIds(g) { return g.nodes.map(n => n[0]); }
+function adjOf(g) {
+  const adj = {}; nodeIds(g).forEach(id => (adj[id] = []));
+  g.edges.forEach((e, idx) => {
+    adj[e[0]].push({ v: e[1], w: e[2], idx });
+    if (!g.directed) adj[e[1]].push({ v: e[0], w: e[2], idx });
+  });
+  Object.values(adj).forEach(l => l.sort((a, b) => idCmp(a.v, b.v)));
+  return adj;
+}
+
+/* Every graph algorithm returns steps: { msg, node:{id:cls}, edge:{idx:cls}, nlabel:{id:text}, elabel:{idx:text}, table:{cols,rows}, ds } */
+function snapTable(cols, ids, fns) { return { cols, rows: ids.map(id => [id, ...fns.map(f => f(id))]) }; }
+
+function runBFS(g) {
+  const adj = adjOf(g), ids = nodeIds(g), s = g.src, steps = [];
+  const dist = {}, par = {}, node = {}, edge = {}; ids.forEach(id => { dist[id] = INF; par[id] = '—'; });
+  const q = [s]; dist[s] = 0; node[s] = 'front';
+  const snap = msg => steps.push({ msg, node: { ...node }, edge: { ...edge }, nlabel: Object.fromEntries(ids.map(i => [i, fmt(dist[i])])),
+    table: snapTable(['node', 'level (steps)', 'parent'], ids, [i => fmt(dist[i]), i => par[i]]), ds: `Queue: [${q.join(', ')}]` });
+  snap(`Start at ${s}: level 0, push it on the queue.`);
+  while (q.length) {
+    const u = q.shift(); node[u] = 'cur'; snap(`Pop ${u} (level ${dist[u]}). Look at its neighbours in order.`);
+    const found = [];
+    for (const { v, idx } of adj[u]) if (dist[v] === INF) { dist[v] = dist[u] + 1; par[v] = u; q.push(v); node[v] = 'front'; edge[idx] = 'tree'; found.push(v); }
+    node[u] = 'done';
+    snap(found.length ? `Discovered ${found.join(', ')} at level ${dist[u] + 1}; pushed to the back of the queue.` : `${u} has no undiscovered neighbours.`);
+  }
+  snap('Queue empty. Levels = fewest edges from the source (BFS shortest path on an unweighted graph). O(n + m).');
+  return steps;
+}
+
+function runDFS(g) {
+  const adj = adjOf(g), ids = nodeIds(g), s = g.src, steps = [];
+  const disc = {}, fin = {}, par = {}, node = {}, edge = {}; ids.forEach(id => { disc[id] = '—'; fin[id] = '—'; par[id] = '—'; });
+  let time = 0; const stack = [];
+  const snap = msg => steps.push({ msg, node: { ...node }, edge: { ...edge }, nlabel: Object.fromEntries(ids.map(i => [i, disc[i] === '—' ? '' : disc[i] + '/' + (fin[i] === '—' ? '' : fin[i])])),
+    table: snapTable(['node', 'discover', 'finish', 'parent'], ids, [i => disc[i], i => fin[i], i => par[i]]), ds: `Stack (current branch): [${stack.join(' → ')}]` });
+  function visit(u) {
+    disc[u] = ++time; stack.push(u); node[u] = 'cur'; snap(`Enter ${u} (discover time ${disc[u]}). Go as deep as possible.`);
+    for (const { v, idx } of adj[u]) if (disc[v] === '—') { par[v] = u; edge[idx] = 'tree'; node[u] = 'front'; visit(v); node[u] = 'cur'; snap(`Back at ${u} after finishing ${v} (backtrack).`); }
+    fin[u] = ++time; stack.pop(); node[u] = 'done'; snap(`${u} has no unvisited neighbours → finish (time ${fin[u]}), pop it.`);
+  }
+  visit(s);
+  snap('Done. Labels show discover/finish times. Reverse finish order gives a topological order on a DAG. O(n + m).');
+  return steps;
+}
+
+function runDijkstra(g) {
+  const adj = adjOf(g), ids = nodeIds(g), s = g.src, steps = [];
+  const dist = {}, prev = {}, vis = {}, node = {}, edge = {}, prevEdge = {};
+  ids.forEach(id => { dist[id] = INF; prev[id] = '—'; });
+  dist[s] = 0; let pq = [[0, s]];
+  const pqStr = () => pq.slice().sort((a, b) => a[0] - b[0] || idCmp(a[1], b[1])).map(([d, v]) => `(${v},${d})`).join(' ');
+  const snap = msg => steps.push({ msg, node: { ...node }, edge: { ...edge }, nlabel: Object.fromEntries(ids.map(i => [i, fmt(dist[i])])),
+    table: snapTable(['node', 'dist', 'prev', 'final?'], ids, [i => fmt(dist[i]), i => prev[i], i => (vis[i] ? 'yes' : '')]), ds: `Priority queue (node,dist): ${pqStr() || 'empty'}` });
+  snap(`dist[${s}] = 0, all others ∞. Push (${s},0).`);
+  while (pq.length) {
+    pq.sort((a, b) => a[0] - b[0] || idCmp(a[1], b[1]));
+    const [d, u] = pq.shift();
+    if (vis[u]) { snap(`Pop (${u},${d}): ${u} is already final, so this entry is stale. Skip.`); continue; }
+    vis[u] = true; node[u] = 'cur'; Object.keys(edge).forEach(k => { if (edge[k] === 'cur') edge[k] = ''; });
+    snap(`Pop (${u},${d}): the smallest tentative distance. ${u} is now FINAL (no negative edges, so nothing can beat it).`);
+    for (const { v, w, idx } of adj[u]) {
+      if (vis[v]) continue;
+      const alt = dist[u] + w;
+      if (alt < dist[v]) {
+        const old = dist[v]; dist[v] = alt; prev[v] = u;
+        if (prevEdge[v] !== undefined) edge[prevEdge[v]] = 'reject';
+        prevEdge[v] = idx; edge[idx] = 'tree'; node[v] = 'front'; pq.push([alt, v]);
+        snap(`Relax ${u}→${v}: ${dist[u]} + ${w} = ${alt} < ${fmt(old)}. Update dist[${v}] = ${alt}, prev = ${u}.`);
+      } else snap(`Relax ${u}→${v}: ${dist[u]} + ${w} = ${alt} ≥ ${fmt(dist[v])}. No change.`);
+    }
+    node[u] = 'done';
+  }
+  snap('Queue empty. Highlighted edges form the shortest-path tree. Binary heap: O(m log n).');
+  return steps;
+}
+
+function runBellmanFord(g) {
+  const ids = nodeIds(g), s = g.src, steps = [], n = ids.length;
+  const dist = {}, prev = {}, node = {}, edge = {}, prevEdge = {};
+  ids.forEach(id => { dist[id] = INF; prev[id] = '—'; }); dist[s] = 0;
+  const order = g.edges.map((e, i) => `${e[0]}→${e[1]}`).join(', ');
+  let pass = 0;
+  const snap = msg => steps.push({ msg, node: { ...node }, edge: { ...edge }, nlabel: Object.fromEntries(ids.map(i => [i, fmt(dist[i])])),
+    table: snapTable(['node', 'dist', 'prev'], ids, [i => fmt(dist[i]), i => prev[i]]), ds: `Pass ${pass} of at most ${n - 1}. Edge order: ${order}` });
+  snap(`dist[${s}] = 0. Each pass scans every edge in the fixed order.`);
+  for (pass = 1; pass <= n - 1; pass++) {
+    let changed = false;
+    g.edges.forEach(([u, v, w], idx) => {
+      const keep = edge[idx]; edge[idx] = 'cur';
+      if (dist[u] !== INF && dist[u] + w < dist[v]) {
+        const old = dist[v]; dist[v] = dist[u] + w; prev[v] = u; changed = true;
+        if (prevEdge[v] !== undefined && prevEdge[v] !== idx) edge[prevEdge[v]] = '';
+        prevEdge[v] = idx;
+        snap(`Pass ${pass}: ${u}→${v} (w=${w}): ${dist[u]} + ${w} = ${dist[v]} < ${fmt(old)}. Update.`);
+        edge[idx] = 'tree';
+      } else {
+        snap(`Pass ${pass}: ${u}→${v} (w=${w}): ${dist[u] === INF ? `dist[${u}] = ∞, skip` : `${dist[u]} + ${w} = ${dist[u] + w} ≥ ${fmt(dist[v])}, no change`}.`);
+        edge[idx] = keep === 'cur' ? '' : keep;
+      }
+    });
+    if (!changed) { snap(`Pass ${pass} changed nothing → stop early. Distances are final.`); break; }
+  }
+  let neg = false;
+  g.edges.forEach(([u, v, w]) => { if (dist[u] !== INF && dist[u] + w < dist[v]) neg = true; });
+  snap(neg ? 'One extra pass still improves a distance → a NEGATIVE CYCLE is reachable.' : 'Extra check pass: no edge can still relax → no negative cycle. Time O(nm).');
+  return steps;
+}
+
+function runSPFA(g) {
+  const adj = adjOf(g), ids = nodeIds(g), s = g.src, steps = [];
+  const dist = {}, prev = {}, inQ = {}, node = {}, edge = {}, prevEdge = {}; let checks = 0;
+  ids.forEach(id => { dist[id] = INF; prev[id] = '—'; }); dist[s] = 0;
+  const q = [s]; inQ[s] = true;
+  const snap = msg => steps.push({ msg, node: { ...node }, edge: { ...edge }, nlabel: Object.fromEntries(ids.map(i => [i, fmt(dist[i])])),
+    table: snapTable(['node', 'dist', 'prev'], ids, [i => fmt(dist[i]), i => prev[i]]), ds: `Queue: [${q.join(', ')}]   edge checks so far: ${checks}` });
+  snap(`Queue = [${s}]. Only vertices whose distance just dropped get re-examined.`);
+  while (q.length) {
+    const u = q.shift(); inQ[u] = false; node[u] = 'cur';
+    const msgs = [];
+    for (const { v, w, idx } of adj[u]) {
+      checks++;
+      if (dist[u] + w < dist[v]) {
+        dist[v] = dist[u] + w; prev[v] = u;
+        if (prevEdge[v] !== undefined) edge[prevEdge[v]] = ''; prevEdge[v] = idx; edge[idx] = 'tree';
+        msgs.push(`${v}: → ${dist[v]}${inQ[v] ? '' : ' (enqueue)'}`);
+        if (!inQ[v]) { q.push(v); inQ[v] = true; }
+      } else msgs.push(`${v}: no improvement`);
+    }
+    snap(`Pop ${u}, check its outgoing edges. ${msgs.join('; ') || 'no outgoing edges'}.`);
+    node[u] = 'done';
+  }
+  snap(`Queue empty. Same answer as Bellman–Ford with ${checks} edge checks. Worst case is still O(nm).`);
+  return steps;
+}
+
+function runKahnDag(g) {
+  const adj = adjOf(g), ids = nodeIds(g), s = g.src, steps = [];
+  const indeg = {}; ids.forEach(id => (indeg[id] = 0)); g.edges.forEach(e => indeg[e[1]]++);
+  const node = {}, edge = {}, order = []; const q = ids.filter(i => indeg[i] === 0);
+  const dist = {}, prev = {}; ids.forEach(id => { dist[id] = INF; prev[id] = '—'; });
+  let phase = 'topo';
+  const snap = msg => steps.push({ msg, node: { ...node }, edge: { ...edge },
+    nlabel: Object.fromEntries(ids.map(i => [i, phase === 'topo' ? 'in=' + indeg[i] : fmt(dist[i])])),
+    table: snapTable(['node', 'in-degree', 'dist', 'prev'], ids, [i => indeg[i], i => fmt(dist[i]), i => prev[i]]),
+    ds: phase === 'topo' ? `Queue: [${q.join(', ')}]   Order so far: [${order.join(', ')}]` : `Topological order: [${order.join(', ')}]` });
+  snap(`Count in-degrees. Every vertex with in-degree 0 goes in the queue: [${q.join(', ')}].`);
+  while (q.length) {
+    const u = q.shift(); order.push(u); node[u] = 'cur';
+    const ready = [];
+    for (const { v, idx } of adj[u]) { indeg[v]--; edge[idx] = 'cur'; if (indeg[v] === 0) { q.push(v); ready.push(v); } }
+    snap(`Pop ${u}, append to order. Decrease in-degree of its successors.${ready.length ? ' Now ready: ' + ready.join(', ') + '.' : ''}`);
+    adj[u].forEach(({ idx }) => (edge[idx] = '')); node[u] = 'done';
+  }
+  snap(order.length === ids.length ? `All ${ids.length} vertices processed → it is a DAG. Order: ${order.join(', ')}.` : `Only ${order.length} of ${ids.length} processed → the graph has a cycle.`);
+  phase = 'dp'; ids.forEach(i => (node[i] = '')); dist[s] = 0;
+  snap(`Phase 2: shortest paths from ${s}. dist[${s}] = 0. Process vertices in topological order and relax their outgoing edges once.`);
+  const prevEdge = {};
+  for (const u of order) {
+    node[u] = 'cur';
+    if (dist[u] === INF) { snap(`${u} is unreachable from ${s} (dist ∞). Skip.`); node[u] = 'done'; continue; }
+    const msgs = [];
+    for (const { v, w, idx } of adj[u]) {
+      if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; prev[v] = u; if (prevEdge[v] !== undefined) edge[prevEdge[v]] = ''; prevEdge[v] = idx; edge[idx] = 'tree'; msgs.push(`${v} → ${dist[v]}`); }
+      else msgs.push(`${v} stays ${fmt(dist[v])}`);
+    }
+    snap(`Process ${u} (dist ${dist[u]} is final, all its predecessors are done): ${msgs.join('; ') || 'no outgoing edges'}.`);
+    node[u] = 'done';
+  }
+  snap('One pass is enough: every predecessor is processed before the vertex. Works with negative weights. O(n + m).');
+  return steps;
+}
+
+function runPrim(g) {
+  const adj = adjOf(g), ids = nodeIds(g), s = g.src, steps = [];
+  const key = {}, par = {}, inT = {}, node = {}, edge = {}, parEdge = {}; let total = 0;
+  ids.forEach(id => { key[id] = INF; par[id] = '—'; }); key[s] = 0;
+  const snap = msg => steps.push({ msg, node: { ...node }, edge: { ...edge }, nlabel: Object.fromEntries(ids.map(i => [i, inT[i] ? '' : fmt(key[i])])),
+    table: snapTable(['node', 'key (cheapest link)', 'parent', 'in tree?'], ids, [i => fmt(key[i]), i => par[i], i => (inT[i] ? 'yes' : '')]), ds: `Tree weight so far: ${total}` });
+  snap(`Start the tree at ${s} (key 0). key[v] = cheapest edge from the tree to v.`);
+  for (let c = 0; c < ids.length; c++) {
+    let u = null; for (const i of ids) if (!inT[i] && (u === null || key[i] < key[u])) u = i;
+    if (u === null || key[u] === INF) break;
+    inT[u] = true; node[u] = 'cur';
+    if (par[u] !== '—') { edge[parEdge[u]] = 'tree'; total += key[u]; }
+    snap(par[u] === '—' ? `Add ${u} to the tree.` : `Smallest key outside the tree: ${u} (${key[u]}). Add edge ${par[u]}–${u}.`);
+    const upd = [];
+    for (const { v, w, idx } of adj[u]) if (!inT[v] && w < key[v]) {
+      if (parEdge[v] !== undefined) edge[parEdge[v]] = ''; key[v] = w; par[v] = u; parEdge[v] = idx; edge[idx] = 'cur'; upd.push(`${v}: ${w}`);
+    }
+    snap(upd.length ? `Update keys of ${u}'s neighbours outside the tree: ${upd.join(', ')}.` : `No neighbour key improves.`);
+    Object.keys(edge).forEach(k => { if (edge[k] === 'cur') edge[k] = 'cand'; });
+    node[u] = 'done';
+  }
+  Object.keys(edge).forEach(k => { if (edge[k] === 'cand') edge[k] = ''; });
+  snap(`MST complete: ${ids.length - 1} edges, total weight ${total}. Array version O(n²); binary heap O(m log n).`);
+  return steps;
+}
+
+function runKruskal(g) {
+  const ids = nodeIds(g), steps = [], node = {}, edge = {};
+  const parent = {}; ids.forEach(i => (parent[i] = i));
+  const find = x => { while (parent[x] !== x) x = parent[x]; return x; };
+  const sorted = g.edges.map((e, idx) => ({ u: e[0], v: e[1], w: e[2], idx })).sort((a, b) => a.w - b.w);
+  let taken = 0, total = 0;
+  const comps = () => { const m = {}; ids.forEach(i => { const r = find(i); (m[r] = m[r] || []).push(i); }); return Object.values(m).map(c => '{' + c.join(',') + '}').join(' '); };
+  const snap = msg => steps.push({ msg, node: { ...node }, edge: { ...edge }, nlabel: {},
+    table: snapTable(['node', 'set (root)'], ids, [i => find(i)]), ds: `Forest: ${comps()}   weight ${total}` });
+  snap(`Sort edges by weight: ${sorted.map(e => `${e.u}-${e.v}(${e.w})`).join(', ')}. Every vertex starts as its own tree.`);
+  for (const e of sorted) {
+    if (taken === ids.length - 1) break;
+    const a = find(e.u), b = find(e.v);
+    if (a !== b) { parent[b] = a; edge[e.idx] = 'tree'; taken++; total += e.w; snap(`Edge ${e.u}-${e.v} (${e.w}): different trees (find ${e.u}=${a}, find ${e.v}=${b}). ACCEPT, union them.`); }
+    else { edge[e.idx] = 'reject'; snap(`Edge ${e.u}-${e.v} (${e.w}): both already in tree ${a}. Adding it would make a cycle. REJECT.`); }
+  }
+  snap(`Have n−1 = ${ids.length - 1} edges. MST weight ${total}. Sorting dominates: O(m log m) = O(m log n).`);
+  return steps;
+}
+
+function runEdmondsKarp(g) {
+  const ids = nodeIds(g), s = g.src, t = g.sink, steps = [];
+  const cap = {}, flow = g.edges.map(() => 0);
+  const res = {}; ids.forEach(i => (res[i] = []));
+  g.edges.forEach(([u, v, c], idx) => { res[u].push({ v, idx, fwd: true }); res[v].push({ v: u, idx, fwd: false }); });
+  Object.values(res).forEach(l => l.sort((a, b) => idCmp(a.v, b.v)));
+  const resid = a => (a.fwd ? g.edges[a.idx][2] - flow[a.idx] : flow[a.idx]);
+  let total = 0; const node = {}, edge = {};
+  const snap = (msg, path) => steps.push({ msg, node: { ...node }, edge: { ...edge }, nlabel: {},
+    elabel: Object.fromEntries(g.edges.map((e, i) => [i, `${flow[i]}/${e[2]}`])),
+    table: { cols: ['edge', 'flow / cap', 'residual fwd', 'residual back'], rows: g.edges.map((e, i) => [`${e[0]}→${e[1]}`, `${flow[i]}/${e[2]}`, e[2] - flow[i], flow[i]]) },
+    ds: `Total flow: ${total}${path ? '   Path: ' + path : ''}` });
+  snap('All flows 0. Residual graph = original capacities. Edge labels show flow/capacity.');
+  for (let iter = 1; iter < 50; iter++) {
+    const par = {}; par[s] = null; const q = [s];
+    while (q.length && par[t] === undefined) { const u = q.shift(); for (const a of res[u]) if (par[a.v] === undefined && resid(a) > 0) { par[a.v] = { u, a }; q.push(a.v); } }
+    Object.keys(edge).forEach(k => (edge[k] = flow[k] === g.edges[k][2] ? 'reject' : flow[k] > 0 ? 'tree' : ''));
+    ids.forEach(i => (node[i] = ''));
+    if (par[t] === undefined) {
+      const reach = Object.keys(par); reach.forEach(i => (node[i] = 'front'));
+      snap(`BFS cannot reach ${t} in the residual graph. Stop. MAX FLOW = ${total}. Highlighted nodes are reachable from ${s}: they form the min cut side.`);
+      break;
+    }
+    const pathNodes = [t]; let b = INF, x = t; const arcs = [];
+    while (x !== s) { const { u, a } = par[x]; arcs.push(a); b = Math.min(b, resid(a)); x = u; pathNodes.push(x); }
+    pathNodes.reverse(); arcs.forEach(a => (edge[a.idx] = 'cur')); pathNodes.forEach(i => (node[i] = 'cur'));
+    const usesBack = arcs.some(a => !a.fwd);
+    snap(`Iteration ${iter}: BFS finds the shortest augmenting path ${pathNodes.join('→')}. Bottleneck = ${b}.${usesBack ? ' It uses a BACKWARD edge, which cancels earlier flow.' : ''}`, pathNodes.join('→'));
+    arcs.forEach(a => { flow[a.idx] += a.fwd ? b : -b; }); total += b;
+    snap(`Push ${b} along the path: forward edges +${b}, backward edges −${b}. Total flow = ${total}.`, pathNodes.join('→'));
+  }
+  return steps;
+}
+
+const GRAPH_ALGOS = {
+  bfs: { name: 'BFS', graph: 'bfs', run: runBFS },
+  dfs: { name: 'DFS', graph: 'bfs', run: runDFS },
+  dijkstra: { name: 'Dijkstra', graph: 'dijkstra', run: runDijkstra },
+  bellman: { name: 'Bellman–Ford', graph: 'neg', run: runBellmanFord },
+  spfa: { name: 'SPFA (queue Bellman–Ford)', graph: 'neg', run: runSPFA },
+  kahn: { name: "Kahn's topo sort + DAG shortest path", graph: 'dag', run: runKahnDag },
+  prim: { name: 'Prim (MST)', graph: 'mst', run: runPrim },
+  kruskal: { name: 'Kruskal (MST)', graph: 'mst', run: runKruskal },
+  ek: { name: 'Edmonds–Karp (max flow)', graph: 'flow', run: runEdmondsKarp },
+};
+
+if (typeof module !== 'undefined') module.exports = { dpLCS, dpLCSubstring, dpEdit, dpKnap, dpCoin, dpTargetSum, dpLIS, dpRob, dpKadane, dpClimbNo11, dpLPS, dpTriangulation, dpStock2, countInversions, bruteInversions, floydWarshall, GRAPHS, GRAPH_ALGOS };
+</script>
+<script>
+/* ===== UI: routing, labs, quiz ===== */
+(function () {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('algo2:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('algo2:' + k, JSON.stringify(v)); } catch (e) { } }
+  };
+
+  /* ---------- theme ---------- */
+  $('#themeBtn').addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+  });
+
+  /* ---------- countdown ---------- */
+  (function () {
+    const test = new Date(2026, 11, 1, 10, 0, 0), now = new Date();
+    const days = Math.ceil((new Date(2026, 11, 1) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    $('#cd').textContent = now > test ? 'Test day passed' : days <= 0 ? 'Test is today' : days === 1 ? '1 day to go' : days + ' days to go';
+  })();
+
+  /* ---------- routing ---------- */
+  const views = $$('[data-view]').map(v => v.dataset.view);
+  const done = new Set(store.get('done', []));
+  function paintNav(cur) {
+    $$('nav.side a').forEach(a => {
+      a.classList.toggle('on', a.dataset.v === cur);
+      let t = a.querySelector('.tick');
+      if (done.has(a.dataset.v)) { if (!t) { t = document.createElement('span'); t.className = 'tick'; t.textContent = '✓'; a.appendChild(t); } }
+      else if (t) t.remove();
+    });
+    $$('.markdone').forEach(b => { const v = b.closest('[data-view]').dataset.view; b.textContent = done.has(v) ? '✓ Studied (click to undo)' : 'Mark as studied'; });
+  }
+  const inited = {};
+  function show() {
+    const h = location.hash.slice(1); const cur = views.includes(h) ? h : 'start';
+    $$('[data-view]').forEach(v => (v.hidden = v.dataset.view !== cur));
+    paintNav(cur);
+    if (cur === 'graph-lab' && !inited.g) { inited.g = 1; gInit(); }
+    if (cur === 'dp-lab' && !inited.dp) { inited.dp = 1; dpInit(); }
+    if (cur === 'quiz' && !inited.q) { inited.q = 1; qInit(); }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+  $$('.markdone').forEach(b => b.addEventListener('click', () => {
+    const v = b.closest('[data-view]').dataset.view; done.has(v) ? done.delete(v) : done.add(v); store.set('done', [...done]); paintNav(v);
+  }));
+  document.addEventListener('click', e => {
+    const j = e.target.closest('[data-jump]'); if (j) { const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    const l = e.target.closest('[data-lab]'); if (l) { pendingDP = l.dataset.lab; if (inited.dp) { $('#dpProb').value = pendingDP; dpSetInputs(); dpBuild(); } }
+    const g = e.target.closest('[data-glab]'); if (g) { pendingG = g.dataset.glab; if (inited.g) { $('#gAlgo').value = pendingG; gLoad(); } }
+  });
+  let pendingDP = null, pendingG = null;
+
+  /* ---------- inversion widget ---------- */
+  function invRun() {
+    const a = $('#invIn').value.split(/[\s,]+/).filter(Boolean).map(Number);
+    if (!a.length || a.some(isNaN)) { $('#invOut').innerHTML = '<p class="note">Enter numbers separated by commas.</p>'; return; }
+    if (a.length > 16) { $('#invOut').innerHTML = '<p class="note">Use 16 numbers or fewer so the trace stays readable.</p>'; return; }
+    const r = countInversions(a), n = a.length, pairs = n * (n - 1) / 2;
+    let h = '<div class="trace">';
+    r.log.forEach(s => { h += `${'&nbsp;'.repeat(s.depth * 3)}merge [${s.left}] + [${s.right}] → [${s.merged}]  <b>+${s.cross}</b>${s.notes.length ? ' <span class="c">(' + esc(s.notes.join(', ')) + ')</span>' : ''}<br>`; });
+    h += `</div><p class="ans-line">Inversions = ${r.total}. Non-inversions = ${pairs} − ${r.total} = ${pairs - r.total}. (Brute-force check: ${bruteInversions(a)}.)</p>`;
+    $('#invOut').innerHTML = h;
+  }
+  $('#invGo').addEventListener('click', invRun); $('#invIn').addEventListener('keydown', e => { if (e.key === 'Enter') invRun(); }); invRun();
+
+  /* ---------- Floyd–Warshall tables ---------- */
+  (function () {
+    const snaps = floydWarshall(4, [[0, 2, -2], [1, 0, 4], [1, 2, 3], [2, 3, 2], [3, 1, -1]]);
+    $('#fwOut').innerHTML = snaps.map(s => {
+      let t = `<div class="card"><h4>${s.k === null ? 'Start (edges only)' : 'After k = ' + (s.k + 1)}</h4><table class="t fw"><tr><th></th>${[1, 2, 3, 4].map(j => `<th class="num">${j}</th>`).join('')}</tr>`;
+      s.D.forEach((row, i) => { t += `<tr><th>${i + 1}</th>${row.map((v, j) => `<td class="num${s.changed.has(i + ',' + j) ? ' ch' : ''}">${fmt(v)}</td>`).join('')}</tr>`; });
+      return t + '</table></div>';
+    }).join('');
+  })();
+
+  /* ---------- DP lab ---------- */
+  const DP = {
+    lcs: { inputs: [['s', 'ABCBDAB'], ['t', 'BDCABA']], rec: 'match: dp[i-1][j-1]+1, else max(up, left)', run: v => dpLCS(v.s, v.t) },
+    substr: { inputs: [['s', 'AxBxxC'], ['t', 'AxByBxxC']], rec: 'match: diagonal+1, else 0; answer = max of table', run: v => dpLCSubstring(v.s, v.t) },
+    edit: { inputs: [['s', 'horse'], ['t', 'ros']], rec: 'match: diagonal, else 1 + min(insert ←, delete ↑, replace ↖)', run: v => dpEdit(v.s, v.t) },
+    lis: { inputs: [['nums', '10,9,2,5,3,7,101,18']], rec: 'dp[i] = 1 + max dp[j] over j<i with nums[j]<nums[i]', run: v => dpLIS(nums(v.nums)) },
+    climb: { inputs: [['n', '6', 'number']], rec: 'dp[i][1] = dp[i-1][2]; dp[i][2] = dp[i-2][1] + dp[i-2][2]', run: v => dpClimbNo11(clamp(+v.n, 2, 20)) },
+    rob: { inputs: [['nums', '2,7,9,3,1']], rec: 'dp[i] = max(dp[i-1], dp[i-2] + nums[i])', run: v => dpRob(nums(v.nums)) },
+    kadane: { inputs: [['nums', '-2,1,-3,4,-1,2,1,-5,4']], rec: 'dp[i] = max(nums[i], dp[i-1] + nums[i]); answer max(dp)', run: v => dpKadane(nums(v.nums)) },
+    knap: { inputs: [['weights', '2,3,4'], ['values', '6,5,4'], ['W', '6', 'number']], rec: 'dp[i][j] = max(dp[i-1][j], dp[i-1][j-w] + v)', run: v => { const w = nums(v.weights), val = nums(v.values); if (w.length !== val.length) return { error: 'Weights and values need the same count.' }; return dpKnap(w, val, clamp(+v.W, 1, 30)); } },
+    target: { inputs: [['nums', '1,1,1,1,1'], ['target', '3', 'number']], rec: 'p = (sum+target)/2; dp[i][j] = dp[i-1][j] + dp[i-1][j-x]', run: v => dpTargetSum(nums(v.nums), +v.target) },
+    coin: { inputs: [['coins', '1,2,5'], ['amount', '11', 'number']], rec: 'dp[i][j] = min(dp[i-1][j], dp[i][j-c] + 1)', run: v => dpCoin(nums(v.coins), clamp(+v.amount, 1, 30)) },
+    lps: { inputs: [['s', 'bbbab']], rec: 'ends equal: dp[i+1][j-1]+2, else max(dp[i+1][j], dp[i][j-1])', run: v => dpLPS(v.s) },
+    tri: { inputs: [['values', '3,7,4,5']], rec: 'dp[i][j] = min over k of dp[i][k] + dp[k][j] + v[i]·v[k]·v[j]', run: v => { const a = nums(v.values); return a.length < 3 ? { error: 'Need at least 3 vertices.' } : dpTriangulation(a); } },
+    stock: { inputs: [['prices', '7,1,5,3,6,4']], rec: 'not hold = max(rest, sell); hold = max(keep, buy)', run: v => dpStock2(nums(v.prices)) },
+  };
+  function nums(s) { return String(s).split(/[\s,]+/).filter(Boolean).map(Number).filter(x => !isNaN(x)).slice(0, 14); }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, isNaN(x) ? a : Math.round(x))); }
+  let dpRes = null, dpStep = 0;
+  function dpSetInputs() {
+    const p = DP[$('#dpProb').value];
+    $('#dpInputs').innerHTML = p.inputs.map(([k, d, ty]) => `<label for="dpIn-${k}">${k}<input id="dpIn-${k}" type="${ty || 'text'}" value="${esc(d)}"></label>`).join('');
+    $('#dpRec').textContent = 'Recurrence: ' + p.rec;
+    $$('#dpInputs input').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') dpBuild(); }));
+  }
+  function dpBuild() {
+    const p = DP[$('#dpProb').value], vals = {};
+    p.inputs.forEach(([k]) => { let v = $('#dpIn-' + k).value; if (k === 's' || k === 't') v = v.slice(0, 12); vals[k] = v; });
+    let r; try { r = p.run(vals); } catch (e) { r = { error: 'Could not read that input.' }; }
+    if (!r.error && (!r.T || !r.order.length)) r = { error: 'Enter at least one value.' };
+    dpRes = r; dpStep = 0; dpRender();
+  }
+  function dpRender() {
+    const r = dpRes;
+    if (r.error) { $('#dpTable').innerHTML = ''; $('#dpMsg').textContent = r.error; $('#dpAns').textContent = ''; $('#dpCount').textContent = ''; return; }
+    const filled = new Set(r.order.slice(0, dpStep).map(([i, j]) => i + ',' + j));
+    const cur = dpStep > 0 ? r.order[dpStep - 1] : null, curK = cur ? cur.join(',') : '';
+    const deps = new Set(cur ? (r.deps[curK] || []).map(x => x.join(',')) : []);
+    const finished = dpStep === r.order.length;
+    const path = new Set(finished ? (r.path || []).map(x => x.join(',')) : []);
+    let h = '<table class="dp"><tr><th></th>' + r.cols.map(c => `<th>${esc(c)}</th>`).join('') + '</tr>';
+    r.T.forEach((row, i) => {
+      h += `<tr><th>${esc(r.rows[i])}</th>`;
+      row.forEach((v, j) => {
+        const k = i + ',' + j; const cls = [];
+        if (r.blank && r.blank.has(k)) cls.push('blank');
+        else if (r.given && r.given.has(k)) cls.push('given');
+        else if (filled.has(k)) cls.push('filled');
+        if (k === curK) cls.push('cur'); else if (deps.has(k)) cls.push('dep');
+        if (path.has(k)) cls.push('path');
+        h += `<td class="${cls.join(' ')}">${(r.blank && r.blank.has(k)) ? '' : esc(fmt(v))}</td>`;
+      });
+      h += '</tr>';
+    });
+    $('#dpTable').innerHTML = h + '</table>';
+    $('#dpMsg').textContent = cur ? `Cell [${cur[0]}][${cur[1]}]: ${r.ex[curK] || ''}` : (r.note ? r.note + ' ' : '') + 'Press Next to fill the first cell.';
+    $('#dpAns').textContent = finished ? r.answer : '';
+    $('#dpCount').textContent = `cell ${dpStep} / ${r.order.length}`;
+    $('#dpPrev').disabled = $('#dpFirst').disabled = dpStep === 0; $('#dpNext').disabled = $('#dpAll').disabled = finished;
+  }
+  function dpInit() {
+    $('#dpProb').addEventListener('change', () => { dpSetInputs(); dpBuild(); });
+    $('#dpBuild').addEventListener('click', dpBuild);
+    $('#dpNext').addEventListener('click', () => { if (dpRes && !dpRes.error && dpStep < dpRes.order.length) { dpStep++; dpRender(); } });
+    $('#dpPrev').addEventListener('click', () => { if (dpStep > 0) { dpStep--; dpRender(); } });
+    $('#dpFirst').addEventListener('click', () => { dpStep = 0; dpRender(); });
+    $('#dpAll').addEventListener('click', () => { if (dpRes && !dpRes.error) { dpStep = dpRes.order.length; dpRender(); } });
+    document.addEventListener('keydown', e => {
+      if (e.target.matches('input,select,textarea')) return;
+      const lab = $('[data-view="dp-lab"]'), glab = $('[data-view="graph-lab"]');
+      if (!lab.hidden) { if (e.key === 'ArrowRight') $('#dpNext').click(); if (e.key === 'ArrowLeft') $('#dpPrev').click(); }
+      if (!glab.hidden) { if (e.key === 'ArrowRight') $('#gNext').click(); if (e.key === 'ArrowLeft') $('#gPrev').click(); }
+    });
+    if (pendingDP) $('#dpProb').value = pendingDP;
+    dpSetInputs(); dpBuild();
+  }
+
+  /* ---------- Graph lab ---------- */
+  const ABOUT = {
+    bfs: 'Undirected slide graph, start at 1. FIFO queue; neighbours visited in increasing order. Labels under nodes = level.',
+    dfs: 'Same graph, start at 1. Recursion goes deep first; labels = discover/finish time.',
+    dijkstra: 'Directed, non-negative weights, source A. Labels = current dist. Lazy deletion: stale queue entries are skipped.',
+    bellman: 'Slide example with a negative edge B→A (−2). Source S. Every pass scans all 6 edges in the fixed order.',
+    spfa: 'Same graph. Queue-based Bellman–Ford: only re-check vertices whose distance just dropped.',
+    kahn: 'Weighted DAG with a negative edge 4→5. Phase 1 builds the topological order (labels = in-degree); phase 2 does the one-pass shortest path from 0.',
+    prim: 'The 7-vertex slide graph, start at 1. Labels = key (cheapest link to the tree). Dashed blue = current best link for each outside vertex.',
+    kruskal: 'Same graph. Edges sorted by weight; union–find decides accept or reject.',
+    ek: 'Edge labels show flow/capacity. Each iteration: BFS on the residual graph (backward edges included) finds the shortest s→t path.',
+  };
+  let gSteps = [], gStep = 0, gGraph = null;
+  function gLoad() {
+    const a = GRAPH_ALGOS[$('#gAlgo').value]; gGraph = GRAPHS[a.graph]; gSteps = a.run(gGraph); gStep = 0;
+    $('#gAbout').textContent = ABOUT[$('#gAlgo').value]; gRender();
+  }
+  function gRender() {
+    const st = gSteps[gStep], g = gGraph, R = 17;
+    const pos = Object.fromEntries(g.nodes.map(n => [n[0], [n[1], n[2]]]));
+    const has = new Set(g.edges.map(e => e[0] + '>' + e[1]));
+    let h = '<defs>' + ['', 'tree', 'cur', 'reject', 'cand'].map(c => `<marker id="ah-${c || 'base'}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="ah ${c}" d="M0,0 L10,5 L0,10 z"/></marker>`).join('') + '</defs>';
+    let labels = '';
+    g.edges.forEach((e, idx) => {
+      const [x1, y1] = pos[e[0]], [x2, y2] = pos[e[1]]; const cls = st.edge[idx] || '';
+      const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, px = -uy, py = ux;
+      const bend = g.directed && has.has(e[1] + '>' + e[0]) ? 16 : 0;
+      const sx = x1 + ux * R + px * bend * 0.5, sy = y1 + uy * R + py * bend * 0.5;
+      const ex = x2 - ux * (R + (g.directed ? 3 : 0)) + px * bend * 0.5, ey = y2 - uy * (R + (g.directed ? 3 : 0)) + py * bend * 0.5;
+      const cx = (x1 + x2) / 2 + px * bend, cy = (y1 + y2) / 2 + py * bend;
+      h += `<path class="e ${cls}" d="M${sx.toFixed(1)},${sy.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}"${g.directed ? ` marker-end="url(#ah-${cls || 'base'})"` : ''}/>`;
+      const lab = st.elabel ? st.elabel[idx] : (g.weighted ? e[2] : '');
+      if (lab !== '' && lab !== undefined) {
+        const off = bend ? bend * 0.9 : 10;
+        labels += `<text class="wl" x="${((x1 + x2) / 2 + px * off).toFixed(1)}" y="${((y1 + y2) / 2 + py * off + 4).toFixed(1)}" text-anchor="middle">${esc(lab)}</text>`;
+      }
+    });
+    h += labels;
+    g.nodes.forEach(([id, x, y]) => {
+      h += `<g class="n ${st.node[id] || ''}"><circle cx="${x}" cy="${y}" r="${R}"/><text x="${x}" y="${y}">${esc(id)}</text></g>`;
+      const nl = st.nlabel[id]; if (nl) h += `<text class="nl" x="${x}" y="${y < 150 ? y - R - 7 : y + R + 15}">${esc(nl)}</text>`;
+    });
+    $('#gSvg').innerHTML = h;
+    $('#gMsg').textContent = st.msg; $('#gDs').textContent = st.ds || '';
+    $('#gTable').innerHTML = `<table class="t"><tr>${st.table.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${st.table.rows.map(r => `<tr>${r.map((c, i) => `<td class="${i ? 'num' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+    $('#gCount').textContent = `step ${gStep + 1} / ${gSteps.length}`;
+    $('#gPrev').disabled = $('#gFirst').disabled = gStep === 0; $('#gNext').disabled = $('#gAll').disabled = gStep === gSteps.length - 1;
+  }
+  function gInit() {
+    $('#gAlgo').innerHTML = Object.entries(GRAPH_ALGOS).map(([k, a]) => `<option value="${k}">${esc(a.name)}</option>`).join('');
+    if (pendingG) $('#gAlgo').value = pendingG;
+    $('#gAlgo').addEventListener('change', gLoad);
+    $('#gNext').addEventListener('click', () => { if (gStep < gSteps.length - 1) { gStep++; gRender(); } });
+    $('#gPrev').addEventListener('click', () => { if (gStep > 0) { gStep--; gRender(); } });
+    $('#gFirst').addEventListener('click', () => { gStep = 0; gRender(); });
+    $('#gAll').addEventListener('click', () => { gStep = gSteps.length - 1; gRender(); });
+    if (!inited.dp) document.addEventListener('keydown', e => {
+      if (e.target.matches('input,select,textarea') || inited.dp) return;
+      if (!$('[data-view="graph-lab"]').hidden) { if (e.key === 'ArrowRight') $('#gNext').click(); if (e.key === 'ArrowLeft') $('#gPrev').click(); }
+    });
+    gLoad();
+  }
+
+  /* ---------- Quiz ---------- */
+  const TF = ['True', 'False'];
+  const Q = [
+    // foundations
+    { t: 'Foundations', q: 'Solve T(n) = 2T(n/2) + O(n).', o: ['O(n)', 'O(n log n)', 'O(n²)', 'O(log n)'], a: 1, w: 'a = 2, b = 2, n^(log₂2) = n = f(n): balanced case → n log n. Merge sort, inversions, closest pair.' },
+    { t: 'Foundations', q: 'Solve T(n) = 3T(n/2) + O(n) (Karatsuba).', o: ['O(n log n)', 'O(n^1.585)', 'O(n²)', 'O(n^1.5)'], a: 1, w: 'n^(log₂3) ≈ n^1.585 dominates f(n) = n.' },
+    { t: 'Foundations', q: 'Solve T(n) = 7T(n/2) + O(n²) (Strassen).', o: ['O(n²)', 'O(n² log n)', 'O(n^2.81)', 'O(n³)'], a: 2, w: 'n^(log₂7) ≈ n^2.81 beats n².' },
+    { t: 'Foundations', q: 'Solve T(n) = T(n/2) + O(n) (QuickSelect, expected).', o: ['O(log n)', 'O(n)', 'O(n log n)', 'O(n²)'], a: 1, w: 'n + n/2 + n/4 + … = 2n → O(n). Root dominates.' },
+    { t: 'Foundations', q: 'Quicksort runs in O(n log n) time in the worst case.', o: TF, a: 1, w: 'Worst case O(n²), e.g. always picking the min or max as pivot.' },
+    { t: 'Foundations', q: 'If f(n) = O(n²), then f(n) = O(n³).', o: TF, a: 0, w: 'Big-O is an upper bound; anything ≤ n² is also ≤ n³.' },
+    { t: 'Foundations', q: 'Which grows fastest?', o: ['2ⁿ', 'n¹⁰', 'n!', 'n² log n'], a: 2, w: 'n! > 2ⁿ > any polynomial.' },
+    { t: 'Foundations', q: 'Given an array of n items sorted by merge sort, each item is compared with O(log n) other items.', o: TF, a: 1, w: 'Revision slide. In the final merge, one item can be compared with O(n) items from the other half.' },
+    { t: 'Foundations', q: 'Cost of extract-min on a binary heap with n items?', o: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'], a: 1, w: 'Swap last to root, sift down the height: O(log n).' },
+    { t: 'Foundations', q: '3-way partition (Dutch flag). In the branch arr[cur] > pivot, after swap(arr[cur], arr[high]), what are the missing lines? Line 1 = that branch, Line 2 = the arr[cur] == pivot branch.', o: ['Line1: high--; cur++;  Line2: cur++;', 'Line1: high--; cur++;  Line2: cur--;', 'Line1: high--;  Line2: cur++;', 'Line1: high--;  Line2: cur--;'], a: 2, w: 'Revision MCQ. The value swapped in from high is unexamined, so cur stays. Equal elements just advance cur.' },
+    // D&C
+    { t: 'D&C', q: 'A non-inversion is a pair (i, j), i < j, with nums[i] ≤ nums[j]. How many non-inversions in [2,4,3,5,1]?', o: ['4', '5', '7', '6'], a: 1, w: 'Revision MCQ. (2,4), (2,3), (2,5), (4,5), (3,5) = 5. Or 10 pairs − 5 inversions.' },
+    { t: 'D&C', q: 'How many inversions does [5,4,3,2,1] have?', o: ['4', '5', '10', '25'], a: 2, w: 'Every pair is inverted: 4+3+2+1 = 10 = n(n−1)/2.' },
+    { t: 'D&C', q: 'Which is NOT a valid way to improve the time complexity of a divide-and-conquer solution?', o: ['Preprocessing', 'Reducing the number of subproblems', 'Debugging to resolve bugs', 'Pruning'], a: 2, w: 'Revision MCQ. Debugging fixes correctness, not complexity.' },
+    { t: 'D&C', q: 'During merge-and-count, L[i] > R[j]. How many inversions does R[j] add?', o: ['1', 'the number of items left in L (from i to the end)', 'j', 'the number of items left in R'], a: 1, w: 'L is sorted, so R[j] is smaller than L[i] and everything after it.' },
+    { t: 'D&C', q: 'In closest pair, each point in the 2δ strip (sorted by y) needs to be compared with at most how many following points?', o: ['3', '7', 'log n', 'n'], a: 1, w: 'The 2δ×δ box splits into 8 squares of side δ/2, at most one point each.' },
+    { t: 'D&C', q: 'Karatsuba multiplies two n-digit numbers using how many half-size multiplications?', o: ['2', '3', '4', '7'], a: 1, w: 'AC, BD and (A+B)(C+D). Middle term AD+BC = (A+B)(C+D) − AC − BD.' },
+    { t: 'D&C', q: 'Strassen multiplies two n×n matrices using how many n/2 block products?', o: ['4', '6', '7', '8'], a: 2, w: '7 instead of 8 → O(n^log₂7) ≈ O(n^2.81).' },
+    { t: 'D&C', q: 'QuickSelect with random partitioning has the same average time complexity as QuickSort.', o: TF, a: 1, w: 'QuickSelect recurses into one side: O(n) average. QuickSort: O(n log n). (The revision slide has these two numbers swapped; the answer False is right.)' },
+    { t: 'D&C', q: 'Finding the k-th smallest of n numbers with a max-heap holding the k smallest costs:', o: ['O(n)', 'O(n log k)', 'O(k log n)', 'O(n log n)'], a: 1, w: 'n insertions/replacements on a heap of size k.' },
+    { t: 'D&C', q: 'How many trominoes tile an 8×8 defective chessboard?', o: ['16', '21', '22', '64'], a: 1, w: '(n² − 1)/3 = 63/3 = 21.' },
+    { t: 'D&C', q: 'Worst-case time of QuickSelect with random pivots?', o: ['O(n)', 'O(n log n)', 'O(n²)', 'O(log n)'], a: 2, w: 'Unlucky pivots each time. Median-of-medians fixes it to O(n).' },
+    { t: 'D&C', q: 'Maximum subarray by divide and conquer runs in O(n), the same as DP.', o: TF, a: 1, w: 'D&C is T(n) = 2T(n/2) + O(n) = O(n log n). Kadane DP is O(n).' },
+    // DP
+    { t: 'DP', q: 'Which is NOT one of the two DP hallmarks from the lecture?', o: ['Optimal substructure', 'Overlapping subproblems', 'Greedy choice property', 'Both A and B are hallmarks'], a: 2, w: 'Greedy choice belongs to greedy algorithms.' },
+    { t: 'DP', q: 'The longest simple path problem in a general graph has optimal substructure.', o: TF, a: 1, w: 'Lecture counterexample: sub-paths of a longest path need not be longest, because vertices cannot repeat.' },
+    { t: 'DP', q: 'Climbing stairs where two 1-steps in a row are banned: why does dp[i] = dp[i−1] + dp[i−2] fail?', o: ['No overlapping subproblems', 'The next choice depends on the previous move, breaking the Markov property', 'It needs a 2D grid', 'It has no base case'], a: 1, w: 'Add the last jump to the state: dp[i][1], dp[i][2].' },
+    { t: 'DP', q: 'Edit distance between "horse" and "ros"?', o: ['2', '3', '4', '5'], a: 1, w: 'Replace h→r, delete r, delete e.' },
+    { t: 'DP', q: 'LCS: if s[i] ≠ t[j], dp[i][j] = ?', o: ['dp[i−1][j−1]', 'dp[i−1][j−1] + 1', 'max(dp[i−1][j], dp[i][j−1])', '0'], a: 2, w: 'Drop one of the two last characters. (0 is the longest common substring rule.)' },
+    { t: 'DP', q: 'Longest common substring: if s[i] ≠ t[j], dp[i][j] = ?', o: ['max(dp[i−1][j], dp[i][j−1])', '0', 'dp[i−1][j−1]', '1'], a: 1, w: 'Substring = contiguous. A mismatch breaks the run. Answer = max over the table.' },
+    { t: 'DP', q: 'Time complexity of the standard LIS DP?', o: ['O(n)', 'O(n log n)', 'O(n²)', 'O(2ⁿ)'], a: 2, w: 'n subproblems × O(n) scan of earlier j. (A binary-search variant gives n log n, not covered.)' },
+    { t: 'DP', q: 'Max subarray DP: dp[i] is defined as', o: ['the best sum in nums[0..i]', 'the best sum of a subarray ending exactly at i', 'the sum of nums[0..i]', 'the best sum starting at i'], a: 1, w: 'Must include nums[i]. The final answer is max(dp), not dp[n−1].' },
+    { t: 'DP', q: 'Which greedy rule solves 0/1 knapsack optimally?', o: ['Max value first', 'Min weight first', 'Max value/weight ratio first', 'None of the above'], a: 3, w: 'Lecture MCQ. Ratio greedy only works for fractional knapsack.' },
+    { t: 'DP', q: '1D 0/1 knapsack loops j from W down to w[i]. Looping upward would instead solve:', o: ['Fractional knapsack', 'Unbounded knapsack (items reusable)', 'Target sum', 'Nothing; it is equivalent'], a: 1, w: 'Upward, dp[j − w] may already include item i, so it can be taken again.' },
+    { t: 'DP', q: 'Coin change, coins [1,2,5], amount 11: fewest coins?', o: ['2', '3', '4', '11'], a: 1, w: '5 + 5 + 1.' },
+    { t: 'DP', q: 'Target sum [1,1,1,1,1], target 3. After the reformulation p = (sum + target)/2, p =', o: ['3', '4', '5', '8'], a: 1, w: '(5 + 3)/2 = 4. Count subsets summing to 4: C(5,4) = 5 ways.' },
+    { t: 'DP', q: 'Coin change recurrence uses dp[i][j − c] + 1 (same row i), not dp[i − 1][j − c] + 1, because', o: ['it is faster', 'each coin can be used unlimited times', 'coins are sorted', 'it avoids negative indices'], a: 1, w: 'Staying in row i allows coin i again.' },
+    { t: 'DP', q: 'Weighted interval scheduling: total time with sorting and binary search for p[j]?', o: ['O(n)', 'O(n log n)', 'O(n²)', 'O(2ⁿ)'], a: 1, w: 'Sort O(n log n), then n binary searches.' },
+    { t: 'DP', q: 'Longest palindromic subsequence dp[i][j]: correct fill order?', o: ['i increasing, j increasing', 'i decreasing, j increasing', 'i increasing, j decreasing', 'any order'], a: 1, w: 'dp[i][j] reads row i+1, so rows from the bottom; within a row, j−1 before j.' },
+    { t: 'DP', q: 'Time complexity of minimum score polygon triangulation DP?', o: ['O(n)', 'O(n²)', 'O(n³)', 'O(2ⁿ)'], a: 2, w: 'O(n²) intervals × O(n) choices of apex k.' },
+    { t: 'DP', q: 'Best time to buy and sell stock II, prices [7,1,5,3,6,4]: max profit?', o: ['5', '6', '7', '8'], a: 2, w: 'Buy 1 sell 5 (+4), buy 3 sell 6 (+3).' },
+    { t: 'DP', q: 'TSP with bitmask DP runs in', o: ['O(n!)', 'O(2ⁿ)', 'O(n²·2ⁿ)', 'O(n³)'], a: 2, w: 'n·2ⁿ states (city, set), O(n) transition each.' },
+    { t: 'DP', q: 'Which expression removes element j from bitmask S?', o: ['S | (1<<j)', 'S & ~(1<<j)', 'S ^ (1<<n)', 'S >> j'], a: 1, w: 'AND with a mask that has 0 only at bit j.' },
+    { t: 'DP', q: 'DP time complexity = (number of subproblems) × (time per transition).', o: TF, a: 0, w: 'The "T" step of SRTBOT.' },
+    // Graphs 1
+    { t: 'Graphs', q: 'DFS on a graph with n nodes and m edges (adjacency list) takes:', o: ['O(m)', 'O(n)', 'O(m + n)', 'O(m log n)'], a: 2, w: 'Revision MCQ. Each vertex and edge handled once.' },
+    { t: 'Graphs', q: 'Which algorithm is O(n²) on a fully connected graph with n nodes?', o: ['Bellman–Ford', "Prim's with a binary heap", 'Dijkstra with a binary heap', 'BFS'], a: 3, w: 'Revision MCQ. m = Θ(n²): BFS O(n+m) = O(n²). Bellman–Ford O(nm) = O(n³). Heap Prim/Dijkstra O(m log n) = O(n² log n).' },
+    { t: 'Graphs', q: 'BFS finds shortest paths in a weighted graph with positive weights.', o: TF, a: 1, w: 'BFS minimizes the number of edges, not total weight. Use Dijkstra.' },
+    { t: 'Graphs', q: 'Dijkstra works correctly with negative edge weights as long as there is no negative cycle.', o: TF, a: 1, w: 'A finalized vertex could later be improved via a negative edge. Use Bellman–Ford.' },
+    { t: 'Graphs', q: 'Adding a large constant to every edge weight makes Dijkstra correct on graphs with negative edges.', o: TF, a: 1, w: 'Paths with more edges get penalized more, so shortest paths can change. Johnson uses h(u) − h(v) instead.' },
+    { t: 'Graphs', q: 'Bellman–Ford on n vertices needs how many relaxation passes (without the cycle check)?', o: ['n', 'n − 1', 'm', 'log n'], a: 1, w: 'A shortest simple path has at most n − 1 edges.' },
+    { t: 'Graphs', q: 'How does Bellman–Ford detect a negative cycle?', o: ['A distance becomes negative', 'One extra pass after n − 1 still relaxes some edge', 'The queue becomes empty', 'It cannot'], a: 1, w: 'Without negative cycles, everything is settled after n − 1 passes.' },
+    { t: 'Graphs', q: 'In Floyd–Warshall, which loop must be outermost?', o: ['i', 'j', 'k (the intermediate vertex)', 'any'], a: 2, w: 'Round k allows vertex k as an intermediate; all pairs must be updated before allowing k+1.' },
+    { t: 'Graphs', q: 'Johnson\'s algorithm reweights each edge as', o: ['w + c', 'w · c', 'w + h(u) − h(v)', '|w|'], a: 2, w: 'h from Bellman–Ford from an added vertex. Every a→b path shifts by h(a) − h(b).' },
+    { t: 'Graphs', q: 'Edges 0→1, 0→2, 1→3, 2→3. Which is a valid topological order?', o: ['[0,1,3,2]', '[0,2,1,3]', '[1,0,2,3]', '[0,2,3,1]'], a: 1, w: 'Slide quick check. 3 must come after both 1 and 2; 0 first.' },
+    { t: 'Graphs', q: "Kahn's algorithm processes only 6 of 8 vertices. This means:", o: ['The graph is disconnected', 'The graph has a directed cycle', 'Two vertices are isolated', 'The order is not unique'], a: 1, w: 'Vertices on a cycle never reach in-degree 0.' },
+    { t: 'Graphs', q: 'Shortest paths in a DAG via topological order work even with negative edge weights.', o: TF, a: 0, w: 'No cycles, so one pass in topological order finalizes every vertex. O(n + m).' },
+    { t: 'Graphs', q: 'For longest path in a DAG with unit edges, processing u with edge u→v does:', o: ['dp[u] = max(dp[u], dp[v] + 1)', 'dp[v] = max(dp[v], dp[u] + 1)', 'dp[v] = dp[u]', 'dp[v] = min(dp[v], dp[u] + 1)'], a: 1, w: 'Extend the best path ending at u by one edge.' },
+    { t: 'Graphs', q: 'A* and Dijkstra\'s algorithm could produce the same shortest path in a graph.', o: TF, a: 0, w: 'Revision T/F. With an admissible, consistent heuristic A* is optimal too (h = 0 is exactly Dijkstra).' },
+    { t: 'Graphs', q: 'Branch and bound, maximizing, best feasible = 11. Node P: value 6, upper bound 10. Node Q: value 2, upper bound 14. Which can be pruned?', o: ['P only', 'Q only', 'Both', 'Neither'], a: 0, w: 'Slide quick check. Prune when UB ≤ best. Q\'s current value is irrelevant.' },
+    { t: 'Graphs', q: 'In branch and bound for a maximization problem, a node is safely pruned when', o: ['its current value < best', 'its upper bound ≤ best', 'its lower bound ≥ best', 'it is deep in the tree'], a: 1, w: 'Only an optimistic bound justifies pruning.' },
+    { t: 'Graphs', q: 'SPFA (queue Bellman–Ford) has a better worst-case time than Bellman–Ford.', o: TF, a: 1, w: 'Both are O(nm) worst case. SPFA is often faster in practice.' },
+    { t: 'Graphs', q: 'Iterative deepening DFS combines', o: ["DFS's low memory with BFS's shallowest-first guarantee", "BFS's memory with DFS's speed", 'Dijkstra with DFS', 'two BFS searches'], a: 0, w: 'Depth-limited DFS with limits 0, 1, 2, …' },
+    // Graphs 2
+    { t: 'Graphs', q: 'An undirected connected graph with n nodes and n edges must contain a cycle.', o: TF, a: 0, w: 'Revision T/F. A tree has n − 1 edges; one more edge always creates a cycle.' },
+    { t: 'Graphs', q: 'For a connected weighted graph with n vertices and exactly n edges, an MST can be found in O(n) time.', o: TF, a: 0, w: 'Revision T/F. Find the single cycle by DFS and drop its heaviest edge.' },
+    { t: 'Graphs', q: "Prim's algorithm with a binary heap runs in", o: ['O(n²)', 'O(m log n)', 'O(nm)', 'O(m + n)'], a: 1, w: 'Array/matrix version is O(n²), better for dense graphs.' },
+    { t: 'Graphs', q: "Kruskal's algorithm decides whether an edge creates a cycle using", o: ['DFS from scratch each time', 'a priority queue', 'disjoint sets (union–find)', 'BFS levels'], a: 2, w: 'Same set ⇒ reject. Different ⇒ accept and union.' },
+    { t: 'Graphs', q: "Kruskal's overall time is dominated by", o: ['union–find', 'sorting the edges: O(m log m)', 'BFS', 'the final output'], a: 1, w: 'Union–find ops are near-constant.' },
+    { t: 'Graphs', q: 'Greedy MST algorithms still give a correct MST when some edge weights are equal.', o: TF, a: 0, w: 'The MST may just not be unique.' },
+    { t: 'Graphs', q: 'Why does Ford–Fulkerson add backward edges in the residual graph?', o: ['To detect cycles', 'To allow later paths to cancel (reroute) earlier flow', 'To double the capacity', 'To make the graph undirected'], a: 1, w: 'Without them, a bad first path can get stuck in a blocking flow.' },
+    { t: 'Graphs', q: 'Edmonds–Karp picks augmenting paths by ___ and runs in ___.', o: ['DFS; O(mF)', 'BFS (shortest path); O(nm²)', 'Dijkstra; O(m log n)', 'level graph; O(n²m)'], a: 1, w: 'Ford–Fulkerson is O(mF); Dinic (level graph + blocking flow) is O(n²m).' },
+    { t: 'Graphs', q: 'Ford–Fulkerson\'s running time can depend on the value of the maximum flow.', o: TF, a: 0, w: 'O(mF). Each augmentation may add only 1 (the 200-iteration example).' },
+    { t: 'Graphs', q: 'A triangle (3-cycle) is a bipartite graph.', o: TF, a: 1, w: 'An odd cycle cannot be 2-coloured.' },
+    { t: 'Graphs', q: 'An augmenting path in bipartite matching always has odd length.', o: TF, a: 0, w: 'It starts and ends at unmatched vertices on opposite sides, with one more unmatched edge than matched.' },
+    { t: 'Graphs', q: 'Maximum bipartite matching can be solved as max flow with all capacities 1.', o: TF, a: 0, w: 's → U, U → V (preferences), V → t, all capacity 1.' },
+    { t: 'Graphs', q: 'Hungarian algorithm: the covering step stops when', o: ['all entries are zero', 'the minimum number of lines covering all zeros equals n', 'one line covers all zeros', 'every row has two zeros'], a: 1, w: 'Then an assignment of n independent zeros exists.' },
+    { t: 'Graphs', q: 'Hungarian algorithm, when fewer than n lines: with k = smallest uncovered value,', o: ['subtract k from every cell', 'subtract k from uncovered cells, add k to doubly covered cells', 'add k to uncovered cells', 'subtract k from covered cells'], a: 1, w: 'Once-covered cells are unchanged.' },
+    { t: 'Graphs', q: 'Hungarian algorithm time complexity?', o: ['O(n²)', 'O(n³)', 'O(2ⁿ)', 'O(n log n)'], a: 1, w: 'Requires a square cost matrix (|U| = |V| = n). For maximum weight, negate the weights.' },
+  ];
+  let qOrder = Q.map((_, i) => i), qFilter = 'All', qAns = store.get('quiz', {});
+  function qInit() {
+    const topics = ['All', ...new Set(Q.map(q => q.t))];
+    $('#qChips').innerHTML = topics.map(t => `<button class="chip${t === 'All' ? ' on' : ''}" data-t="${esc(t)}" type="button">${esc(t)} <span class="c">${t === 'All' ? Q.length : Q.filter(q => q.t === t).length}</span></button>`).join('');
+    $('#qChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; qFilter = b.dataset.t; $$('.chip').forEach(c => c.classList.toggle('on', c === b)); qRender(); });
+    $('#qShuffle').addEventListener('click', () => { for (let i = qOrder.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [qOrder[i], qOrder[j]] = [qOrder[j], qOrder[i]]; } qRender(); });
+    $('#qReset').addEventListener('click', () => { qAns = {}; store.set('quiz', qAns); qRender(); });
+    $('#qList').addEventListener('click', e => {
+      const b = e.target.closest('.opt'); if (!b) return;
+      const qi = +b.dataset.q; if (qAns[qi] !== undefined) return;
+      qAns[qi] = +b.dataset.o; store.set('quiz', qAns); qRender();
+    });
+    qRender();
+  }
+  function qRender() {
+    const list = qOrder.filter(i => qFilter === 'All' || Q[i].t === qFilter);
+    let right = 0, answered = 0;
+    list.forEach(i => { if (qAns[i] !== undefined) { answered++; if (qAns[i] === Q[i].a) right++; } });
+    $('#qScore').textContent = `${answered} of ${list.length} answered · ${right} correct${answered ? ' (' + Math.round(100 * right / answered) + '%)' : ''}`;
+    $('#qList').innerHTML = list.map((i, n) => {
+      const q = Q[i], ans = qAns[i], did = ans !== undefined;
+      const opts = q.o.map((o, k) => {
+        let cls = 'opt'; if (did) { if (k === q.a) cls += ' right'; else if (k === ans) cls += ' wrong'; }
+        return `<button class="${cls}" data-q="${i}" data-o="${k}" type="button"${did ? ' disabled' : ''}>${q.o === TF ? '' : String.fromCharCode(65 + k) + '. '}${esc(o)}</button>`;
+      }).join('');
+      return `<div class="q"><div class="qh"><p class="qt">${n + 1}. ${esc(q.q)}</p><span class="pill">${q.o === TF ? 'T/F' : 'MCQ'} · ${esc(q.t)}</span></div><div class="opts">${opts}</div>${did ? `<div class="why"><b>${ans === q.a ? 'Correct.' : 'Not quite.'}</b> ${esc(q.w)}</div>` : ''}</div>`;
+    }).join('');
+  }
+
+  show();
+})();
+</script>
