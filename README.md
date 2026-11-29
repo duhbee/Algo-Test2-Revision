@@ -9,10 +9,10 @@ Open `index.html` in a browser, or run `node serve.js` and visit http://localhos
 - Lessons: foundations, divide & conquer 2, dynamic programming 1 and 2, graphs 1 and 2
 - DP table lab: fill DP tables cell by cell on your own input
 - Graph lab: step through BFS, DFS, Dijkstra, Bellman–Ford, SPFA, Kahn + DAG shortest path, Prim, Kruskal, Edmonds–Karp
-- MCQ / True-False quiz with explanations
+- Practice desk: guided, timed exam rehearsal and endless drill modes; 210 fixed questions plus 46 generators that make fresh calculation questions with computed answers
 - Short-answer practice with worked solutions
 - Cheat sheet draft
 
 ## Editing
 
-`index.html` is generated. Edit the files in `src/` (`page.html`, `algos.js`, `ui.js`), then run `sh build.sh`.
+`index.html` is generated. Edit the files in `src/` (`page.html`, `algos.js`, `practice.js`, `ui.js`), then run `sh build.sh`.

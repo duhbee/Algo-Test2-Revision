@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CSD3130 Algorithms Test 2</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +24,7 @@
   --accent:#86a3ff; --accent-soft:#1f2948; --hi:#f0b04f; --hi-soft:#3b2c12; --good:#5bc48d; --good-soft:#15301f; --bad:#f07c71; --bad-soft:#3a1a18;
   --grid:rgba(134,163,255,.06); color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.6}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.6}
 .app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
 nav.side{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--surface);padding:22px 16px 30px max(16px,env(safe-area-inset-left,0px))}
 .brand{font-family:var(--f-display);font-weight:700;font-size:1.25rem;line-height:1.15;margin:0 0 4px}
@@ -48,6 +50,7 @@ h4{font-size:1rem;margin:1.2em 0 .3em;font-weight:700}
 p,li{max-width:68ch}
 .lede{font-size:1.15rem;color:var(--muted);margin-top:0}
 .eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+code,kbd,pre{font-variant-ligatures:none}
 code,kbd{font-family:var(--f-mono);font-size:.86em;background:var(--surface-2);padding:.08em .35em;border-radius:4px}
 pre{font-family:var(--f-mono);font-size:.82rem;line-height:1.55;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;max-width:100%}
 pre code{background:none;padding:0;font-size:inherit}
@@ -160,6 +163,80 @@ table.fw td.ch{background:var(--hi-soft);color:var(--hi);font-weight:700}
 .cheat table.t th,.cheat table.t td{padding:3px 6px}
 .cheat ul{padding-left:18px;margin:4px 0}
 .cheat pre{font-size:.72rem;padding:8px 10px;margin:6px 0}
+/* practice */
+.pr-setup{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.pr-col{display:grid;gap:14px;min-width:0}
+.pr-block{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.pr-h{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-display);font-weight:700;margin-bottom:10px}
+.pr-step{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);font-weight:400}
+.pr-link{font:inherit;font-size:.85rem;background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0}
+.pr-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.pr-mode{font:inherit;text-align:left;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:14px;cursor:pointer}
+.pr-mode b{font-family:var(--f-display);font-size:1.05rem}
+.pr-mode span{font-size:.88rem;color:var(--muted)}
+.pr-mode em{font-style:normal;font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-top:auto}
+.pr-mode.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.pr-mode.on span,.pr-mode.on em{color:var(--surface);opacity:.9}
+.pr-weeks{display:grid;gap:8px}
+.pr-week{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer;background:var(--bg)}
+.pr-week.on{border-color:var(--accent);background:var(--accent-soft)}
+.pr-week b{display:block;font-weight:600}
+.pr-week small{color:var(--muted);font-size:.82rem}
+.pr-count{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);white-space:nowrap}
+.pr-seg{display:flex;flex-wrap:wrap;gap:6px}
+.pr-seg button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:5px 14px;cursor:pointer}
+.pr-seg button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.pr-range{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted);margin-top:12px}
+.pr-range input{width:100%;accent-color:var(--accent)}
+.pr-go{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.pr-go .btn{font-size:1rem;padding:9px 20px}
+.pr-side{background:var(--accent-soft);border-radius:12px;padding:18px;display:grid;gap:8px;position:sticky;top:16px}
+.pr-date{font-family:var(--f-display);font-size:1.5rem;font-weight:700;margin:0}
+.pr-list{margin:4px 0;padding-left:18px;font-size:.9rem}
+.pr-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.pr-stat div{background:var(--surface);border-radius:8px;padding:8px;text-align:center}
+.pr-stat b{display:block;font-family:var(--f-display);font-size:1.3rem}
+.pr-stat span{font-size:.72rem;color:var(--muted)}
+.pr-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.pr-top-r{display:flex;align-items:center;gap:12px}
+.pr-timer{font-family:var(--f-mono);font-weight:600;color:var(--hi)}
+.pr-main{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:start}
+.pr-rail h3{margin:.2em 0}
+.pr-big{font-family:var(--f-display);font-size:3.4rem;font-weight:700;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.pr-big small{font-size:1rem;color:var(--muted)}
+.pr-dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
+.pr-dot{width:14px;height:14px;border-radius:4px;border:1px solid var(--line);background:var(--surface);cursor:pointer;padding:0}
+.pr-dot.ans{background:var(--accent-soft);border-color:var(--accent)}
+.pr-dot.ok{background:var(--good);border-color:var(--good)}
+.pr-dot.no{background:var(--bad);border-color:var(--bad)}
+.pr-dot.cur{outline:2px solid var(--hi);outline-offset:1px}
+.pr-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.pr-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pr-q{font-size:1.35rem;border:0;padding:0;margin:14px 0 16px;line-height:1.35}
+.pr-opts{display:grid;gap:8px}
+.pr-opt{font:inherit;display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:10px 14px;cursor:pointer}
+.pr-opt:hover:not(:disabled){border-color:var(--accent)}
+.pr-opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.pr-opt.right{border-color:var(--good);background:var(--good-soft);font-weight:600}
+.pr-opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.pr-key{flex:0 0 auto;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;background:var(--surface-2);font-family:var(--f-mono);font-size:.8rem}
+.pr-num{display:flex;flex-direction:column;gap:6px;max-width:260px}
+.pr-num label{font-size:.8rem;color:var(--muted);font-weight:600}
+.pr-num input{font:inherit;font-size:1.2rem;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font-variant-numeric:tabular-nums}
+.pr-help{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.pr-hint{background:var(--hi-soft);border-radius:8px;padding:10px 14px;margin:8px 0}
+.pr-fb{border-radius:10px;padding:12px 16px;margin:12px 0}
+.pr-fb p{margin:.4em 0}
+.pr-fb.ok{background:var(--good-soft)}
+.pr-fb.no{background:var(--bad-soft)}
+.pr-nav{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+.pr-res h1{margin-bottom:.4em}
+.pr-bars{display:grid;gap:6px;margin:10px 0 18px;max-width:640px}
+.pr-bar{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 50px;gap:10px;align-items:center;font-size:.88rem}
+.pr-track{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden}
+.pr-track i{display:block;height:100%;background:var(--good)}
+@media (max-width:860px){.pr-setup,.pr-main{grid-template-columns:minmax(0,1fr)}.pr-side{position:static}.pr-big{font-size:2.4rem}.pr-bar{grid-template-columns:minmax(0,1fr) 80px 44px}}
+
 @media (max-width:860px){
   .app{grid-template-columns:minmax(0,1fr)}
   nav.side{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;height:auto;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:flex;gap:6px;overflow-x:auto;align-items:center}
@@ -191,7 +268,7 @@ table.fw td.ch{background:var(--hi-soft);color:var(--hi);font-weight:700}
   <a href="#dp-lab" data-v="dp-lab">DP table lab</a>
   <a href="#graph-lab" data-v="graph-lab">Graph algorithm lab</a>
   <div class="navgroup">Test yourself</div>
-  <a href="#quiz" data-v="quiz">MCQ &amp; T/F quiz</a>
+  <a href="#practice" data-v="practice">Practice questions</a>
   <a href="#worked" data-v="worked">Short-answer practice</a>
   <a href="#cheatsheet" data-v="cheatsheet">Cheat sheet draft</a>
   <button class="theme-btn" id="themeBtn" type="button">Toggle light/dark</button>
@@ -225,10 +302,10 @@ table.fw td.ch{background:var(--hi-soft);color:var(--hi);font-weight:700}
   <p>Today is Friday 27 Nov. Four study days before the test. Each page has a "Mark as studied" button. Ticks show in the sidebar.</p>
   <div class="tw"><table class="t">
     <tr><th>Day</th><th>Study</th><th>Then do</th></tr>
-    <tr><td>Fri 27</td><td>Foundations, then Divide &amp; conquer 2</td><td>Quiz: Foundations + D&amp;C filters</td></tr>
+    <tr><td>Fri 27</td><td>Foundations, then Divide &amp; conquer 2</td><td>Practice: Foundations + Week 8, guided mode</td></tr>
     <tr><td>Sat 28</td><td>DP 1, then DP 2. Use the DP lab on every problem.</td><td>Short-answer DP problems 1–6. Write the code by hand.</td></tr>
     <tr><td>Sun 29</td><td>Graphs 1, then Graphs 2. Step every algorithm in the graph lab.</td><td>Short-answer graph traces (Dijkstra, DAG, max flow, Hungarian)</td></tr>
-    <tr><td>Mon 30</td><td>Write your A4 cheat sheet from the draft page.</td><td>Full quiz, all topics. Redo every question you missed.</td></tr>
+    <tr><td>Mon 30</td><td>Write your A4 cheat sheet from the draft page.</td><td>Exam rehearsal (timed), then "My mistakes" until it is empty.</td></tr>
   </table></div>
 
   <h2>How the three big ideas fit together</h2>
@@ -1184,14 +1261,10 @@ max flow = flow     (edge flow = capacity − residual)</code></pre>
 </section>
 
 <!-- ================= QUIZ ================= -->
-<section class="view" data-view="quiz" hidden>
-  <div class="eyebrow">Test yourself</div>
-  <h1>MCQ &amp; True/False</h1>
-  <p class="lede">Includes every MCQ and T/F from the revision slides, plus more in the same style. Click an answer to see why.</p>
-  <div class="chips" id="qChips"></div>
-  <div class="stepbar"><button class="btn ghost" id="qShuffle" type="button">Shuffle</button><button class="btn ghost" id="qReset" type="button">Clear answers</button></div>
-  <div class="score" id="qScore"></div>
-  <div id="qList"></div>
+<section class="view wide" data-view="practice" hidden>
+  <div class="eyebrow">Your revision desk</div>
+  <h1>Make the next answer count.</h1>
+  <div id="prRoot"></div>
 </section>
 
 <!-- ================= WORKED ================= -->
