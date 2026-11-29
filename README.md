@@ -1,18 +1,22 @@
-# Algo Test 2 Revision
+# Algo Lab · CSD3130 Test 2 revision
 
-Study site for CSD3130 Algorithm Analysis, Test 2 (weeks 8–12).
+Study site for CSD3130 Algorithm Analysis, Test 2 (weeks 8–12 plus first-half basics).
 
-Open `index.html` in a browser, or run `node serve.js` and visit http://localhost:5173.
+Live at https://duhbee.github.io/Algo-Test2-Revision/
 
-## Contents
+## Sections
 
-- Lessons: foundations, divide & conquer 2, dynamic programming 1 and 2, graphs 1 and 2
-- DP table lab: fill DP tables cell by cell on your own input
-- Graph lab: step through BFS, DFS, Dijkstra, Bellman–Ford, SPFA, Kahn + DAG shortest path, Prim, Kruskal, Edmonds–Karp
-- Practice desk: guided, timed exam rehearsal and endless drill modes; 210 fixed questions plus 46 generators that make fresh calculation questions with computed answers
-- Short-answer practice with worked solutions
-- Cheat sheet draft
+- **Desk**: start a session. Study mode (instant feedback, "why not your answer", key terms, lesson link), timed set (90 s per question) or mock exam (40 auto-marked + 4 self-marked short answers, 110 min). Pick from 18 topics, filter by unseen or mistakes, choose calculation/concept focus.
+- **Notes**: lessons for Foundations and weeks 8–12.
+- **Short answers**: exam-style worked problems.
+- **Labs**: step-through DP tables and graph algorithms.
+- **Flashcards**: key terms and recurrences.
+- **Drills**: endless calculation questions with fresh numbers.
+- **A4 sheet**: cheat-sheet draft.
+- **Progress**: accuracy by topic and a mistakes queue.
+
+210 fixed questions plus 46 generators whose answers are computed by the same code as the labs. Progress is stored in your browser.
 
 ## Editing
 
-`index.html` is generated. Edit the files in `src/` (`page.html`, `algos.js`, `practice.js`, `ui.js`), then run `sh build.sh`.
+`index.html` is generated. Edit `src/` (`page.html`, `algos.js`, `practice.js` for questions, `desk.js` for the app, `ui.js` for routing and labs), then run `sh build.sh`. `node serve.js` previews it at http://localhost:5173.

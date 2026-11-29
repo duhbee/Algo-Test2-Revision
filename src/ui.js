@@ -18,31 +18,38 @@
   (function () {
     const test = new Date(2026, 11, 1, 10, 0, 0), now = new Date();
     const days = Math.ceil((new Date(2026, 11, 1) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-    $('#cd').textContent = now > test ? 'Test day passed' : days <= 0 ? 'Test is today' : days === 1 ? '1 day to go' : days + ' days to go';
+    $('#cd').textContent = now > test ? 'Test 2 done' : days <= 0 ? 'Test 2 is today' : days === 1 ? 'Test 2 tomorrow' : days + ' days to Test 2';
   })();
 
   /* ---------- routing ---------- */
   const views = $$('[data-view]').map(v => v.dataset.view);
   const done = new Set(store.get('done', []));
+  const CHAPTERS = [['foundations', 'Foundations', 'Weeks 1–5'], ['dnc', 'Divide & conquer 2', 'Week 8'], ['dp1', 'Dynamic programming 1', 'Week 9'], ['dp2', 'Dynamic programming 2', 'Week 10'], ['graphs1', 'Graphs 1: search & paths', 'Week 11'], ['graphs2', 'Graphs 2: MST, flow, matching', 'Week 12'], ['worked', 'Short-answer practice', 'Exam-style']];
+  const GROUP = { foundations: 'notes', dnc: 'notes', dp1: 'notes', dp2: 'notes', graphs1: 'notes', graphs2: 'notes', worked: 'worked', 'dp-lab': 'labs', 'graph-lab': 'labs', practice: 'desk' };
+  // chapter rail inside every lesson page
+  $$('.view.lesson').forEach(sec => {
+    const nav = document.createElement('nav'); nav.className = 'chap'; nav.setAttribute('aria-label', 'Chapters');
+    nav.innerHTML = '<span class="eyebrow">Notes</span>' + CHAPTERS.map(([v, t, w]) => `<a href="#${v}" data-c="${v}"><small>${w}</small>${t}</a>`).join('');
+    sec.prepend(nav);
+  });
   function paintNav(cur) {
-    $$('nav.side a').forEach(a => {
-      a.classList.toggle('on', a.dataset.v === cur);
-      let t = a.querySelector('.tick');
-      if (done.has(a.dataset.v)) { if (!t) { t = document.createElement('span'); t.className = 'tick'; t.textContent = '✓'; a.appendChild(t); } }
-      else if (t) t.remove();
-    });
+    const g = GROUP[cur] || cur;
+    $$('nav.main a').forEach(a => a.classList.toggle('on', a.dataset.r === g));
+    $$('.chap a').forEach(a => { a.classList.toggle('on', a.dataset.c === cur); a.querySelector('small').textContent = CHAPTERS.find(c => c[0] === a.dataset.c)[2] + (done.has(a.dataset.c) ? ' · ✓ studied' : ''); });
     $$('.markdone').forEach(b => { const v = b.closest('[data-view]').dataset.view; b.textContent = done.has(v) ? '✓ Studied (click to undo)' : 'Mark as studied'; });
   }
   const inited = {};
   function show() {
-    const h = location.hash.slice(1); const cur = views.includes(h) ? h : 'start';
+    let h = location.hash.slice(1); if (h === 'start' || h === 'quiz') h = 'desk';
+    const cur = views.includes(h) ? h : 'desk';
     $$('[data-view]').forEach(v => (v.hidden = v.dataset.view !== cur));
     paintNav(cur);
     if (cur === 'graph-lab' && !inited.g) { inited.g = 1; gInit(); }
     if (cur === 'dp-lab' && !inited.dp) { inited.dp = 1; dpInit(); }
-    if (cur === 'practice' && window.practiceInit) window.practiceInit();
+    if (window.deskShow) window.deskShow(cur);
     window.scrollTo(0, 0);
   }
+  $('#navMock').addEventListener('click', () => { if (window.deskMode) window.deskMode('mock'); if (location.hash === '#desk') window.deskShow('desk'); });
   window.addEventListener('hashchange', show);
   $$('.markdone').forEach(b => b.addEventListener('click', () => {
     const v = b.closest('[data-view]').dataset.view; done.has(v) ? done.delete(v) : done.add(v); store.set('done', [...done]); paintNav(v);
